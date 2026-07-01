@@ -165,7 +165,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_membership_invite: {
+        Args: { _membership_id: string }
+        Returns: string
+      }
     }
     Enums: {
       [_ in never]: never

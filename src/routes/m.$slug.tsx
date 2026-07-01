@@ -8,7 +8,7 @@ import { Check, Copy, ExternalLink, Users, Star } from "lucide-react";
 
 type Membership = {
   id: string; slug: string; name: string; tagline: string | null; description: string | null;
-  owner_id: string; discord_server_name: string | null; discord_invite_url: string | null;
+  owner_id: string; discord_server_name: string | null;
 };
 type Tier = {
   id: string; name: string; description: string | null; price_cents: number;
@@ -35,12 +35,16 @@ function MembershipPage() {
   const [tiers, setTiers] = useState<Tier[]>([]);
   const [memberCount, setMemberCount] = useState(0);
   const [myTierId, setMyTierId] = useState<string | null>(null);
+  const [inviteUrl, setInviteUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [joining, setJoining] = useState<string | null>(null);
 
   useEffect(() => {
     (async () => {
-      const { data: m, error } = await supabase.from("memberships").select("*").eq("slug", slug).maybeSingle();
+      const { data: m, error } = await supabase
+        .from("memberships")
+        .select("id,slug,name,tagline,description,owner_id,discord_server_name")
+        .eq("slug", slug).maybeSingle();
       if (error || !m) { setLoading(false); throw notFound(); }
       setMem(m as Membership);
       const { data: ts } = await supabase.from("tiers").select("*").eq("membership_id", m.id).order("sort_order");
@@ -49,7 +53,13 @@ function MembershipPage() {
       setMemberCount(count ?? 0);
       if (user) {
         const { data: mine } = await supabase.from("members").select("tier_id").eq("membership_id", m.id).eq("user_id", user.id).maybeSingle();
-        setMyTierId((mine as { tier_id: string } | null)?.tier_id ?? null);
+        const tierId = (mine as { tier_id: string } | null)?.tier_id ?? null;
+        setMyTierId(tierId);
+        const isOwner = m.owner_id === user.id;
+        if (tierId || isOwner) {
+          const { data: invite } = await supabase.rpc("get_membership_invite", { _membership_id: m.id });
+          setInviteUrl((invite as string | null) ?? null);
+        }
       }
       setLoading(false);
     })();
@@ -62,7 +72,13 @@ function MembershipPage() {
     setJoining(tier.id);
     const { error } = await supabase.from("members").insert({ membership_id: mem.id, tier_id: tier.id, user_id: user.id });
     if (error) toast.error(error.code === "23505" ? "You're already a member!" : error.message);
-    else { toast.success(`Welcome to ${mem.name}!`); setMyTierId(tier.id); setMemberCount((c) => c + 1); }
+    else {
+      toast.success(`Welcome to ${mem.name}!`);
+      setMyTierId(tier.id);
+      setMemberCount((c) => c + 1);
+      const { data: invite } = await supabase.rpc("get_membership_invite", { _membership_id: mem.id });
+      setInviteUrl((invite as string | null) ?? null);
+    }
     setJoining(null);
   };
 
@@ -107,8 +123,8 @@ function MembershipPage() {
             </button>
           </div>
           {mem.description && <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">{mem.description}</p>}
-          {mem.discord_invite_url && myTierId && (
-            <a href={mem.discord_invite_url} target="_blank" rel="noopener noreferrer"
+          {inviteUrl && (
+            <a href={inviteUrl} target="_blank" rel="noopener noreferrer"
               className="mt-6 inline-flex items-center gap-2 rounded-xl bg-accent/15 px-4 py-2 text-sm font-semibold text-accent hover:bg-accent/25">
               <ExternalLink className="h-4 w-4" /> Open Discord server
             </a>
