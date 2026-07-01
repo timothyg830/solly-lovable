@@ -123,8 +123,8 @@ function MembershipPage() {
             </button>
           </div>
           {mem.description && <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">{mem.description}</p>}
-          {mem.discord_invite_url && myTierId && (
-            <a href={mem.discord_invite_url} target="_blank" rel="noopener noreferrer"
+          {inviteUrl && (
+            <a href={inviteUrl} target="_blank" rel="noopener noreferrer"
               className="mt-6 inline-flex items-center gap-2 rounded-xl bg-accent/15 px-4 py-2 text-sm font-semibold text-accent hover:bg-accent/25">
               <ExternalLink className="h-4 w-4" /> Open Discord server
             </a>
