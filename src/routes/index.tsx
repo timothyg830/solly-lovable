@@ -1,24 +1,128 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Nav } from "@/components/Nav";
+import { Check, Link2, Sparkles, Users, Zap, Shield } from "lucide-react";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
+export const Route = createFileRoute("/")({ component: Landing });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Landing() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen">
+      <Nav />
+
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="mx-auto max-w-6xl px-6 pt-20 pb-28 text-center">
+          <div className="animate-fade-up">
+            <div className="mx-auto mb-6 inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs font-medium text-muted-foreground">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
+              Turn your Discord into a business
+            </div>
+            <h1 className="mx-auto max-w-4xl text-5xl font-black tracking-tight text-gradient sm:text-7xl">
+              Memberships for<br/>Discord servers.
+            </h1>
+            <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
+              Solly gives your server paid tiers, packed perks, and one clean link to share. No coding, no bots to configure.
+            </p>
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+              <Link to="/auth" className="btn-primary rounded-xl px-6 py-3 text-base font-semibold">Create your membership</Link>
+              <a href="#how" className="rounded-xl border border-border bg-surface px-6 py-3 text-base font-medium text-foreground hover:bg-muted">See how it works</a>
+            </div>
+            <p className="mt-4 text-xs text-muted-foreground">Free to start · No credit card required</p>
+          </div>
+
+          {/* Mock membership card */}
+          <div className="relative mx-auto mt-20 max-w-3xl animate-float">
+            <div className="card-surface rounded-3xl p-8 text-left shadow-[var(--shadow-elegant)]">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="h-12 w-12 rounded-xl btn-primary flex items-center justify-center text-lg font-bold">P</div>
+                  <div>
+                    <div className="text-sm text-muted-foreground">solly.link/</div>
+                    <div className="font-semibold">pixel-forge</div>
+                  </div>
+                </div>
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-3 py-1 text-xs font-medium text-accent">
+                  <Check className="h-3 w-3" /> Live
+                </div>
+              </div>
+              <div className="mt-6 grid gap-3 sm:grid-cols-3">
+                {[
+                  { name: "Supporter", price: "$5", perks: ["Members chat", "Custom role"], featured: false },
+                  { name: "Pro", price: "$15", perks: ["All perks", "Weekly stream", "Early access"], featured: true },
+                  { name: "Founder", price: "$45", perks: ["Everything", "1:1 monthly", "Founder role"], featured: false },
+                ].map((t) => (
+                  <div key={t.name} className={`rounded-2xl border p-4 ${t.featured ? "border-primary bg-primary/10" : "border-border bg-surface/50"}`}>
+                    {t.featured && <div className="mb-2 inline-block rounded-full bg-primary px-2 py-0.5 text-[10px] font-bold text-primary-foreground">POPULAR</div>}
+                    <div className="text-sm text-muted-foreground">{t.name}</div>
+                    <div className="mt-1 text-2xl font-bold">{t.price}<span className="text-xs font-normal text-muted-foreground">/mo</span></div>
+                    <ul className="mt-3 space-y-1 text-xs text-muted-foreground">
+                      {t.perks.map((p) => <li key={p} className="flex items-start gap-1.5"><Check className="mt-0.5 h-3 w-3 text-accent" />{p}</li>)}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="pointer-events-none absolute -inset-x-10 -inset-y-6 -z-10 rounded-[3rem] bg-[var(--gradient-mesh)] opacity-40 blur-3xl" />
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section id="how" className="mx-auto max-w-6xl px-6 py-24">
+        <div className="text-center">
+          <div className="text-sm font-semibold uppercase tracking-widest text-primary">How Solly works</div>
+          <h2 className="mt-3 text-4xl font-bold text-gradient sm:text-5xl">Three steps. One link.</h2>
+        </div>
+        <div className="mt-16 grid gap-6 md:grid-cols-3">
+          {[
+            { icon: Sparkles, title: "1. Design your tiers", desc: "Name them, price them, and stack them with perks — from private channels to 1:1 calls." },
+            { icon: Link2, title: "2. Grab your Solly link", desc: "Every membership gets a public page at solly.link/your-name. Paste it in your server, bio, or stream." },
+            { icon: Users, title: "3. Fans join in seconds", desc: "Members sign up, pick a tier, and land right back in your Discord — no friction." },
+          ].map((s) => (
+            <div key={s.title} className="card-surface rounded-2xl p-6">
+              <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary/15 text-primary">
+                <s.icon className="h-5 w-5" />
+              </div>
+              <h3 className="text-lg font-semibold">{s.title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{s.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="mx-auto max-w-6xl px-6 py-24">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {[
+            { icon: Zap, title: "Perk stacks", desc: "Bundle roles, channels, streams, and shoutouts into tiers your fans can't refuse." },
+            { icon: Shield, title: "Owner-only controls", desc: "Row-level security by default. Only you can edit your memberships and see who joined." },
+            { icon: Users, title: "Member CRM", desc: "See every member, their tier, and when they joined — right from your dashboard." },
+            { icon: Link2, title: "Custom slugs", desc: "Claim a link like solly.link/your-community. Perfect for Discord, TikTok bios, and stream overlays." },
+            { icon: Sparkles, title: "Discord-native", desc: "Built for creators, mods, and gaming communities. Dark UI that fits your world." },
+            { icon: Check, title: "Free to launch", desc: "Ship your first membership without paying a cent. Upgrade only when you're earning." },
+          ].map((f) => (
+            <div key={f.title} className="rounded-2xl border border-border bg-surface/60 p-6 transition hover:bg-surface">
+              <f.icon className="h-6 w-6 text-primary" />
+              <h3 className="mt-4 font-semibold">{f.title}</h3>
+              <p className="mt-1.5 text-sm text-muted-foreground">{f.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="mx-auto max-w-4xl px-6 py-24">
+        <div className="card-surface relative overflow-hidden rounded-3xl p-12 text-center">
+          <div className="absolute inset-0 -z-10 bg-[var(--gradient-mesh)] opacity-30 blur-2xl" />
+          <h2 className="text-4xl font-bold text-gradient sm:text-5xl">Your community is worth it.</h2>
+          <p className="mx-auto mt-4 max-w-lg text-muted-foreground">Start free, launch in under 5 minutes, and share one link with your server.</p>
+          <Link to="/auth" className="btn-primary mt-8 inline-flex rounded-xl px-8 py-3.5 text-base font-semibold">Start with Solly</Link>
+        </div>
+      </section>
+
+      <footer className="border-t border-border/60 py-8 text-center text-sm text-muted-foreground">
+        Solly · Memberships for Discord communities
+      </footer>
     </div>
   );
 }
