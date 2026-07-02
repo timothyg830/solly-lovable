@@ -184,5 +184,3 @@ function MembershipPage() {
     </div>
   );
 }
-  );
-}
