@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/use-auth";
 import { SollyLogo } from "@/components/SollyLogo";
+import { CheckoutModal } from "@/components/CheckoutModal";
 import { Check, Copy, ExternalLink, Users, Star } from "lucide-react";
 
 type Membership = {
@@ -38,6 +39,7 @@ function MembershipPage() {
   const [inviteUrl, setInviteUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [joining, setJoining] = useState<string | null>(null);
+  const [checkoutTier, setCheckoutTier] = useState<Tier | null>(null);
 
   useEffect(() => {
     (async () => {
@@ -65,20 +67,23 @@ function MembershipPage() {
     })();
   }, [slug, user]);
 
+  const completeJoin = async (tier: Tier) => {
+    if (!user || !mem) return;
+    const { error } = await supabase.from("members").insert({ membership_id: mem.id, tier_id: tier.id, user_id: user.id });
+    if (error) { toast.error(error.code === "23505" ? "You're already a member!" : error.message); return; }
+    toast.success(`Welcome to ${mem.name}!`);
+    setMyTierId(tier.id);
+    setMemberCount((c) => c + 1);
+    const { data: invite } = await supabase.rpc("get_membership_invite", { _membership_id: mem.id });
+    setInviteUrl((invite as string | null) ?? null);
+  };
+
   const join = async (tier: Tier) => {
     if (!user) { navigate({ to: "/auth" }); return; }
-    if (tier.price_cents > 0) { toast.info("Paid tiers unlock once Stripe is enabled — free tiers work today."); return; }
     if (!mem) return;
+    if (tier.price_cents > 0) { setCheckoutTier(tier); return; }
     setJoining(tier.id);
-    const { error } = await supabase.from("members").insert({ membership_id: mem.id, tier_id: tier.id, user_id: user.id });
-    if (error) toast.error(error.code === "23505" ? "You're already a member!" : error.message);
-    else {
-      toast.success(`Welcome to ${mem.name}!`);
-      setMyTierId(tier.id);
-      setMemberCount((c) => c + 1);
-      const { data: invite } = await supabase.rpc("get_membership_invite", { _membership_id: mem.id });
-      setInviteUrl((invite as string | null) ?? null);
-    }
+    await completeJoin(tier);
     setJoining(null);
   };
 
@@ -177,6 +182,20 @@ function MembershipPage() {
           Powered by <Link to="/" className="font-semibold text-foreground hover:text-primary">Solly</Link> · Memberships for Discord communities
         </div>
       </main>
+
+      {checkoutTier && (
+        <CheckoutModal
+          open={!!checkoutTier}
+          onClose={() => setCheckoutTier(null)}
+          tierName={checkoutTier.name}
+          membershipName={mem.name}
+          priceCents={checkoutTier.price_cents}
+          onComplete={async () => {
+            await completeJoin(checkoutTier);
+            setCheckoutTier(null);
+          }}
+        />
+      )}
     </div>
   );
 }
