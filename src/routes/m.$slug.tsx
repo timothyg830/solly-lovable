@@ -80,7 +80,7 @@ function MembershipPage() {
   const join = async (tier: Tier) => {
     if (!user) { navigate({ to: "/auth" }); return; }
     if (!mem) return;
-    if (tier.price_cents > 0) { setCheckoutTier(tier); return; }
+    if (tier.price_cents > 0) { toast.info("Paid tiers coming soon — free tiers work today."); return; }
     setJoining(tier.id);
     await completeJoin(tier);
     setJoining(null);
