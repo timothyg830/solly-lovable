@@ -39,7 +39,6 @@ function MembershipPage() {
   const [inviteUrl, setInviteUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [joining, setJoining] = useState<string | null>(null);
-  const [checkoutTier, setCheckoutTier] = useState<Tier | null>(null);
 
   useEffect(() => {
     (async () => {
