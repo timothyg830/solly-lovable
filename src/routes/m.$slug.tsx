@@ -67,20 +67,23 @@ function MembershipPage() {
     })();
   }, [slug, user]);
 
+  const completeJoin = async (tier: Tier) => {
+    if (!user || !mem) return;
+    const { error } = await supabase.from("members").insert({ membership_id: mem.id, tier_id: tier.id, user_id: user.id });
+    if (error) { toast.error(error.code === "23505" ? "You're already a member!" : error.message); return; }
+    toast.success(`Welcome to ${mem.name}!`);
+    setMyTierId(tier.id);
+    setMemberCount((c) => c + 1);
+    const { data: invite } = await supabase.rpc("get_membership_invite", { _membership_id: mem.id });
+    setInviteUrl((invite as string | null) ?? null);
+  };
+
   const join = async (tier: Tier) => {
     if (!user) { navigate({ to: "/auth" }); return; }
-    if (tier.price_cents > 0) { toast.info("Paid tiers unlock once Stripe is enabled — free tiers work today."); return; }
     if (!mem) return;
+    if (tier.price_cents > 0) { setCheckoutTier(tier); return; }
     setJoining(tier.id);
-    const { error } = await supabase.from("members").insert({ membership_id: mem.id, tier_id: tier.id, user_id: user.id });
-    if (error) toast.error(error.code === "23505" ? "You're already a member!" : error.message);
-    else {
-      toast.success(`Welcome to ${mem.name}!`);
-      setMyTierId(tier.id);
-      setMemberCount((c) => c + 1);
-      const { data: invite } = await supabase.rpc("get_membership_invite", { _membership_id: mem.id });
-      setInviteUrl((invite as string | null) ?? null);
-    }
+    await completeJoin(tier);
     setJoining(null);
   };
 
