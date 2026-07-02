@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/use-auth";
 import { SollyLogo } from "@/components/SollyLogo";
-import { CheckoutModal } from "@/components/CheckoutModal";
+
 import { Check, Copy, ExternalLink, Users, Star } from "lucide-react";
 
 type Membership = {
