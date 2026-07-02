@@ -181,20 +181,8 @@ function MembershipPage() {
           Powered by <Link to="/" className="font-semibold text-foreground hover:text-primary">Solly</Link> · Memberships for Discord communities
         </div>
       </main>
-
-      {checkoutTier && (
-        <CheckoutModal
-          open={!!checkoutTier}
-          onClose={() => setCheckoutTier(null)}
-          tierName={checkoutTier.name}
-          membershipName={mem.name}
-          priceCents={checkoutTier.price_cents}
-          onComplete={async () => {
-            await completeJoin(checkoutTier);
-            setCheckoutTier(null);
-          }}
-        />
-      )}
     </div>
+  );
+}
   );
 }
