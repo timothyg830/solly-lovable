@@ -81,8 +81,19 @@ function MembershipPage() {
   const join = async (tier: Tier) => {
     if (!user) { navigate({ to: "/auth" }); return; }
     if (!mem) return;
-    if (tier.price_cents > 0) { toast.info("Paid tiers coming soon — free tiers work today."); return; }
     setJoining(tier.id);
+    if (tier.price_cents > 0) {
+      try {
+        const { url } = await createTierCheckout({ data: { tierId: tier.id } });
+        if (!url) throw new Error("No checkout URL");
+        window.location.href = url;
+        return;
+      } catch (e) {
+        toast.error(e instanceof Error ? e.message : "Could not start checkout");
+        setJoining(null);
+        return;
+      }
+    }
     await completeJoin(tier);
     setJoining(null);
   };
