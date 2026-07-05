@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/use-auth";
 import { SollyLogo } from "@/components/SollyLogo";
+import { createTierCheckout, verifyTierCheckout } from "@/lib/stripe-checkout.functions";
 
 import { Check, Copy, ExternalLink, Users, Star } from "lucide-react";
 
@@ -66,6 +67,30 @@ function MembershipPage() {
     })();
   }, [slug, user]);
 
+  // Handle Stripe Checkout return
+  useEffect(() => {
+    if (!user || !mem) return;
+    const url = new URL(window.location.href);
+    const status = url.searchParams.get("checkout");
+    const sessionId = url.searchParams.get("session_id");
+    if (!status) return;
+    url.searchParams.delete("checkout");
+    url.searchParams.delete("session_id");
+    window.history.replaceState({}, "", url.pathname + (url.search ? url.search : ""));
+    if (status === "cancel") { toast.info("Checkout canceled"); return; }
+    if (status === "success" && sessionId) {
+      (async () => {
+        const res = await verifyTierCheckout({ data: { sessionId } });
+        if (!res.ok) { toast.error(res.reason); return; }
+        toast.success(`Welcome to ${mem.name}!`);
+        setMyTierId(res.tierId);
+        setMemberCount((c) => c + 1);
+        const { data: invite } = await supabase.rpc("get_membership_invite", { _membership_id: mem.id });
+        setInviteUrl((invite as string | null) ?? null);
+      })();
+    }
+  }, [user, mem]);
+
   const completeJoin = async (tier: Tier) => {
     if (!user || !mem) return;
     const { error } = await supabase.from("members").insert({ membership_id: mem.id, tier_id: tier.id, user_id: user.id });
@@ -80,8 +105,19 @@ function MembershipPage() {
   const join = async (tier: Tier) => {
     if (!user) { navigate({ to: "/auth" }); return; }
     if (!mem) return;
-    if (tier.price_cents > 0) { toast.info("Paid tiers coming soon — free tiers work today."); return; }
     setJoining(tier.id);
+    if (tier.price_cents > 0) {
+      try {
+        const { url } = await createTierCheckout({ data: { tierId: tier.id } });
+        if (!url) throw new Error("No checkout URL");
+        window.location.href = url;
+        return;
+      } catch (e) {
+        toast.error(e instanceof Error ? e.message : "Could not start checkout");
+        setJoining(null);
+        return;
+      }
+    }
     await completeJoin(tier);
     setJoining(null);
   };
