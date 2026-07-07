@@ -3,17 +3,131 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/use-auth";
-import { Nav } from "@/components/Nav";
-import { Plus, ExternalLink, Copy, Users, Bot, Blocks, BarChart3, Bell, Palette, Megaphone, Sparkles, Check, Crown, Zap, Shield, MessageSquare, Calendar, Gift, Trophy, Wallet, LineChart, HeadphonesIcon, Globe, Rocket } from "lucide-react";
+import { SollyLogo } from "@/components/SollyLogo";
+import {
+  Plus, ExternalLink, Copy, Users, Bot, Blocks, BarChart3, Bell, Palette,
+  Megaphone, Sparkles, Check, Crown, Zap, Shield, MessageSquare, Calendar,
+  Gift, Trophy, Wallet, LineChart, Globe, Rocket, LayoutDashboard, Search,
+  Plug, Settings, ArrowRight,
+} from "lucide-react";
+import {
+  Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
+  SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger,
+  SidebarHeader, SidebarFooter,
+} from "@/components/ui/sidebar";
 
-export const Route = createFileRoute("/dashboard")({ component: Dashboard });
+export const Route = createFileRoute("/dashboard")({ component: DashboardShell });
 
 type Membership = {
   id: string; slug: string; name: string; tagline: string | null;
   discord_server_name: string | null; created_at: string;
 };
 
-function Dashboard() {
+type ViewKey =
+  | "overview" | "members" | "bots" | "apps" | "analytics" | "announcements"
+  | "branding" | "discovery" | "events" | "rewards" | "billing";
+
+const NAV: { key: ViewKey; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  { key: "overview", label: "Overview", icon: LayoutDashboard },
+  { key: "members", label: "Members", icon: Users },
+  { key: "bots", label: "Solly Bot", icon: Bot },
+  { key: "apps", label: "App marketplace", icon: Blocks },
+  { key: "analytics", label: "Analytics", icon: BarChart3 },
+  { key: "announcements", label: "Announcements", icon: Bell },
+  { key: "branding", label: "Branding", icon: Palette },
+  { key: "discovery", label: "Discovery boost", icon: Megaphone },
+  { key: "events", label: "Events", icon: Calendar },
+  { key: "rewards", label: "Rewards", icon: Gift },
+  { key: "billing", label: "Solly Stripe", icon: Crown },
+];
+
+function DashboardShell() {
+  const [view, setView] = useState<ViewKey>("overview");
+  return (
+    <SidebarProvider
+      style={{ "--sidebar-width": "16rem", "--sidebar-width-icon": "3rem" } as React.CSSProperties}
+    >
+      <div className="flex min-h-screen w-full">
+        <DashSidebar view={view} setView={setView} />
+        <div className="flex flex-1 flex-col">
+          <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-border bg-background/80 px-4 backdrop-blur">
+            <SidebarTrigger />
+            <div className="flex-1 text-sm font-semibold capitalize">{NAV.find((n) => n.key === view)?.label}</div>
+            <Link to="/new" className="btn-primary inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold">
+              <Plus className="h-3.5 w-3.5" /> New
+            </Link>
+          </header>
+          <main className="flex-1 p-6 sm:p-10">
+            <Dashboard view={view} setView={setView} />
+          </main>
+        </div>
+      </div>
+    </SidebarProvider>
+  );
+}
+
+function DashSidebar({ view, setView }: { view: ViewKey; setView: (v: ViewKey) => void }) {
+  return (
+    <Sidebar collapsible="icon">
+      <SidebarHeader className="border-b border-border/60 px-3 py-3">
+        <Link to="/"><SollyLogo /></Link>
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>Manage</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {NAV.slice(0, 5).map((item) => (
+                <SidebarMenuItem key={item.key}>
+                  <SidebarMenuButton isActive={view === item.key} onClick={() => setView(item.key)}>
+                    <item.icon className="h-4 w-4" />
+                    <span>{item.label}</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+        <SidebarGroup>
+          <SidebarGroupLabel>Grow</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {NAV.slice(5, 10).map((item) => (
+                <SidebarMenuItem key={item.key}>
+                  <SidebarMenuButton isActive={view === item.key} onClick={() => setView(item.key)}>
+                    <item.icon className="h-4 w-4" />
+                    <span>{item.label}</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+        <SidebarGroup>
+          <SidebarGroupLabel>Account</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton isActive={view === "billing"} onClick={() => setView("billing")}>
+                  <Crown className="h-4 w-4" />
+                  <span>Solly Stripe</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+      <SidebarFooter className="border-t border-border/60 p-3">
+        <a href="https://buy.stripe.com/test_bJeaEY3MteYZ2EM4Sw7g401" target="_blank" rel="noopener noreferrer"
+          className="btn-primary flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold">
+          <Sparkles className="h-3.5 w-3.5" /> Upgrade
+        </a>
+      </SidebarFooter>
+    </Sidebar>
+  );
+}
+
+function Dashboard({ view, setView }: { view: ViewKey; setView: (v: ViewKey) => void }) {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
   const [memberships, setMemberships] = useState<Membership[]>([]);
@@ -41,23 +155,27 @@ function Dashboard() {
   }, [user, loading, navigate]);
 
   const copyLink = (slug: string) => {
-    const url = `${window.location.origin}/m/${slug}`;
-    navigator.clipboard.writeText(url);
+    navigator.clipboard.writeText(`${window.location.origin}/m/${slug}`);
     toast.success("Link copied — paste it in your Discord server!");
   };
 
-  return (
-    <div className="min-h-screen">
-      <Nav />
-      <main className="mx-auto max-w-6xl px-6 py-12">
+  const totalMembers = Object.values(memberCounts).reduce((a, b) => a + b, 0);
+
+  if (view === "overview") {
+    return (
+      <div>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold">Your memberships</h1>
             <p className="mt-1 text-sm text-muted-foreground">Create tiers, stack perks, and share your Solly link.</p>
           </div>
-          <Link to="/new" className="btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold">
-            <Plus className="h-4 w-4" /> New membership
-          </Link>
+        </div>
+
+        {/* Stats */}
+        <div className="mt-6 grid gap-3 sm:grid-cols-3">
+          <StatCard icon={Blocks} label="Memberships" value={memberships.length} />
+          <StatCard icon={Users} label="Total members" value={totalMembers} />
+          <StatCard icon={Zap} label="Plan" value="Free" hint="Upgrade to Solly Stripe" />
         </div>
 
         <div className="mt-8">
@@ -69,7 +187,7 @@ function Dashboard() {
             <div className="card-surface rounded-3xl p-12 text-center">
               <div className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/15 text-primary"><Plus className="h-6 w-6" /></div>
               <h2 className="text-xl font-semibold">Launch your first membership</h2>
-              <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">Design your tiers, add the perks, and Solly gives you a link to share with your Discord community.</p>
+              <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">Design your tiers, add the perks, and Solly gives you a link to share.</p>
               <Link to="/new" className="btn-primary mt-6 inline-flex rounded-xl px-5 py-2.5 text-sm font-semibold">Create membership</Link>
             </div>
           ) : (
@@ -88,7 +206,7 @@ function Dashboard() {
                       <ExternalLink className="mx-auto inline h-3 w-3" /> View
                     </Link>
                     <button onClick={() => copyLink(m.slug)} className="flex-1 rounded-lg border border-border bg-surface px-3 py-2 text-xs font-medium hover:bg-muted">
-                      <Copy className="mx-auto inline h-3 w-3" /> Copy link
+                      <Copy className="mx-auto inline h-3 w-3" /> Copy
                     </button>
                   </div>
                 </div>
@@ -96,128 +214,309 @@ function Dashboard() {
             </div>
           )}
         </div>
+      </div>
+    );
+  }
 
-        {/* More features */}
-        <section className="mt-16">
-          <div className="flex items-end justify-between">
-            <div>
-              <h2 className="text-2xl font-bold">Grow your community</h2>
-              <p className="mt-1 text-sm text-muted-foreground">Tools, bots and apps to power up every Solly membership.</p>
-            </div>
-            <span className="hidden rounded-full bg-primary/15 px-3 py-1 text-xs font-semibold text-primary sm:inline">6 new</span>
-          </div>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              { icon: Users, title: "Members", desc: "Browse everyone who joined, filter by tier, and reach out one-by-one." },
-              { icon: Bot, title: "Solly Bot", desc: "Auto-assign Discord roles, welcome new members and post tier updates." },
-              { icon: Blocks, title: "App marketplace", desc: "Plug in apps like Zapier, Notion, Beehiiv, YouTube and Twitch." },
-              { icon: BarChart3, title: "Analytics", desc: "Track visits, conversion, churn and revenue for every tier." },
-              { icon: Bell, title: "Announcements", desc: "Broadcast to members by email, DM or Discord channel in one click." },
-              { icon: Palette, title: "Custom branding", desc: "Match your Solly page to your brand — colors, banner and logo." },
-              { icon: Megaphone, title: "Discovery boost", desc: "Get featured in the Solly directory and pulled into search." },
-              { icon: Calendar, title: "Events", desc: "Ticketed hangouts, AMAs and workshops right inside your Discord." },
-              { icon: Gift, title: "Perks & rewards", desc: "Drops, giveaways and loyalty points that reward long-time members." },
-            ].map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="card-surface group rounded-2xl p-6 transition hover:border-primary/40">
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
-                  <Icon className="h-5 w-5" />
+  if (view === "members") return <MembersView memberships={memberships} counts={memberCounts} />;
+  if (view === "bots") return <BotsView />;
+  if (view === "apps") return <AppsView />;
+  if (view === "analytics") return <AnalyticsView totalMembers={totalMembers} memberships={memberships.length} />;
+  if (view === "announcements") return <AnnouncementsView />;
+  if (view === "branding") return <BrandingView />;
+  if (view === "discovery") return <DiscoveryView />;
+  if (view === "events") return <EventsView />;
+  if (view === "rewards") return <RewardsView />;
+  if (view === "billing") return <BillingView onBack={() => setView("overview")} />;
+  return null;
+}
+
+function StatCard({ icon: Icon, label, value, hint }: { icon: React.ComponentType<{ className?: string }>; label: string; value: string | number; hint?: string }) {
+  return (
+    <div className="card-surface rounded-2xl p-5">
+      <div className="flex items-center justify-between">
+        <span className="text-xs uppercase tracking-wide text-muted-foreground">{label}</span>
+        <Icon className="h-4 w-4 text-muted-foreground" />
+      </div>
+      <div className="mt-2 text-2xl font-bold">{value}</div>
+      {hint && <div className="mt-1 text-xs text-muted-foreground">{hint}</div>}
+    </div>
+  );
+}
+
+function PageHeader({ icon: Icon, title, desc }: { icon: React.ComponentType<{ className?: string }>; title: string; desc: string }) {
+  return (
+    <div className="flex items-start gap-4">
+      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 text-primary"><Icon className="h-6 w-6" /></div>
+      <div>
+        <h1 className="text-2xl font-bold sm:text-3xl">{title}</h1>
+        <p className="mt-1 text-sm text-muted-foreground">{desc}</p>
+      </div>
+    </div>
+  );
+}
+
+function MembersView({ memberships, counts }: { memberships: Membership[]; counts: Record<string, number> }) {
+  return (
+    <div>
+      <PageHeader icon={Users} title="Members" desc="Everyone who joined your Solly memberships." />
+      <div className="mt-8 card-surface rounded-2xl">
+        {memberships.length === 0 ? (
+          <div className="p-8 text-center text-sm text-muted-foreground">No memberships yet. Create one to start collecting members.</div>
+        ) : (
+          <div className="divide-y divide-border">
+            {memberships.map((m) => (
+              <div key={m.id} className="flex items-center justify-between p-4">
+                <div>
+                  <div className="text-sm font-semibold">{m.name}</div>
+                  <div className="text-xs text-muted-foreground">solly.link/{m.slug}</div>
                 </div>
-                <h3 className="mt-4 font-semibold">{title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{desc}</p>
+                <div className="flex items-center gap-4">
+                  <span className="inline-flex items-center gap-1 text-sm text-muted-foreground"><Users className="h-3.5 w-3.5"/>{counts[m.id] ?? 0}</span>
+                  <Link to="/m/$slug" params={{ slug: m.slug }} className="rounded-md border border-border px-2.5 py-1 text-xs hover:bg-muted">Open</Link>
+                </div>
               </div>
             ))}
           </div>
-        </section>
+        )}
+      </div>
+    </div>
+  );
+}
 
-        {/* Solly Stripe subscription */}
-        <section className="mt-16">
-          <div className="relative overflow-hidden rounded-3xl border border-primary/40 bg-gradient-to-br from-primary/15 via-surface to-accent/10 p-8 sm:p-12">
-            <div className="absolute inset-0 -z-10 bg-[var(--gradient-mesh)] opacity-30 blur-2xl" />
-            <div className="flex flex-wrap items-start justify-between gap-6">
-              <div className="max-w-xl">
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-primary/20 px-3 py-1 text-xs font-bold text-primary">
-                  <Crown className="h-3.5 w-3.5" /> SOLLY STRIPE
-                </div>
-                <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Upgrade to Solly Stripe</h2>
-                <p className="mt-2 text-muted-foreground">Everything a growing community needs — bots, apps, analytics and priority support in one plan.</p>
-              </div>
-              <div className="text-right">
-                <div className="text-4xl font-black">$19<span className="text-base font-medium text-muted-foreground">/mo</span></div>
-                <div className="text-xs text-muted-foreground">Billed monthly · Cancel anytime</div>
-              </div>
+function BotsView() {
+  const bots = [
+    { name: "Solly Bot", desc: "Auto role assignment, welcome DMs and tier syncing.", color: "bg-primary/15 text-primary", status: "Ready" },
+    { name: "Moderator AI", desc: "Auto-mod spam, slurs and scam links in your server.", color: "bg-accent/15 text-accent", status: "Ready" },
+    { name: "Event Bot", desc: "RSVPs, reminders and calendar sync for member events.", color: "bg-primary/15 text-primary", status: "Ready" },
+    { name: "Growth Bot", desc: "Referral tracking and shout-outs when members bring friends.", color: "bg-accent/15 text-accent", status: "Beta" },
+  ];
+  const connect = (name: string) => toast.success(`${name} connected — head to your Discord to finish setup.`);
+  return (
+    <div>
+      <PageHeader icon={Bot} title="Solly Bots" desc="One-click Discord bots that keep your community running while you sleep." />
+      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        {bots.map((b) => (
+          <div key={b.name} className="card-surface flex flex-col rounded-2xl p-5">
+            <div className="flex items-start justify-between">
+              <div className={`flex h-10 w-10 items-center justify-center rounded-lg ${b.color}`}><Bot className="h-5 w-5" /></div>
+              <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-semibold text-accent">{b.status}</span>
             </div>
+            <h3 className="mt-4 font-semibold">{b.name}</h3>
+            <p className="mt-1 flex-1 text-sm text-muted-foreground">{b.desc}</p>
+            <button onClick={() => connect(b.name)} className="btn-primary mt-4 inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold">
+              <Plug className="h-3.5 w-3.5" /> Connect bot
+            </button>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {[
-                { icon: Users, text: "Unlimited members & tiers" },
-                { icon: Bot, text: "Solly Bot for Discord automation" },
-                { icon: Blocks, text: "Full app marketplace access" },
-                { icon: BarChart3, text: "Advanced analytics dashboard" },
-                { icon: Palette, text: "Custom branding & domain" },
-                { icon: Zap, text: "Instant Stripe payouts" },
-                { icon: Shield, text: "Fraud & spam protection" },
-                { icon: MessageSquare, text: "Priority email & DM support" },
-                { icon: Calendar, text: "Events & ticketing built-in" },
-                { icon: Gift, text: "Rewards & loyalty program" },
-                { icon: Trophy, text: "Featured placement in directory" },
-                { icon: LineChart, text: "Revenue & churn reports" },
-                { icon: Rocket, text: "Early access to new features" },
-              ].map(({ icon: Icon, text }) => (
-                <li key={text} className="flex items-start gap-2 rounded-xl bg-surface/60 p-3 text-sm">
-                  <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-accent/20 text-accent">
-                    <Check className="h-3.5 w-3.5" strokeWidth={3} />
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <Icon className="h-3.5 w-3.5 text-muted-foreground" />
-                    <span>{text}</span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href="https://buy.stripe.com/test_bJeaEY3MteYZ2EM4Sw7g401"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold"
-              >
-                <Sparkles className="h-4 w-4" /> Subscribe with Stripe
-              </a>
-              <span className="text-xs text-muted-foreground">Secure checkout powered by Stripe · Test mode</span>
+function AppsView() {
+  const apps = [
+    { icon: MessageSquare, name: "AutoDM", tag: "Messaging" },
+    { icon: Wallet, name: "Stripe Payouts", tag: "Payments" },
+    { icon: Globe, name: "Zapier", tag: "Automation" },
+    { icon: Calendar, name: "Event Kit", tag: "Events" },
+    { icon: Trophy, name: "Leaderboards", tag: "Engagement" },
+    { icon: Rocket, name: "Growth AI", tag: "Marketing" },
+    { icon: LineChart, name: "Notion Sync", tag: "Docs" },
+    { icon: Shield, name: "Fraud Guard", tag: "Security" },
+  ];
+  return (
+    <div>
+      <PageHeader icon={Blocks} title="App marketplace" desc="Drop-in integrations to extend every Solly membership." />
+      <div className="mt-6 flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-2 text-sm">
+        <Search className="h-4 w-4 text-muted-foreground" />
+        <input className="flex-1 bg-transparent outline-none placeholder:text-muted-foreground" placeholder="Search apps…" />
+      </div>
+      <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {apps.map(({ icon: Icon, name, tag }) => (
+          <div key={name} className="card-surface flex items-center gap-3 rounded-xl p-4">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/15 text-primary"><Icon className="h-5 w-5" /></div>
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-sm font-semibold">{name}</div>
+              <div className="text-xs text-muted-foreground">{tag}</div>
             </div>
+            <button onClick={() => toast.success(`${name} installed`)} className="rounded-md border border-border px-2.5 py-1 text-xs font-medium hover:bg-muted">Install</button>
           </div>
-        </section>
+        ))}
+      </div>
+    </div>
+  );
+}
 
-        {/* Bots & apps quick strip */}
-        <section className="mt-16">
-          <h2 className="text-2xl font-bold">Bots & apps</h2>
-          <p className="mt-1 text-sm text-muted-foreground">One-click integrations you can drop into any membership.</p>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { icon: Bot, name: "Solly Bot", tag: "Discord" },
-              { icon: MessageSquare, name: "AutoDM", tag: "Messaging" },
-              { icon: Wallet, name: "Stripe Payouts", tag: "Payments" },
-              { icon: Globe, name: "Zapier", tag: "Automation" },
-              { icon: HeadphonesIcon, name: "Support Inbox", tag: "Support" },
-              { icon: Calendar, name: "Event Kit", tag: "Events" },
-              { icon: Trophy, name: "Leaderboards", tag: "Engagement" },
-              { icon: Rocket, name: "Growth AI", tag: "Marketing" },
-            ].map(({ icon: Icon, name, tag }) => (
-              <div key={name} className="flex items-center gap-3 rounded-xl border border-border bg-surface/60 p-4 transition hover:border-primary/40 hover:bg-surface">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/15 text-primary">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="truncate text-sm font-semibold">{name}</div>
-                  <div className="text-xs text-muted-foreground">{tag}</div>
-                </div>
-                <button className="rounded-md border border-border px-2 py-1 text-[11px] font-medium hover:bg-muted">Add</button>
-              </div>
-            ))}
+function AnalyticsView({ totalMembers, memberships }: { totalMembers: number; memberships: number }) {
+  return (
+    <div>
+      <PageHeader icon={BarChart3} title="Analytics" desc="Track visits, conversion, churn and revenue." />
+      <div className="mt-8 grid gap-3 sm:grid-cols-4">
+        <StatCard icon={Users} label="Members" value={totalMembers} />
+        <StatCard icon={Blocks} label="Memberships" value={memberships} />
+        <StatCard icon={LineChart} label="Conversion" value="—" hint="Available on Solly Stripe" />
+        <StatCard icon={Wallet} label="MRR" value="$0" hint="Enable Stripe to track" />
+      </div>
+      <div className="card-surface mt-6 rounded-2xl p-8 text-center text-sm text-muted-foreground">
+        Detailed charts unlock with <button className="font-semibold text-primary hover:underline" onClick={() => toast.info("Upgrade to Solly Stripe from the sidebar")}>Solly Stripe</button>.
+      </div>
+    </div>
+  );
+}
+
+function AnnouncementsView() {
+  const [msg, setMsg] = useState("");
+  return (
+    <div>
+      <PageHeader icon={Bell} title="Announcements" desc="Broadcast to your members by email, DM or Discord." />
+      <div className="card-surface mt-8 rounded-2xl p-5">
+        <textarea value={msg} onChange={(e) => setMsg(e.target.value)} rows={5}
+          placeholder="What do you want to announce?"
+          className="w-full resize-none rounded-lg border border-border bg-background p-3 text-sm outline-none focus:border-primary" />
+        <div className="mt-3 flex justify-end gap-2">
+          <button onClick={() => setMsg("")} className="rounded-lg border border-border px-3 py-2 text-xs font-medium hover:bg-muted">Clear</button>
+          <button onClick={() => { if (!msg.trim()) return toast.error("Write something first"); toast.success("Announcement queued"); setMsg(""); }}
+            className="btn-primary rounded-lg px-4 py-2 text-xs font-semibold">Send announcement</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function BrandingView() {
+  const [color, setColor] = useState("#5865F2");
+  return (
+    <div>
+      <PageHeader icon={Palette} title="Branding" desc="Match Solly to your brand — colors, banners and logo." />
+      <div className="card-surface mt-8 grid gap-6 rounded-2xl p-6 sm:grid-cols-2">
+        <div>
+          <label className="text-xs font-semibold uppercase text-muted-foreground">Accent color</label>
+          <div className="mt-2 flex items-center gap-3">
+            <input type="color" value={color} onChange={(e) => setColor(e.target.value)} className="h-10 w-16 cursor-pointer rounded border border-border bg-transparent" />
+            <span className="text-sm">{color}</span>
           </div>
-        </section>
-      </main>
+        </div>
+        <div>
+          <label className="text-xs font-semibold uppercase text-muted-foreground">Preview</label>
+          <div className="mt-2 rounded-xl p-6 text-center text-sm font-semibold text-white" style={{ backgroundColor: color }}>
+            Your brand
+          </div>
+        </div>
+      </div>
+      <button onClick={() => toast.success("Branding saved")} className="btn-primary mt-4 rounded-lg px-4 py-2 text-xs font-semibold">Save branding</button>
+    </div>
+  );
+}
+
+function DiscoveryView() {
+  return (
+    <div>
+      <PageHeader icon={Megaphone} title="Discovery boost" desc="Get featured in the Solly directory." />
+      <div className="card-surface mt-8 rounded-2xl p-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <div className="text-sm font-semibold">Directory listing</div>
+            <div className="text-xs text-muted-foreground">Show your memberships in Solly's public directory.</div>
+          </div>
+          <button onClick={() => toast.success("Directory listing enabled")} className="btn-primary rounded-lg px-3 py-1.5 text-xs font-semibold">Enable</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function EventsView() {
+  return (
+    <div>
+      <PageHeader icon={Calendar} title="Events" desc="Ticketed hangouts, AMAs and workshops." />
+      <div className="card-surface mt-8 rounded-2xl p-8 text-center">
+        <Calendar className="mx-auto h-10 w-10 text-muted-foreground" />
+        <p className="mt-3 text-sm text-muted-foreground">No events yet.</p>
+        <button onClick={() => toast.info("Event creation opens with Solly Stripe")} className="btn-primary mt-4 rounded-lg px-4 py-2 text-xs font-semibold">
+          <Plus className="mr-1 inline h-3.5 w-3.5" /> Create event
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function RewardsView() {
+  return (
+    <div>
+      <PageHeader icon={Gift} title="Rewards" desc="Drops, giveaways and loyalty points for your members." />
+      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        {[
+          { icon: Gift, name: "Monthly drop", desc: "Auto-send perks to long-time members." },
+          { icon: Trophy, name: "Loyalty points", desc: "Reward activity with redeemable points." },
+        ].map(({ icon: Icon, name, desc }) => (
+          <div key={name} className="card-surface rounded-2xl p-5">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/15 text-accent"><Icon className="h-5 w-5" /></div>
+            <h3 className="mt-3 font-semibold">{name}</h3>
+            <p className="mt-1 text-sm text-muted-foreground">{desc}</p>
+            <button onClick={() => toast.success(`${name} activated`)} className="mt-4 rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:bg-muted">Activate</button>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function BillingView({ onBack }: { onBack: () => void }) {
+  const benefits = [
+    { icon: Users, text: "Unlimited members & tiers" },
+    { icon: Bot, text: "Solly Bot for Discord automation" },
+    { icon: Blocks, text: "Full app marketplace access" },
+    { icon: BarChart3, text: "Advanced analytics dashboard" },
+    { icon: Palette, text: "Custom branding & domain" },
+    { icon: Zap, text: "Instant Stripe payouts" },
+    { icon: Shield, text: "Fraud & spam protection" },
+    { icon: MessageSquare, text: "Priority email & DM support" },
+    { icon: Calendar, text: "Events & ticketing built-in" },
+    { icon: Gift, text: "Rewards & loyalty program" },
+    { icon: Trophy, text: "Featured placement in directory" },
+    { icon: LineChart, text: "Revenue & churn reports" },
+    { icon: Rocket, text: "Early access to new features" },
+  ];
+  return (
+    <div>
+      <button onClick={onBack} className="mb-4 text-xs text-muted-foreground hover:text-foreground">← Back to overview</button>
+      <div className="relative overflow-hidden rounded-3xl border border-primary/40 bg-gradient-to-br from-primary/15 via-surface to-accent/10 p-8 sm:p-12">
+        <div className="absolute inset-0 -z-10 bg-[var(--gradient-mesh)] opacity-30 blur-2xl" />
+        <div className="flex flex-wrap items-start justify-between gap-6">
+          <div className="max-w-xl">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-primary/20 px-3 py-1 text-xs font-bold text-primary">
+              <Crown className="h-3.5 w-3.5" /> SOLLY STRIPE
+            </div>
+            <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Upgrade to Solly Stripe</h2>
+            <p className="mt-2 text-muted-foreground">Everything a growing community needs — bots, apps, analytics and priority support.</p>
+          </div>
+          <div className="text-right">
+            <div className="text-4xl font-black">$19<span className="text-base font-medium text-muted-foreground">/mo</span></div>
+            <div className="text-xs text-muted-foreground">Billed monthly · Cancel anytime</div>
+          </div>
+        </div>
+        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {benefits.map(({ icon: Icon, text }) => (
+            <li key={text} className="flex items-start gap-2 rounded-xl bg-surface/60 p-3 text-sm">
+              <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-accent/20 text-accent">
+                <Check className="h-3.5 w-3.5" strokeWidth={3} />
+              </div>
+              <div className="flex items-center gap-1.5">
+                <Icon className="h-3.5 w-3.5 text-muted-foreground" />
+                <span>{text}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <a href="https://buy.stripe.com/test_bJeaEY3MteYZ2EM4Sw7g401" target="_blank" rel="noopener noreferrer"
+            className="btn-primary inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold">
+            <Sparkles className="h-4 w-4" /> Subscribe with Stripe <ArrowRight className="h-4 w-4" />
+          </a>
+          <span className="text-xs text-muted-foreground">Secure checkout · Test mode</span>
+        </div>
+      </div>
     </div>
   );
 }
