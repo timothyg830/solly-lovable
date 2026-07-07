@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/use-auth";
 import { Nav } from "@/components/Nav";
-import { Plus, ExternalLink, Copy, Users } from "lucide-react";
+import { Plus, ExternalLink, Copy, Users, Bot, Blocks, BarChart3, Bell, Palette, Megaphone, Sparkles, Check, Crown, Zap, Shield, MessageSquare, Calendar, Gift, Trophy, Wallet, LineChart, HeadphonesIcon, Globe, Rocket } from "lucide-react";
 
 export const Route = createFileRoute("/dashboard")({ component: Dashboard });
 
