@@ -96,6 +96,127 @@ function Dashboard() {
             </div>
           )}
         </div>
+
+        {/* More features */}
+        <section className="mt-16">
+          <div className="flex items-end justify-between">
+            <div>
+              <h2 className="text-2xl font-bold">Grow your community</h2>
+              <p className="mt-1 text-sm text-muted-foreground">Tools, bots and apps to power up every Solly membership.</p>
+            </div>
+            <span className="hidden rounded-full bg-primary/15 px-3 py-1 text-xs font-semibold text-primary sm:inline">6 new</span>
+          </div>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { icon: Users, title: "Members", desc: "Browse everyone who joined, filter by tier, and reach out one-by-one." },
+              { icon: Bot, title: "Solly Bot", desc: "Auto-assign Discord roles, welcome new members and post tier updates." },
+              { icon: Blocks, title: "App marketplace", desc: "Plug in apps like Zapier, Notion, Beehiiv, YouTube and Twitch." },
+              { icon: BarChart3, title: "Analytics", desc: "Track visits, conversion, churn and revenue for every tier." },
+              { icon: Bell, title: "Announcements", desc: "Broadcast to members by email, DM or Discord channel in one click." },
+              { icon: Palette, title: "Custom branding", desc: "Match your Solly page to your brand — colors, banner and logo." },
+              { icon: Megaphone, title: "Discovery boost", desc: "Get featured in the Solly directory and pulled into search." },
+              { icon: Calendar, title: "Events", desc: "Ticketed hangouts, AMAs and workshops right inside your Discord." },
+              { icon: Gift, title: "Perks & rewards", desc: "Drops, giveaways and loyalty points that reward long-time members." },
+            ].map(({ icon: Icon, title, desc }) => (
+              <div key={title} className="card-surface group rounded-2xl p-6 transition hover:border-primary/40">
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <h3 className="mt-4 font-semibold">{title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Solly Stripe subscription */}
+        <section className="mt-16">
+          <div className="relative overflow-hidden rounded-3xl border border-primary/40 bg-gradient-to-br from-primary/15 via-surface to-accent/10 p-8 sm:p-12">
+            <div className="absolute inset-0 -z-10 bg-[var(--gradient-mesh)] opacity-30 blur-2xl" />
+            <div className="flex flex-wrap items-start justify-between gap-6">
+              <div className="max-w-xl">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-primary/20 px-3 py-1 text-xs font-bold text-primary">
+                  <Crown className="h-3.5 w-3.5" /> SOLLY STRIPE
+                </div>
+                <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Upgrade to Solly Stripe</h2>
+                <p className="mt-2 text-muted-foreground">Everything a growing community needs — bots, apps, analytics and priority support in one plan.</p>
+              </div>
+              <div className="text-right">
+                <div className="text-4xl font-black">$19<span className="text-base font-medium text-muted-foreground">/mo</span></div>
+                <div className="text-xs text-muted-foreground">Billed monthly · Cancel anytime</div>
+              </div>
+            </div>
+
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                { icon: Users, text: "Unlimited members & tiers" },
+                { icon: Bot, text: "Solly Bot for Discord automation" },
+                { icon: Blocks, text: "Full app marketplace access" },
+                { icon: BarChart3, text: "Advanced analytics dashboard" },
+                { icon: Palette, text: "Custom branding & domain" },
+                { icon: Zap, text: "Instant Stripe payouts" },
+                { icon: Shield, text: "Fraud & spam protection" },
+                { icon: MessageSquare, text: "Priority email & DM support" },
+                { icon: Calendar, text: "Events & ticketing built-in" },
+                { icon: Gift, text: "Rewards & loyalty program" },
+                { icon: Trophy, text: "Featured placement in directory" },
+                { icon: LineChart, text: "Revenue & churn reports" },
+                { icon: Rocket, text: "Early access to new features" },
+              ].map(({ icon: Icon, text }) => (
+                <li key={text} className="flex items-start gap-2 rounded-xl bg-surface/60 p-3 text-sm">
+                  <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-accent/20 text-accent">
+                    <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <Icon className="h-3.5 w-3.5 text-muted-foreground" />
+                    <span>{text}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href="https://buy.stripe.com/test_bJeaEY3MteYZ2EM4Sw7g401"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold"
+              >
+                <Sparkles className="h-4 w-4" /> Subscribe with Stripe
+              </a>
+              <span className="text-xs text-muted-foreground">Secure checkout powered by Stripe · Test mode</span>
+            </div>
+          </div>
+        </section>
+
+        {/* Bots & apps quick strip */}
+        <section className="mt-16">
+          <h2 className="text-2xl font-bold">Bots & apps</h2>
+          <p className="mt-1 text-sm text-muted-foreground">One-click integrations you can drop into any membership.</p>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { icon: Bot, name: "Solly Bot", tag: "Discord" },
+              { icon: MessageSquare, name: "AutoDM", tag: "Messaging" },
+              { icon: Wallet, name: "Stripe Payouts", tag: "Payments" },
+              { icon: Globe, name: "Zapier", tag: "Automation" },
+              { icon: HeadphonesIcon, name: "Support Inbox", tag: "Support" },
+              { icon: Calendar, name: "Event Kit", tag: "Events" },
+              { icon: Trophy, name: "Leaderboards", tag: "Engagement" },
+              { icon: Rocket, name: "Growth AI", tag: "Marketing" },
+            ].map(({ icon: Icon, name, tag }) => (
+              <div key={name} className="flex items-center gap-3 rounded-xl border border-border bg-surface/60 p-4 transition hover:border-primary/40 hover:bg-surface">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/15 text-primary">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-sm font-semibold">{name}</div>
+                  <div className="text-xs text-muted-foreground">{tag}</div>
+                </div>
+                <button className="rounded-md border border-border px-2 py-1 text-[11px] font-medium hover:bg-muted">Add</button>
+              </div>
+            ))}
+          </div>
+        </section>
       </main>
     </div>
   );
