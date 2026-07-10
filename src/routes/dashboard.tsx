@@ -603,10 +603,12 @@ function BillingView({ onBack }: { onBack: () => void }) {
           ))}
         </ul>
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a href="https://buy.stripe.com/test_bJeaEY3MteYZ2EM4Sw7g401" target="_blank" rel="noopener noreferrer"
+          <button onClick={() => openStripeCheckout()}
             className="btn-primary inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold">
             <Sparkles className="h-4 w-4" /> Subscribe with Stripe <ArrowRight className="h-4 w-4" />
-          </a>
+          </button>
+          <a href={STRIPE_CHECKOUT_URL} target="_blank" rel="noopener noreferrer"
+            className="text-xs text-muted-foreground underline hover:text-foreground">Open checkout link</a>
           <span className="text-xs text-muted-foreground">Secure checkout · Test mode</span>
         </div>
       </div>
