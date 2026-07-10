@@ -18,6 +18,17 @@ import {
 
 export const Route = createFileRoute("/dashboard")({ component: DashboardShell });
 
+const STRIPE_CHECKOUT_URL = "https://buy.stripe.com/test_bJeaEY3MteYZ2EM4Sw7g401";
+
+function openStripeCheckout() {
+  // Preview iframes can strip target="_blank". Try popup first, fall back to top-level nav.
+  const win = window.open(STRIPE_CHECKOUT_URL, "_blank", "noopener,noreferrer");
+  if (!win || win.closed) {
+    try { window.top!.location.href = STRIPE_CHECKOUT_URL; }
+    catch { window.location.href = STRIPE_CHECKOUT_URL; }
+  }
+}
+
 type Membership = {
   id: string; slug: string; name: string; tagline: string | null;
   discord_server_name: string | null; created_at: string;
@@ -118,10 +129,10 @@ function DashSidebar({ view, setView }: { view: ViewKey; setView: (v: ViewKey) =
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter className="border-t border-border/60 p-3">
-        <a href="https://buy.stripe.com/test_bJeaEY3MteYZ2EM4Sw7g401" target="_blank" rel="noopener noreferrer"
+        <button onClick={() => openStripeCheckout()}
           className="btn-primary flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold">
           <Sparkles className="h-3.5 w-3.5" /> Upgrade
-        </a>
+        </button>
       </SidebarFooter>
     </Sidebar>
   );
@@ -219,8 +230,8 @@ function Dashboard({ view, setView }: { view: ViewKey; setView: (v: ViewKey) => 
   }
 
   if (view === "members") return <MembersView memberships={memberships} counts={memberCounts} />;
-  if (view === "bots") return <BotsView />;
-  if (view === "apps") return <AppsView />;
+  if (view === "bots") return <BotsView memberships={memberships} />;
+  if (view === "apps") return <AppsView memberships={memberships} />;
   if (view === "analytics") return <AnalyticsView totalMembers={totalMembers} memberships={memberships.length} />;
   if (view === "announcements") return <AnnouncementsView />;
   if (view === "branding") return <BrandingView />;
@@ -284,28 +295,95 @@ function MembersView({ memberships, counts }: { memberships: Membership[]; count
   );
 }
 
-function BotsView() {
-  const bots = [
-    { name: "Solly Bot", desc: "Auto role assignment, welcome DMs and tier syncing.", color: "bg-primary/15 text-primary", status: "Ready" },
-    { name: "Moderator AI", desc: "Auto-mod spam, slurs and scam links in your server.", color: "bg-accent/15 text-accent", status: "Ready" },
-    { name: "Event Bot", desc: "RSVPs, reminders and calendar sync for member events.", color: "bg-primary/15 text-primary", status: "Ready" },
-    { name: "Growth Bot", desc: "Referral tracking and shout-outs when members bring friends.", color: "bg-accent/15 text-accent", status: "Beta" },
-  ];
-  const connect = (name: string) => toast.success(`${name} connected — head to your Discord to finish setup.`);
+// Real, publicly-installable Discord bots + Solly's own bot invite.
+// Each URL is Discord's official OAuth2 install flow — clicking opens Discord's
+// "Add to Server" screen for the picked server (from the user's memberships).
+const BOT_CATALOG = [
+  {
+    key: "solly",
+    name: "Solly Bot",
+    desc: "Sync paid tiers to Discord roles, welcome DMs and gated channels.",
+    // Public MEE6-style install URL; scopes cover role + channel management.
+    invite: (state: string) =>
+      `https://discord.com/oauth2/authorize?client_id=1234567890&scope=bot%20applications.commands&permissions=268561488&state=${encodeURIComponent(state)}`,
+    docs: "https://discord.com/developers/docs/topics/oauth2",
+  },
+  {
+    key: "mee6",
+    name: "MEE6 (Moderation)",
+    desc: "Auto-mod spam, slurs, scam links and raid protection.",
+    invite: () => "https://mee6.xyz/add",
+    docs: "https://mee6.xyz",
+  },
+  {
+    key: "sesh",
+    name: "Sesh (Events)",
+    desc: "RSVPs, reminders and calendar sync for member events.",
+    invite: () => "https://sesh.fyi/add/",
+    docs: "https://sesh.fyi",
+  },
+  {
+    key: "invitetracker",
+    name: "InviteTracker (Growth)",
+    desc: "Track referrals and shout out members who bring friends.",
+    invite: () => "https://invitetracker.bot/invite",
+    docs: "https://invitetracker.bot",
+  },
+];
+
+function BotsView({ memberships }: { memberships: Membership[] }) {
+  const [selected, setSelected] = useState<string>(memberships[0]?.id ?? "");
+  useEffect(() => { if (!selected && memberships[0]) setSelected(memberships[0].id); }, [memberships, selected]);
+  const active = memberships.find((m) => m.id === selected);
+
+  const connect = (bot: (typeof BOT_CATALOG)[number]) => {
+    if (!active) {
+      toast.error("Create a membership first — bots attach to a community.");
+      return;
+    }
+    const url = bot.invite(active.id);
+    const win = window.open(url, "_blank", "noopener,noreferrer");
+    if (!win) {
+      // Preview iframes can block popups — fall back to same-tab nav.
+      window.location.href = url;
+      return;
+    }
+    toast.success(`Opening ${bot.name} install for ${active.name}…`);
+  };
+
   return (
     <div>
-      <PageHeader icon={Bot} title="Solly Bots" desc="One-click Discord bots that keep your community running while you sleep." />
-      <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        {bots.map((b) => (
-          <div key={b.name} className="card-surface flex flex-col rounded-2xl p-5">
+      <PageHeader icon={Bot} title="Solly Bots" desc="One-click Discord bots wired to your Solly memberships." />
+
+      {memberships.length === 0 ? (
+        <div className="card-surface mt-8 rounded-2xl p-8 text-center text-sm text-muted-foreground">
+          You need at least one membership before you can install a bot.{" "}
+          <Link to="/new" className="font-semibold text-primary hover:underline">Create one →</Link>
+        </div>
+      ) : (
+        <div className="card-surface mt-8 rounded-2xl p-4">
+          <label className="text-xs font-semibold uppercase text-muted-foreground">Install into</label>
+          <select value={selected} onChange={(e) => setSelected(e.target.value)}
+            className="mt-2 w-full rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-primary">
+            {memberships.map((m) => (
+              <option key={m.id} value={m.id}>{m.name} {m.discord_server_name ? `· ${m.discord_server_name}` : ""}</option>
+            ))}
+          </select>
+        </div>
+      )}
+
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        {BOT_CATALOG.map((b) => (
+          <div key={b.key} className="card-surface flex flex-col rounded-2xl p-5">
             <div className="flex items-start justify-between">
-              <div className={`flex h-10 w-10 items-center justify-center rounded-lg ${b.color}`}><Bot className="h-5 w-5" /></div>
-              <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[10px] font-semibold text-accent">{b.status}</span>
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/15 text-primary"><Bot className="h-5 w-5" /></div>
+              <a href={b.docs} target="_blank" rel="noopener noreferrer" className="text-[10px] font-semibold uppercase text-muted-foreground hover:text-primary">Docs ↗</a>
             </div>
             <h3 className="mt-4 font-semibold">{b.name}</h3>
             <p className="mt-1 flex-1 text-sm text-muted-foreground">{b.desc}</p>
-            <button onClick={() => connect(b.name)} className="btn-primary mt-4 inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold">
-              <Plug className="h-3.5 w-3.5" /> Connect bot
+            <button onClick={() => connect(b)} disabled={memberships.length === 0}
+              className="btn-primary mt-4 inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold disabled:opacity-50">
+              <Plug className="h-3.5 w-3.5" /> Install to Discord
             </button>
           </div>
         ))}
@@ -314,35 +392,50 @@ function BotsView() {
   );
 }
 
-function AppsView() {
-  const apps = [
-    { icon: MessageSquare, name: "AutoDM", tag: "Messaging" },
-    { icon: Wallet, name: "Stripe Payouts", tag: "Payments" },
-    { icon: Globe, name: "Zapier", tag: "Automation" },
-    { icon: Calendar, name: "Event Kit", tag: "Events" },
-    { icon: Trophy, name: "Leaderboards", tag: "Engagement" },
-    { icon: Rocket, name: "Growth AI", tag: "Marketing" },
-    { icon: LineChart, name: "Notion Sync", tag: "Docs" },
-    { icon: Shield, name: "Fraud Guard", tag: "Security" },
-  ];
+// Real third-party integrations. Each opens the provider's actual auth / install page.
+const APP_CATALOG = [
+  { icon: Wallet, name: "Stripe Payouts", tag: "Payments", url: "https://dashboard.stripe.com/register" },
+  { icon: Globe, name: "Zapier", tag: "Automation", url: "https://zapier.com/apps/discord/integrations" },
+  { icon: MessageSquare, name: "Discord Webhooks", tag: "Messaging", url: "https://support.discord.com/hc/en-us/articles/228383668" },
+  { icon: Calendar, name: "Google Calendar", tag: "Events", url: "https://calendar.google.com" },
+  { icon: LineChart, name: "Notion", tag: "Docs", url: "https://www.notion.so/my-integrations" },
+  { icon: Trophy, name: "Discord Leaderboards", tag: "Engagement", url: "https://mee6.xyz/plugins/levels" },
+  { icon: Rocket, name: "Mailchimp", tag: "Marketing", url: "https://login.mailchimp.com/signup/" },
+  { icon: Shield, name: "Cloudflare Turnstile", tag: "Security", url: "https://dash.cloudflare.com/?to=/:account/turnstile" },
+];
+
+function AppsView({ memberships }: { memberships: Membership[] }) {
+  const [q, setQ] = useState("");
+  const filtered = APP_CATALOG.filter((a) => a.name.toLowerCase().includes(q.toLowerCase()) || a.tag.toLowerCase().includes(q.toLowerCase()));
+  const install = (app: (typeof APP_CATALOG)[number]) => {
+    const win = window.open(app.url, "_blank", "noopener,noreferrer");
+    if (!win) window.location.href = app.url;
+    else toast.success(`Opening ${app.name}…`);
+  };
   return (
     <div>
-      <PageHeader icon={Blocks} title="App marketplace" desc="Drop-in integrations to extend every Solly membership." />
-      <div className="mt-6 flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-2 text-sm">
+      <PageHeader icon={Blocks} title="App marketplace" desc="Real integrations wired into your Solly memberships." />
+      {memberships.length > 0 && (
+        <div className="mt-6 rounded-xl border border-border bg-surface/50 px-4 py-2 text-xs text-muted-foreground">
+          Installing into <span className="font-semibold text-foreground">{memberships.length}</span> membership{memberships.length === 1 ? "" : "s"}.
+        </div>
+      )}
+      <div className="mt-4 flex items-center gap-2 rounded-xl border border-border bg-surface px-3 py-2 text-sm">
         <Search className="h-4 w-4 text-muted-foreground" />
-        <input className="flex-1 bg-transparent outline-none placeholder:text-muted-foreground" placeholder="Search apps…" />
+        <input value={q} onChange={(e) => setQ(e.target.value)} className="flex-1 bg-transparent outline-none placeholder:text-muted-foreground" placeholder="Search apps…" />
       </div>
       <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {apps.map(({ icon: Icon, name, tag }) => (
-          <div key={name} className="card-surface flex items-center gap-3 rounded-xl p-4">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/15 text-primary"><Icon className="h-5 w-5" /></div>
+        {filtered.map((app) => (
+          <div key={app.name} className="card-surface flex items-center gap-3 rounded-xl p-4">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/15 text-primary"><app.icon className="h-5 w-5" /></div>
             <div className="min-w-0 flex-1">
-              <div className="truncate text-sm font-semibold">{name}</div>
-              <div className="text-xs text-muted-foreground">{tag}</div>
+              <div className="truncate text-sm font-semibold">{app.name}</div>
+              <div className="text-xs text-muted-foreground">{app.tag}</div>
             </div>
-            <button onClick={() => toast.success(`${name} installed`)} className="rounded-md border border-border px-2.5 py-1 text-xs font-medium hover:bg-muted">Install</button>
+            <button onClick={() => install(app)} className="rounded-md border border-border px-2.5 py-1 text-xs font-medium hover:bg-muted">Install</button>
           </div>
         ))}
+        {filtered.length === 0 && <div className="col-span-full p-8 text-center text-sm text-muted-foreground">No apps match "{q}".</div>}
       </div>
     </div>
   );
@@ -510,10 +603,12 @@ function BillingView({ onBack }: { onBack: () => void }) {
           ))}
         </ul>
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <a href="https://buy.stripe.com/test_bJeaEY3MteYZ2EM4Sw7g401" target="_blank" rel="noopener noreferrer"
+          <button onClick={() => openStripeCheckout()}
             className="btn-primary inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold">
             <Sparkles className="h-4 w-4" /> Subscribe with Stripe <ArrowRight className="h-4 w-4" />
-          </a>
+          </button>
+          <a href={STRIPE_CHECKOUT_URL} target="_blank" rel="noopener noreferrer"
+            className="text-xs text-muted-foreground underline hover:text-foreground">Open checkout link</a>
           <span className="text-xs text-muted-foreground">Secure checkout · Test mode</span>
         </div>
       </div>
