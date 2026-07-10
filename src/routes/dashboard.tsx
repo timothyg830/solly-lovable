@@ -219,8 +219,8 @@ function Dashboard({ view, setView }: { view: ViewKey; setView: (v: ViewKey) => 
   }
 
   if (view === "members") return <MembersView memberships={memberships} counts={memberCounts} />;
-  if (view === "bots") return <BotsView />;
-  if (view === "apps") return <AppsView />;
+  if (view === "bots") return <BotsView memberships={memberships} />;
+  if (view === "apps") return <AppsView memberships={memberships} />;
   if (view === "analytics") return <AnalyticsView totalMembers={totalMembers} memberships={memberships.length} />;
   if (view === "announcements") return <AnnouncementsView />;
   if (view === "branding") return <BrandingView />;
