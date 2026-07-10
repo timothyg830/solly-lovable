@@ -18,6 +18,17 @@ import {
 
 export const Route = createFileRoute("/dashboard")({ component: DashboardShell });
 
+const STRIPE_CHECKOUT_URL = "https://buy.stripe.com/test_bJeaEY3MteYZ2EM4Sw7g401";
+
+function openStripeCheckout() {
+  // Preview iframes can strip target="_blank". Try popup first, fall back to top-level nav.
+  const win = window.open(STRIPE_CHECKOUT_URL, "_blank", "noopener,noreferrer");
+  if (!win || win.closed) {
+    try { window.top!.location.href = STRIPE_CHECKOUT_URL; }
+    catch { window.location.href = STRIPE_CHECKOUT_URL; }
+  }
+}
+
 type Membership = {
   id: string; slug: string; name: string; tagline: string | null;
   discord_server_name: string | null; created_at: string;
