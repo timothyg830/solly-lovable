@@ -118,10 +118,10 @@ function DashSidebar({ view, setView }: { view: ViewKey; setView: (v: ViewKey) =
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter className="border-t border-border/60 p-3">
-        <a href="https://buy.stripe.com/test_bJeaEY3MteYZ2EM4Sw7g401" target="_blank" rel="noopener noreferrer"
+        <button onClick={() => openStripeCheckout()}
           className="btn-primary flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold">
           <Sparkles className="h-3.5 w-3.5" /> Upgrade
-        </a>
+        </button>
       </SidebarFooter>
     </Sidebar>
   );
