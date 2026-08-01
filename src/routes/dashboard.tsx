@@ -8,8 +8,9 @@ import {
   Plus, ExternalLink, Copy, Users, Bot, Blocks, BarChart3, Bell, Palette,
   Megaphone, Sparkles, Check, Crown, Zap, Shield, MessageSquare, Calendar,
   Gift, Trophy, Wallet, LineChart, Globe, Rocket, LayoutDashboard, Search,
-  Plug, Settings, ArrowRight,
+  Plug, Settings, ArrowRight, Lightbulb,
 } from "lucide-react";
+import { FeatureRequestsView } from "@/components/FeatureRequestsView";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
   SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger,
@@ -36,7 +37,7 @@ type Membership = {
 
 type ViewKey =
   | "overview" | "members" | "bots" | "apps" | "analytics" | "announcements"
-  | "branding" | "discovery" | "events" | "rewards" | "billing";
+  | "branding" | "discovery" | "events" | "rewards" | "requests" | "billing";
 
 const NAV: { key: ViewKey; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { key: "overview", label: "Overview", icon: LayoutDashboard },
@@ -49,6 +50,7 @@ const NAV: { key: ViewKey; label: string; icon: React.ComponentType<{ className?
   { key: "discovery", label: "Discovery boost", icon: Megaphone },
   { key: "events", label: "Events", icon: Calendar },
   { key: "rewards", label: "Rewards", icon: Gift },
+  { key: "requests", label: "Feature requests", icon: Lightbulb },
   { key: "billing", label: "Solly Stripe", icon: Crown },
 ];
 
@@ -103,7 +105,7 @@ function DashSidebar({ view, setView }: { view: ViewKey; setView: (v: ViewKey) =
           <SidebarGroupLabel>Grow</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {NAV.slice(5, 10).map((item) => (
+              {NAV.slice(5, 11).map((item) => (
                 <SidebarMenuItem key={item.key}>
                   <SidebarMenuButton isActive={view === item.key} onClick={() => setView(item.key)}>
                     <item.icon className="h-4 w-4" />
@@ -238,6 +240,7 @@ function Dashboard({ view, setView }: { view: ViewKey; setView: (v: ViewKey) => 
   if (view === "discovery") return <DiscoveryView />;
   if (view === "events") return <EventsView />;
   if (view === "rewards") return <RewardsView />;
+  if (view === "requests") return <FeatureRequestsView userId={user?.id} />;
   if (view === "billing") return <BillingView onBack={() => setView("overview")} />;
   return null;
 }
