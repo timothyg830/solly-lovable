@@ -121,7 +121,46 @@ function Landing() {
       </section>
 
       <footer className="border-t border-border/60 py-8 text-center text-sm text-muted-foreground">
-        Solly · Memberships for Discord communities
+        {/* tinystartups · Launched on Tiny Startups */}
+        <a
+          href="https://www.tinystartups.com/startup/solly"
+          target="_blank"
+          rel="noopener"
+          className="mx-auto mb-6 inline-flex items-center gap-3.5 rounded-[14px] px-5 py-3.5 no-underline"
+          style={{
+            background: 'linear-gradient(#fff,#fff) padding-box, linear-gradient(90deg,#3525E6,#D81FE0,#22B8F0) border-box',
+            border: '2px solid transparent',
+            color: '#0E0B1F',
+            fontFamily: "'Inter', system-ui, sans-serif",
+          }}
+        >
+          <svg width="56" height="56" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="tsg-badge" x1="0.1" y1="0" x2="0.9" y2="1">
+                <stop offset="0%" stopColor="#3525E6" />
+                <stop offset="55%" stopColor="#D81FE0" />
+                <stop offset="100%" stopColor="#22B8F0" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M50 6C52 32 68 48 94 50C68 52 52 68 50 94C48 68 32 52 6 50C32 48 48 32 50 6Z"
+              fill="url(#tsg-badge)"
+            />
+          </svg>
+          <span className="flex flex-col" style={{ lineHeight: 1.15 }}>
+            <span
+              className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em]"
+              style={{ color: '#6A6585' }}
+            >
+              Launched on
+            </span>
+            <span className="text-[22px] font-extrabold tracking-[-0.025em]">Tiny Startups</span>
+            <span className="mt-1 text-[11px]" style={{ color: '#6A6585' }}>
+              tinystartups.com
+            </span>
+          </span>
+        </a>
+        <div>Solly · Memberships for Discord communities</div>
       </footer>
     </div>
   );
