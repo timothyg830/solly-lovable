@@ -14,6 +14,62 @@ export type Database = {
   }
   public: {
     Tables: {
+      feature_request_votes: {
+        Row: {
+          created_at: string
+          id: string
+          request_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          request_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          request_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "feature_request_votes_request_id_fkey"
+            columns: ["request_id"]
+            isOneToOne: false
+            referencedRelation: "feature_requests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      feature_requests: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          status: Database["public"]["Enums"]["feature_request_status"]
+          title: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          status?: Database["public"]["Enums"]["feature_request_status"]
+          title: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          status?: Database["public"]["Enums"]["feature_request_status"]
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       members: {
         Row: {
           id: string
@@ -171,7 +227,7 @@ export type Database = {
       }
     }
     Enums: {
-      [_ in never]: never
+      feature_request_status: "under_review" | "in_progress" | "shipped"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -298,6 +354,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      feature_request_status: ["under_review", "in_progress", "shipped"],
+    },
   },
 } as const
