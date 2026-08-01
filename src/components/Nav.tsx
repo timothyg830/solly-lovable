@@ -10,6 +10,14 @@ export function Nav() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <Link to="/"><SollyLogo /></Link>
         <nav className="flex items-center gap-2">
+          <a
+            href="https://discord.gg/sSDKhrN9x"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground sm:inline"
+          >
+            Community
+          </a>
           {!loading && user ? (
             <>
               <Link to="/dashboard" className="hidden rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground sm:inline">Dashboard</Link>
