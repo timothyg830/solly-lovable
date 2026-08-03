@@ -54,12 +54,18 @@ function MembershipPage() {
   const [inviteUrl, setInviteUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [joining, setJoining] = useState<string | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
 
   useEffect(() => {
     (async () => {
       const { data: m, error } = await supabase
         .from("memberships")
-        .select("id,slug,name,tagline,description,owner_id,discord_server_name")
+        .select("id,slug,name,tagline,description,owner_id,discord_server_name,launch_at,ends_at")
         .eq("slug", slug).maybeSingle();
       if (error || !m) { setLoading(false); throw notFound(); }
       setMem(m as Membership);
