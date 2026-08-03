@@ -244,16 +244,18 @@ function MembershipPage() {
                     ))}
                   </ul>
                   <button
-                    disabled={joined || joining === t.id}
+                    disabled={joined || joining === t.id || closed}
                     onClick={() => join(t)}
                     className={`mt-6 w-full rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
                       joined ? "bg-accent/20 text-accent cursor-default" :
+                      closed ? "border border-border bg-surface/60 text-muted-foreground cursor-not-allowed" :
                       t.is_featured ? "btn-primary" :
                       "border border-border bg-surface hover:bg-muted"
                     }`}
                   >
-                    {joined ? "✓ You're in" : joining === t.id ? "Joining…" : t.price_cents > 0 ? `Join for ${price}/mo` : "Join for free"}
+                    {joined ? "✓ You're in" : notLaunched ? "Not launched yet" : ended ? "Closed" : joining === t.id ? "Joining…" : t.price_cents > 0 ? `Join for ${price}/mo` : "Join for free"}
                   </button>
+
                 </div>
               );
             })}
