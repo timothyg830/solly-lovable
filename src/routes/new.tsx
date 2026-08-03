@@ -24,6 +24,9 @@ function NewMembership() {
   const [description, setDescription] = useState("");
   const [discordName, setDiscordName] = useState("");
   const [discordUrl, setDiscordUrl] = useState("");
+  const [launchAt, setLaunchAt] = useState("");
+  const [isSpecial, setIsSpecial] = useState(false);
+  const [endsAt, setEndsAt] = useState("");
   const [tiers, setTiers] = useState<TierDraft[]>([
     { name: "Supporter", price: "0", description: "Show your love", perks: "Members-only chat\nSupporter role", featured: false },
     { name: "Pro", price: "9", description: "For real fans", perks: "All Supporter perks\nWeekly stream\nEarly access", featured: true },
@@ -42,11 +45,17 @@ function NewMembership() {
     if (!user) return;
     if (!name.trim() || !slug.trim()) { toast.error("Name and link are required"); return; }
     if (tiers.length === 0) { toast.error("Add at least one tier"); return; }
+    const launchIso = launchAt ? new Date(launchAt).toISOString() : null;
+    const endsIso = isSpecial && endsAt ? new Date(endsAt).toISOString() : null;
+    if (launchIso && endsIso && new Date(endsIso) <= new Date(launchIso)) {
+      toast.error("End date must be after the launch date"); return;
+    }
     setBusy(true);
     try {
       const { data: mem, error: mErr } = await supabase.from("memberships").insert({
         owner_id: user.id, slug, name, tagline: tagline || null, description: description || null,
         discord_server_name: discordName || null, discord_invite_url: discordUrl || null,
+        launch_at: launchIso, ends_at: endsIso,
       }).select("id,slug").single();
       if (mErr) throw mErr;
 
@@ -120,6 +129,31 @@ function NewMembership() {
               </div>
             </div>
           </section>
+
+          {/* Launch */}
+          <section className="card-surface rounded-2xl p-6">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Launch & availability</h2>
+            <p className="mt-1 text-xs text-muted-foreground">Pick a launch date to build hype — the page shows a countdown until it goes live. Leave empty to launch right away.</p>
+            <div className="mt-4 space-y-3">
+              <div>
+                <label className="text-xs font-medium text-muted-foreground">Launch date & time</label>
+                <input type="datetime-local" value={launchAt} onChange={(e) => setLaunchAt(e.target.value)} className="mt-1 w-full rounded-xl border border-border bg-surface px-4 py-2.5 text-sm focus:border-primary focus:outline-none" />
+              </div>
+              <label className="flex items-center gap-2 pt-1 text-sm">
+                <input type="checkbox" checked={isSpecial} onChange={(e) => setIsSpecial(e.target.checked)} className="h-4 w-4 accent-[var(--primary)]" />
+                <span>This is a special, limited-time membership</span>
+              </label>
+              {isSpecial && (
+                <div>
+                  <label className="text-xs font-medium text-muted-foreground">Membership end date & time</label>
+                  <input type="datetime-local" value={endsAt} onChange={(e) => setEndsAt(e.target.value)} className="mt-1 w-full rounded-xl border border-border bg-surface px-4 py-2.5 text-sm focus:border-primary focus:outline-none" />
+                  <p className="mt-1 text-xs text-muted-foreground">After this date new members can't join and the page shows it as closed.</p>
+                </div>
+              )}
+            </div>
+          </section>
+
+
 
           {/* Tiers */}
           <section className="card-surface rounded-2xl p-6">

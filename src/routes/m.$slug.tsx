@@ -6,12 +6,26 @@ import { useAuth } from "@/lib/use-auth";
 import { SollyLogo } from "@/components/SollyLogo";
 import { createTierCheckout, verifyTierCheckout } from "@/lib/stripe-checkout.functions";
 
-import { Check, Copy, ExternalLink, Users, Star } from "lucide-react";
+import { Check, Copy, ExternalLink, Users, Star, Rocket, CalendarClock } from "lucide-react";
 
 type Membership = {
   id: string; slug: string; name: string; tagline: string | null; description: string | null;
   owner_id: string; discord_server_name: string | null;
+  launch_at: string | null; ends_at: string | null;
 };
+
+const fmtDate = (iso: string) =>
+  new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+
+function countdown(target: number, now: number) {
+  const ms = Math.max(0, target - now);
+  const d = Math.floor(ms / 86400000);
+  const h = Math.floor((ms % 86400000) / 3600000);
+  const m = Math.floor((ms % 3600000) / 60000);
+  const s = Math.floor((ms % 60000) / 1000);
+  return d > 0 ? `${d}d ${h}h ${m}m` : h > 0 ? `${h}h ${m}m ${s}s` : `${m}m ${s}s`;
+}
+
 type Tier = {
   id: string; name: string; description: string | null; price_cents: number;
   perks: string[]; is_featured: boolean; sort_order: number;
@@ -40,12 +54,18 @@ function MembershipPage() {
   const [inviteUrl, setInviteUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [joining, setJoining] = useState<string | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
 
   useEffect(() => {
     (async () => {
       const { data: m, error } = await supabase
         .from("memberships")
-        .select("id,slug,name,tagline,description,owner_id,discord_server_name")
+        .select("id,slug,name,tagline,description,owner_id,discord_server_name,launch_at,ends_at")
         .eq("slug", slug).maybeSingle();
       if (error || !m) { setLoading(false); throw notFound(); }
       setMem(m as Membership);
@@ -102,9 +122,17 @@ function MembershipPage() {
     setInviteUrl((invite as string | null) ?? null);
   };
 
+  const launchTs = mem?.launch_at ? new Date(mem.launch_at).getTime() : null;
+  const endTs = mem?.ends_at ? new Date(mem.ends_at).getTime() : null;
+  const notLaunched = launchTs !== null && launchTs > now;
+  const ended = endTs !== null && endTs <= now;
+  const closed = notLaunched || ended;
+
   const join = async (tier: Tier) => {
     if (!user) { navigate({ to: "/auth" }); return; }
     if (!mem) return;
+    if (notLaunched) { toast.info("This membership hasn't launched yet."); return; }
+    if (ended) { toast.info("This membership has ended."); return; }
     setJoining(tier.id);
     if (tier.price_cents > 0) {
       try {
@@ -132,6 +160,7 @@ function MembershipPage() {
 
   const initial = mem.name.charAt(0).toUpperCase();
 
+
   return (
     <div className="min-h-screen">
       <header className="mx-auto flex max-w-5xl items-center justify-between px-6 py-6">
@@ -157,6 +186,24 @@ function MembershipPage() {
                 <span className="inline-flex items-center gap-1"><Users className="h-4 w-4" />{memberCount} member{memberCount === 1 ? "" : "s"}</span>
                 {mem.discord_server_name && <span>· Discord: <span className="text-foreground">{mem.discord_server_name}</span></span>}
               </div>
+              {notLaunched && launchTs !== null && (
+                <div className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-xl bg-primary/15 px-4 py-2 text-sm font-semibold text-primary">
+                  <Rocket className="h-4 w-4" /> Launches in {countdown(launchTs, now)}
+                  <span className="font-normal text-muted-foreground">· {fmtDate(mem.launch_at!)}</span>
+                </div>
+              )}
+              {!notLaunched && ended && (
+                <div className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-xl bg-destructive/15 px-4 py-2 text-sm font-semibold text-destructive">
+                  <CalendarClock className="h-4 w-4" /> This membership ended on {fmtDate(mem.ends_at!)}
+                </div>
+              )}
+              {!notLaunched && !ended && endTs !== null && (
+                <div className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-xl bg-accent/15 px-4 py-2 text-sm font-semibold text-accent">
+                  <CalendarClock className="h-4 w-4" /> Special membership · closes in {countdown(endTs, now)}
+                  <span className="font-normal text-muted-foreground">· {fmtDate(mem.ends_at!)}</span>
+                </div>
+              )}
+
             </div>
             <button onClick={copyLink} className="rounded-xl border border-border bg-surface px-4 py-2 text-sm font-medium hover:bg-muted">
               <Copy className="mr-1 inline h-3 w-3" /> Share
@@ -197,16 +244,18 @@ function MembershipPage() {
                     ))}
                   </ul>
                   <button
-                    disabled={joined || joining === t.id}
+                    disabled={joined || joining === t.id || closed}
                     onClick={() => join(t)}
                     className={`mt-6 w-full rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
                       joined ? "bg-accent/20 text-accent cursor-default" :
+                      closed ? "border border-border bg-surface/60 text-muted-foreground cursor-not-allowed" :
                       t.is_featured ? "btn-primary" :
                       "border border-border bg-surface hover:bg-muted"
                     }`}
                   >
-                    {joined ? "✓ You're in" : joining === t.id ? "Joining…" : t.price_cents > 0 ? `Join for ${price}/mo` : "Join for free"}
+                    {joined ? "✓ You're in" : notLaunched ? "Not launched yet" : ended ? "Closed" : joining === t.id ? "Joining…" : t.price_cents > 0 ? `Join for ${price}/mo` : "Join for free"}
                   </button>
+
                 </div>
               );
             })}

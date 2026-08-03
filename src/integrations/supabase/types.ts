@@ -116,7 +116,9 @@ export type Database = {
           description: string | null
           discord_invite_url: string | null
           discord_server_name: string | null
+          ends_at: string | null
           id: string
+          launch_at: string | null
           name: string
           owner_id: string
           slug: string
@@ -129,7 +131,9 @@ export type Database = {
           description?: string | null
           discord_invite_url?: string | null
           discord_server_name?: string | null
+          ends_at?: string | null
           id?: string
+          launch_at?: string | null
           name: string
           owner_id: string
           slug: string
@@ -142,7 +146,9 @@ export type Database = {
           description?: string | null
           discord_invite_url?: string | null
           discord_server_name?: string | null
+          ends_at?: string | null
           id?: string
+          launch_at?: string | null
           name?: string
           owner_id?: string
           slug?: string
