@@ -122,9 +122,17 @@ function MembershipPage() {
     setInviteUrl((invite as string | null) ?? null);
   };
 
+  const launchTs = mem?.launch_at ? new Date(mem.launch_at).getTime() : null;
+  const endTs = mem?.ends_at ? new Date(mem.ends_at).getTime() : null;
+  const notLaunched = launchTs !== null && launchTs > now;
+  const ended = endTs !== null && endTs <= now;
+  const closed = notLaunched || ended;
+
   const join = async (tier: Tier) => {
     if (!user) { navigate({ to: "/auth" }); return; }
     if (!mem) return;
+    if (notLaunched) { toast.info("This membership hasn't launched yet."); return; }
+    if (ended) { toast.info("This membership has ended."); return; }
     setJoining(tier.id);
     if (tier.price_cents > 0) {
       try {
@@ -151,6 +159,7 @@ function MembershipPage() {
   if (!mem) return null;
 
   const initial = mem.name.charAt(0).toUpperCase();
+
 
   return (
     <div className="min-h-screen">
