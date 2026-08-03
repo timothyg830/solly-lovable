@@ -218,10 +218,14 @@ function Dashboard({ view, setView }: { view: ViewKey; setView: (v: ViewKey) => 
                     <Link to="/m/$slug" params={{ slug: m.slug }} className="flex-1 rounded-lg border border-border bg-surface px-3 py-2 text-center text-xs font-medium hover:bg-muted">
                       <ExternalLink className="mx-auto inline h-3 w-3" /> View
                     </Link>
+                    <Link to="/m/$slug/edit" params={{ slug: m.slug }} className="flex-1 rounded-lg border border-border bg-surface px-3 py-2 text-center text-xs font-medium hover:bg-muted">
+                      Edit
+                    </Link>
                     <button onClick={() => copyLink(m.slug)} className="flex-1 rounded-lg border border-border bg-surface px-3 py-2 text-xs font-medium hover:bg-muted">
                       <Copy className="mx-auto inline h-3 w-3" /> Copy
                     </button>
                   </div>
+
                 </div>
               ))}
             </div>
