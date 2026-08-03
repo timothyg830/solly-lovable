@@ -130,6 +130,31 @@ function NewMembership() {
             </div>
           </section>
 
+          {/* Launch */}
+          <section className="card-surface rounded-2xl p-6">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Launch & availability</h2>
+            <p className="mt-1 text-xs text-muted-foreground">Pick a launch date to build hype — the page shows a countdown until it goes live. Leave empty to launch right away.</p>
+            <div className="mt-4 space-y-3">
+              <div>
+                <label className="text-xs font-medium text-muted-foreground">Launch date & time</label>
+                <input type="datetime-local" value={launchAt} onChange={(e) => setLaunchAt(e.target.value)} className="mt-1 w-full rounded-xl border border-border bg-surface px-4 py-2.5 text-sm focus:border-primary focus:outline-none" />
+              </div>
+              <label className="flex items-center gap-2 pt-1 text-sm">
+                <input type="checkbox" checked={isSpecial} onChange={(e) => setIsSpecial(e.target.checked)} className="h-4 w-4 accent-[var(--primary)]" />
+                <span>This is a special, limited-time membership</span>
+              </label>
+              {isSpecial && (
+                <div>
+                  <label className="text-xs font-medium text-muted-foreground">Membership end date & time</label>
+                  <input type="datetime-local" value={endsAt} onChange={(e) => setEndsAt(e.target.value)} className="mt-1 w-full rounded-xl border border-border bg-surface px-4 py-2.5 text-sm focus:border-primary focus:outline-none" />
+                  <p className="mt-1 text-xs text-muted-foreground">After this date new members can't join and the page shows it as closed.</p>
+                </div>
+              )}
+            </div>
+          </section>
+
+
+
           {/* Tiers */}
           <section className="card-surface rounded-2xl p-6">
             <div className="flex items-center justify-between">
