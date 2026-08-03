@@ -6,12 +6,26 @@ import { useAuth } from "@/lib/use-auth";
 import { SollyLogo } from "@/components/SollyLogo";
 import { createTierCheckout, verifyTierCheckout } from "@/lib/stripe-checkout.functions";
 
-import { Check, Copy, ExternalLink, Users, Star } from "lucide-react";
+import { Check, Copy, ExternalLink, Users, Star, Rocket, CalendarClock } from "lucide-react";
 
 type Membership = {
   id: string; slug: string; name: string; tagline: string | null; description: string | null;
   owner_id: string; discord_server_name: string | null;
+  launch_at: string | null; ends_at: string | null;
 };
+
+const fmtDate = (iso: string) =>
+  new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+
+function countdown(target: number, now: number) {
+  const ms = Math.max(0, target - now);
+  const d = Math.floor(ms / 86400000);
+  const h = Math.floor((ms % 86400000) / 3600000);
+  const m = Math.floor((ms % 3600000) / 60000);
+  const s = Math.floor((ms % 60000) / 1000);
+  return d > 0 ? `${d}d ${h}h ${m}m` : h > 0 ? `${h}h ${m}m ${s}s` : `${m}m ${s}s`;
+}
+
 type Tier = {
   id: string; name: string; description: string | null; price_cents: number;
   perks: string[]; is_featured: boolean; sort_order: number;
