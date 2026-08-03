@@ -24,6 +24,9 @@ function NewMembership() {
   const [description, setDescription] = useState("");
   const [discordName, setDiscordName] = useState("");
   const [discordUrl, setDiscordUrl] = useState("");
+  const [launchAt, setLaunchAt] = useState("");
+  const [isSpecial, setIsSpecial] = useState(false);
+  const [endsAt, setEndsAt] = useState("");
   const [tiers, setTiers] = useState<TierDraft[]>([
     { name: "Supporter", price: "0", description: "Show your love", perks: "Members-only chat\nSupporter role", featured: false },
     { name: "Pro", price: "9", description: "For real fans", perks: "All Supporter perks\nWeekly stream\nEarly access", featured: true },
