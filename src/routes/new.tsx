@@ -45,11 +45,17 @@ function NewMembership() {
     if (!user) return;
     if (!name.trim() || !slug.trim()) { toast.error("Name and link are required"); return; }
     if (tiers.length === 0) { toast.error("Add at least one tier"); return; }
+    const launchIso = launchAt ? new Date(launchAt).toISOString() : null;
+    const endsIso = isSpecial && endsAt ? new Date(endsAt).toISOString() : null;
+    if (launchIso && endsIso && new Date(endsIso) <= new Date(launchIso)) {
+      toast.error("End date must be after the launch date"); return;
+    }
     setBusy(true);
     try {
       const { data: mem, error: mErr } = await supabase.from("memberships").insert({
         owner_id: user.id, slug, name, tagline: tagline || null, description: description || null,
         discord_server_name: discordName || null, discord_invite_url: discordUrl || null,
+        launch_at: launchIso, ends_at: endsIso,
       }).select("id,slug").single();
       if (mErr) throw mErr;
 
