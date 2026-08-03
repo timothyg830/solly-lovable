@@ -16,6 +16,7 @@ import { Route as CommunityRouteImport } from './routes/community'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as MSlugRouteImport } from './routes/m.$slug'
+import { Route as MSlugEditRouteImport } from './routes/m.$slug.edit'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
@@ -52,6 +53,11 @@ const MSlugRoute = MSlugRouteImport.update({
   path: '/m/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MSlugEditRoute = MSlugEditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => MSlugRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -60,7 +66,8 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRoute
   '/new': typeof NewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/m/$slug': typeof MSlugRoute
+  '/m/$slug': typeof MSlugRouteWithChildren
+  '/m/$slug/edit': typeof MSlugEditRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -69,7 +76,8 @@ export interface FileRoutesByTo {
   '/dashboard': typeof DashboardRoute
   '/new': typeof NewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/m/$slug': typeof MSlugRoute
+  '/m/$slug': typeof MSlugRouteWithChildren
+  '/m/$slug/edit': typeof MSlugEditRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -79,7 +87,8 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRoute
   '/new': typeof NewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/m/$slug': typeof MSlugRoute
+  '/m/$slug': typeof MSlugRouteWithChildren
+  '/m/$slug/edit': typeof MSlugEditRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +100,7 @@ export interface FileRouteTypes {
     | '/new'
     | '/sitemap.xml'
     | '/m/$slug'
+    | '/m/$slug/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/new'
     | '/sitemap.xml'
     | '/m/$slug'
+    | '/m/$slug/edit'
   id:
     | '__root__'
     | '/'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
     | '/new'
     | '/sitemap.xml'
     | '/m/$slug'
+    | '/m/$slug/edit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -118,7 +130,7 @@ export interface RootRouteChildren {
   DashboardRoute: typeof DashboardRoute
   NewRoute: typeof NewRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  MSlugRoute: typeof MSlugRoute
+  MSlugRoute: typeof MSlugRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -172,8 +184,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/m/$slug/edit': {
+      id: '/m/$slug/edit'
+      path: '/edit'
+      fullPath: '/m/$slug/edit'
+      preLoaderRoute: typeof MSlugEditRouteImport
+      parentRoute: typeof MSlugRoute
+    }
   }
 }
+
+interface MSlugRouteChildren {
+  MSlugEditRoute: typeof MSlugEditRoute
+}
+
+const MSlugRouteChildren: MSlugRouteChildren = {
+  MSlugEditRoute: MSlugEditRoute,
+}
+
+const MSlugRouteWithChildren = MSlugRoute._addFileChildren(MSlugRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -182,7 +211,7 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRoute: DashboardRoute,
   NewRoute: NewRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  MSlugRoute: MSlugRoute,
+  MSlugRoute: MSlugRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
