@@ -186,6 +186,24 @@ function MembershipPage() {
                 <span className="inline-flex items-center gap-1"><Users className="h-4 w-4" />{memberCount} member{memberCount === 1 ? "" : "s"}</span>
                 {mem.discord_server_name && <span>· Discord: <span className="text-foreground">{mem.discord_server_name}</span></span>}
               </div>
+              {notLaunched && launchTs !== null && (
+                <div className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-xl bg-primary/15 px-4 py-2 text-sm font-semibold text-primary">
+                  <Rocket className="h-4 w-4" /> Launches in {countdown(launchTs, now)}
+                  <span className="font-normal text-muted-foreground">· {fmtDate(mem.launch_at!)}</span>
+                </div>
+              )}
+              {!notLaunched && ended && (
+                <div className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-xl bg-destructive/15 px-4 py-2 text-sm font-semibold text-destructive">
+                  <CalendarClock className="h-4 w-4" /> This membership ended on {fmtDate(mem.ends_at!)}
+                </div>
+              )}
+              {!notLaunched && !ended && endTs !== null && (
+                <div className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-xl bg-accent/15 px-4 py-2 text-sm font-semibold text-accent">
+                  <CalendarClock className="h-4 w-4" /> Special membership · closes in {countdown(endTs, now)}
+                  <span className="font-normal text-muted-foreground">· {fmtDate(mem.ends_at!)}</span>
+                </div>
+              )}
+
             </div>
             <button onClick={copyLink} className="rounded-xl border border-border bg-surface px-4 py-2 text-sm font-medium hover:bg-muted">
               <Copy className="mr-1 inline h-3 w-3" /> Share
