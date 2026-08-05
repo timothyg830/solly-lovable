@@ -379,6 +379,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      fundraiser_public_stats: {
+        Args: never
+        Returns: {
+          backer_count: number
+          fundraiser_id: string
+          raised_cents: number
+        }[]
+      }
       get_membership_invite: {
         Args: { _membership_id: string }
         Returns: string

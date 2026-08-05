@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as NewRouteImport } from './routes/new'
+import { Route as DiscoverRouteImport } from './routes/discover'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as CreateRouteImport } from './routes/create'
 import { Route as CommunityRouteImport } from './routes/community'
@@ -27,6 +28,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const NewRoute = NewRouteImport.update({
   id: '/new',
   path: '/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiscoverRoute = DiscoverRouteImport.update({
+  id: '/discover',
+  path: '/discover',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -71,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/community': typeof CommunityRoute
   '/create': typeof CreateRoute
   '/dashboard': typeof DashboardRoute
+  '/discover': typeof DiscoverRoute
   '/new': typeof NewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/m/$slug': typeof MSlugRoute
@@ -82,6 +89,7 @@ export interface FileRoutesByTo {
   '/community': typeof CommunityRoute
   '/create': typeof CreateRoute
   '/dashboard': typeof DashboardRoute
+  '/discover': typeof DiscoverRoute
   '/new': typeof NewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/m/$slug': typeof MSlugRoute
@@ -94,6 +102,7 @@ export interface FileRoutesById {
   '/community': typeof CommunityRoute
   '/create': typeof CreateRoute
   '/dashboard': typeof DashboardRoute
+  '/discover': typeof DiscoverRoute
   '/new': typeof NewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/m/$slug': typeof MSlugRoute
@@ -107,6 +116,7 @@ export interface FileRouteTypes {
     | '/community'
     | '/create'
     | '/dashboard'
+    | '/discover'
     | '/new'
     | '/sitemap.xml'
     | '/m/$slug'
@@ -118,6 +128,7 @@ export interface FileRouteTypes {
     | '/community'
     | '/create'
     | '/dashboard'
+    | '/discover'
     | '/new'
     | '/sitemap.xml'
     | '/m/$slug'
@@ -129,6 +140,7 @@ export interface FileRouteTypes {
     | '/community'
     | '/create'
     | '/dashboard'
+    | '/discover'
     | '/new'
     | '/sitemap.xml'
     | '/m/$slug'
@@ -141,6 +153,7 @@ export interface RootRouteChildren {
   CommunityRoute: typeof CommunityRoute
   CreateRoute: typeof CreateRoute
   DashboardRoute: typeof DashboardRoute
+  DiscoverRoute: typeof DiscoverRoute
   NewRoute: typeof NewRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   MSlugRoute: typeof MSlugRoute
@@ -161,6 +174,13 @@ declare module '@tanstack/react-router' {
       path: '/new'
       fullPath: '/new'
       preLoaderRoute: typeof NewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/discover': {
+      id: '/discover'
+      path: '/discover'
+      fullPath: '/discover'
+      preLoaderRoute: typeof DiscoverRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -221,6 +241,7 @@ const rootRouteChildren: RootRouteChildren = {
   CommunityRoute: CommunityRoute,
   CreateRoute: CreateRoute,
   DashboardRoute: DashboardRoute,
+  DiscoverRoute: DiscoverRoute,
   NewRoute: NewRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   MSlugRoute: MSlugRoute,
