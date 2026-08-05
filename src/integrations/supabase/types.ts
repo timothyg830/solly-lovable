@@ -70,6 +70,152 @@ export type Database = {
         }
         Relationships: []
       }
+      fundraiser_backers: {
+        Row: {
+          amount_cents: number
+          created_at: string
+          fundraiser_id: string
+          id: string
+          reward_id: string | null
+          stripe_session_id: string | null
+          user_id: string
+        }
+        Insert: {
+          amount_cents?: number
+          created_at?: string
+          fundraiser_id: string
+          id?: string
+          reward_id?: string | null
+          stripe_session_id?: string | null
+          user_id: string
+        }
+        Update: {
+          amount_cents?: number
+          created_at?: string
+          fundraiser_id?: string
+          id?: string
+          reward_id?: string | null
+          stripe_session_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fundraiser_backers_fundraiser_id_fkey"
+            columns: ["fundraiser_id"]
+            isOneToOne: false
+            referencedRelation: "fundraisers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fundraiser_backers_reward_id_fkey"
+            columns: ["reward_id"]
+            isOneToOne: false
+            referencedRelation: "fundraiser_rewards"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fundraiser_rewards: {
+        Row: {
+          amount_cents: number
+          claim_limit: number | null
+          created_at: string
+          description: string | null
+          fundraiser_id: string
+          id: string
+          sort_order: number
+          title: string
+        }
+        Insert: {
+          amount_cents?: number
+          claim_limit?: number | null
+          created_at?: string
+          description?: string | null
+          fundraiser_id: string
+          id?: string
+          sort_order?: number
+          title: string
+        }
+        Update: {
+          amount_cents?: number
+          claim_limit?: number | null
+          created_at?: string
+          description?: string | null
+          fundraiser_id?: string
+          id?: string
+          sort_order?: number
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fundraiser_rewards_fundraiser_id_fkey"
+            columns: ["fundraiser_id"]
+            isOneToOne: false
+            referencedRelation: "fundraisers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fundraisers: {
+        Row: {
+          business_name: string | null
+          category: string | null
+          cover_url: string | null
+          created_at: string
+          currency: string
+          description: string | null
+          ends_at: string | null
+          goal_cents: number
+          id: string
+          is_published: boolean
+          launch_at: string | null
+          owner_id: string
+          slug: string
+          stripe_account_id: string | null
+          tagline: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          business_name?: string | null
+          category?: string | null
+          cover_url?: string | null
+          created_at?: string
+          currency?: string
+          description?: string | null
+          ends_at?: string | null
+          goal_cents?: number
+          id?: string
+          is_published?: boolean
+          launch_at?: string | null
+          owner_id: string
+          slug: string
+          stripe_account_id?: string | null
+          tagline?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          business_name?: string | null
+          category?: string | null
+          cover_url?: string | null
+          created_at?: string
+          currency?: string
+          description?: string | null
+          ends_at?: string | null
+          goal_cents?: number
+          id?: string
+          is_published?: boolean
+          launch_at?: string | null
+          owner_id?: string
+          slug?: string
+          stripe_account_id?: string | null
+          tagline?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       members: {
         Row: {
           id: string
@@ -112,12 +258,14 @@ export type Database = {
       memberships: {
         Row: {
           accent_color: string
+          category: string | null
           created_at: string
           description: string | null
           discord_invite_url: string | null
           discord_server_name: string | null
           ends_at: string | null
           id: string
+          is_featured: boolean
           launch_at: string | null
           name: string
           owner_id: string
@@ -127,12 +275,14 @@ export type Database = {
         }
         Insert: {
           accent_color?: string
+          category?: string | null
           created_at?: string
           description?: string | null
           discord_invite_url?: string | null
           discord_server_name?: string | null
           ends_at?: string | null
           id?: string
+          is_featured?: boolean
           launch_at?: string | null
           name: string
           owner_id: string
@@ -142,12 +292,14 @@ export type Database = {
         }
         Update: {
           accent_color?: string
+          category?: string | null
           created_at?: string
           description?: string | null
           discord_invite_url?: string | null
           discord_server_name?: string | null
           ends_at?: string | null
           id?: string
+          is_featured?: boolean
           launch_at?: string | null
           name?: string
           owner_id?: string
