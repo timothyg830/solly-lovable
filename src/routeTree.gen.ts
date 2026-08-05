@@ -19,6 +19,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as MSlugRouteImport } from './routes/m.$slug'
 import { Route as FundraisersNewRouteImport } from './routes/fundraisers.new'
+import { Route as FSlugRouteImport } from './routes/f.$slug'
 import { Route as MSlugEditRouteImport } from './routes/m_.$slug.edit'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -71,6 +72,11 @@ const FundraisersNewRoute = FundraisersNewRouteImport.update({
   path: '/fundraisers/new',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FSlugRoute = FSlugRouteImport.update({
+  id: '/f/$slug',
+  path: '/f/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MSlugEditRoute = MSlugEditRouteImport.update({
   id: '/m_/$slug/edit',
   path: '/m/$slug/edit',
@@ -86,6 +92,7 @@ export interface FileRoutesByFullPath {
   '/discover': typeof DiscoverRoute
   '/new': typeof NewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/f/$slug': typeof FSlugRoute
   '/fundraisers/new': typeof FundraisersNewRoute
   '/m/$slug': typeof MSlugRoute
   '/m/$slug/edit': typeof MSlugEditRoute
@@ -99,6 +106,7 @@ export interface FileRoutesByTo {
   '/discover': typeof DiscoverRoute
   '/new': typeof NewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/f/$slug': typeof FSlugRoute
   '/fundraisers/new': typeof FundraisersNewRoute
   '/m/$slug': typeof MSlugRoute
   '/m/$slug/edit': typeof MSlugEditRoute
@@ -113,6 +121,7 @@ export interface FileRoutesById {
   '/discover': typeof DiscoverRoute
   '/new': typeof NewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/f/$slug': typeof FSlugRoute
   '/fundraisers/new': typeof FundraisersNewRoute
   '/m/$slug': typeof MSlugRoute
   '/m_/$slug/edit': typeof MSlugEditRoute
@@ -128,6 +137,7 @@ export interface FileRouteTypes {
     | '/discover'
     | '/new'
     | '/sitemap.xml'
+    | '/f/$slug'
     | '/fundraisers/new'
     | '/m/$slug'
     | '/m/$slug/edit'
@@ -141,6 +151,7 @@ export interface FileRouteTypes {
     | '/discover'
     | '/new'
     | '/sitemap.xml'
+    | '/f/$slug'
     | '/fundraisers/new'
     | '/m/$slug'
     | '/m/$slug/edit'
@@ -154,6 +165,7 @@ export interface FileRouteTypes {
     | '/discover'
     | '/new'
     | '/sitemap.xml'
+    | '/f/$slug'
     | '/fundraisers/new'
     | '/m/$slug'
     | '/m_/$slug/edit'
@@ -168,6 +180,7 @@ export interface RootRouteChildren {
   DiscoverRoute: typeof DiscoverRoute
   NewRoute: typeof NewRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  FSlugRoute: typeof FSlugRoute
   FundraisersNewRoute: typeof FundraisersNewRoute
   MSlugRoute: typeof MSlugRoute
   MSlugEditRoute: typeof MSlugEditRoute
@@ -245,6 +258,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FundraisersNewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/f/$slug': {
+      id: '/f/$slug'
+      path: '/f/$slug'
+      fullPath: '/f/$slug'
+      preLoaderRoute: typeof FSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/m_/$slug/edit': {
       id: '/m_/$slug/edit'
       path: '/m/$slug/edit'
@@ -264,6 +284,7 @@ const rootRouteChildren: RootRouteChildren = {
   DiscoverRoute: DiscoverRoute,
   NewRoute: NewRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  FSlugRoute: FSlugRoute,
   FundraisersNewRoute: FundraisersNewRoute,
   MSlugRoute: MSlugRoute,
   MSlugEditRoute: MSlugEditRoute,
