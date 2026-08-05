@@ -566,7 +566,12 @@ function EventsView() {
   );
 }
 
+function RewardsView() {
+  return (
+    <div>
+      <PageHeader icon={Gift} title="Rewards" desc="Drops, giveaways and loyalty points for your members." />
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
+
         {[
           { icon: Gift, name: "Monthly drop", desc: "Auto-send perks to long-time members." },
           { icon: Trophy, name: "Loyalty points", desc: "Reward activity with redeemable points." },
