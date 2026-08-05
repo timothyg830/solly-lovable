@@ -527,15 +527,40 @@ function DiscoveryView() {
 }
 
 function EventsView() {
+  const soon = (label: string) =>
+    toast.info(`${label} sign-in is coming soon — the connection isn't set up yet.`);
   return (
     <div>
-      <PageHeader icon={Calendar} title="Events" desc="Ticketed hangouts, AMAs and workshops." />
-      <div className="card-surface mt-8 rounded-2xl p-8 text-center">
+      <PageHeader icon={Calendar} title="Events" desc="Ticketed hangouts, AMAs and workshops — powered by your own calendar." />
+      <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        <div className="card-surface rounded-2xl p-5">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/15 text-primary"><Calendar className="h-5 w-5" /></div>
+            <div>
+              <div className="text-sm font-semibold">Google Calendar</div>
+              <div className="text-xs text-muted-foreground">Sync events to your calendar</div>
+            </div>
+          </div>
+          <button onClick={() => soon("Google Calendar")} className="mt-4 w-full rounded-lg border border-border px-3 py-2 text-xs font-medium hover:bg-muted">
+            Sign in with Google — coming soon
+          </button>
+        </div>
+        <div className="card-surface rounded-2xl p-5">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/15 text-primary"><LineChart className="h-5 w-5" /></div>
+            <div>
+              <div className="text-sm font-semibold">Notion</div>
+              <div className="text-xs text-muted-foreground">Publish your event docs & schedule</div>
+            </div>
+          </div>
+          <button onClick={() => soon("Notion")} className="mt-4 w-full rounded-lg border border-border px-3 py-2 text-xs font-medium hover:bg-muted">
+            Sign in with Notion — coming soon
+          </button>
+        </div>
+      </div>
+      <div className="card-surface mt-6 rounded-2xl p-8 text-center">
         <Calendar className="mx-auto h-10 w-10 text-muted-foreground" />
-        <p className="mt-3 text-sm text-muted-foreground">No events yet.</p>
-        <button onClick={() => toast.info("Event creation opens with Solly Stripe")} className="btn-primary mt-4 rounded-lg px-4 py-2 text-xs font-semibold">
-          <Plus className="mr-1 inline h-3.5 w-3.5" /> Create event
-        </button>
+        <p className="mt-3 text-sm text-muted-foreground">No events yet. Connect a calendar to start scheduling.</p>
       </div>
     </div>
   );
@@ -546,6 +571,7 @@ function RewardsView() {
     <div>
       <PageHeader icon={Gift} title="Rewards" desc="Drops, giveaways and loyalty points for your members." />
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
+
         {[
           { icon: Gift, name: "Monthly drop", desc: "Auto-send perks to long-time members." },
           { icon: Trophy, name: "Loyalty points", desc: "Reward activity with redeemable points." },
