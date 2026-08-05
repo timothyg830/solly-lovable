@@ -11,6 +11,12 @@ export function Nav() {
         <Link to="/"><SollyLogo /></Link>
         <nav className="flex items-center gap-2">
           <Link
+            to="/discover"
+            className="hidden rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground sm:inline"
+          >
+            Discover
+          </Link>
+          <Link
             to="/community"
             className="hidden rounded-lg px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground sm:inline"
           >

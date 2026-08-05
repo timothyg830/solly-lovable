@@ -6,7 +6,7 @@ import { useAuth } from "@/lib/use-auth";
 import { Nav } from "@/components/Nav";
 import { Plus, Trash2, Star } from "lucide-react";
 
-export const Route = createFileRoute("/m/$slug/edit")({
+export const Route = createFileRoute("/m_/$slug/edit")({
   component: EditMembership,
   head: ({ params }) => ({
     meta: [

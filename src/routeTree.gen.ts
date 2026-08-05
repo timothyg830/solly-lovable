@@ -11,12 +11,16 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as NewRouteImport } from './routes/new'
+import { Route as DiscoverRouteImport } from './routes/discover'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as CreateRouteImport } from './routes/create'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as MSlugRouteImport } from './routes/m.$slug'
-import { Route as MSlugEditRouteImport } from './routes/m.$slug.edit'
+import { Route as FundraisersNewRouteImport } from './routes/fundraisers.new'
+import { Route as FSlugRouteImport } from './routes/f.$slug'
+import { Route as MSlugEditRouteImport } from './routes/m_.$slug.edit'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
@@ -28,9 +32,19 @@ const NewRoute = NewRouteImport.update({
   path: '/new',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DiscoverRoute = DiscoverRouteImport.update({
+  id: '/discover',
+  path: '/discover',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreateRoute = CreateRouteImport.update({
+  id: '/create',
+  path: '/create',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CommunityRoute = CommunityRouteImport.update({
@@ -53,30 +67,48 @@ const MSlugRoute = MSlugRouteImport.update({
   path: '/m/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FundraisersNewRoute = FundraisersNewRouteImport.update({
+  id: '/fundraisers/new',
+  path: '/fundraisers/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FSlugRoute = FSlugRouteImport.update({
+  id: '/f/$slug',
+  path: '/f/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MSlugEditRoute = MSlugEditRouteImport.update({
-  id: '/edit',
-  path: '/edit',
-  getParentRoute: () => MSlugRoute,
+  id: '/m_/$slug/edit',
+  path: '/m/$slug/edit',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/community': typeof CommunityRoute
+  '/create': typeof CreateRoute
   '/dashboard': typeof DashboardRoute
+  '/discover': typeof DiscoverRoute
   '/new': typeof NewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/m/$slug': typeof MSlugRouteWithChildren
+  '/f/$slug': typeof FSlugRoute
+  '/fundraisers/new': typeof FundraisersNewRoute
+  '/m/$slug': typeof MSlugRoute
   '/m/$slug/edit': typeof MSlugEditRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/community': typeof CommunityRoute
+  '/create': typeof CreateRoute
   '/dashboard': typeof DashboardRoute
+  '/discover': typeof DiscoverRoute
   '/new': typeof NewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/m/$slug': typeof MSlugRouteWithChildren
+  '/f/$slug': typeof FSlugRoute
+  '/fundraisers/new': typeof FundraisersNewRoute
+  '/m/$slug': typeof MSlugRoute
   '/m/$slug/edit': typeof MSlugEditRoute
 }
 export interface FileRoutesById {
@@ -84,11 +116,15 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/community': typeof CommunityRoute
+  '/create': typeof CreateRoute
   '/dashboard': typeof DashboardRoute
+  '/discover': typeof DiscoverRoute
   '/new': typeof NewRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/m/$slug': typeof MSlugRouteWithChildren
-  '/m/$slug/edit': typeof MSlugEditRoute
+  '/f/$slug': typeof FSlugRoute
+  '/fundraisers/new': typeof FundraisersNewRoute
+  '/m/$slug': typeof MSlugRoute
+  '/m_/$slug/edit': typeof MSlugEditRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -96,9 +132,13 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/community'
+    | '/create'
     | '/dashboard'
+    | '/discover'
     | '/new'
     | '/sitemap.xml'
+    | '/f/$slug'
+    | '/fundraisers/new'
     | '/m/$slug'
     | '/m/$slug/edit'
   fileRoutesByTo: FileRoutesByTo
@@ -106,9 +146,13 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/community'
+    | '/create'
     | '/dashboard'
+    | '/discover'
     | '/new'
     | '/sitemap.xml'
+    | '/f/$slug'
+    | '/fundraisers/new'
     | '/m/$slug'
     | '/m/$slug/edit'
   id:
@@ -116,21 +160,30 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/community'
+    | '/create'
     | '/dashboard'
+    | '/discover'
     | '/new'
     | '/sitemap.xml'
+    | '/f/$slug'
+    | '/fundraisers/new'
     | '/m/$slug'
-    | '/m/$slug/edit'
+    | '/m_/$slug/edit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRoute
   CommunityRoute: typeof CommunityRoute
+  CreateRoute: typeof CreateRoute
   DashboardRoute: typeof DashboardRoute
+  DiscoverRoute: typeof DiscoverRoute
   NewRoute: typeof NewRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  MSlugRoute: typeof MSlugRouteWithChildren
+  FSlugRoute: typeof FSlugRoute
+  FundraisersNewRoute: typeof FundraisersNewRoute
+  MSlugRoute: typeof MSlugRoute
+  MSlugEditRoute: typeof MSlugEditRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -149,11 +202,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/discover': {
+      id: '/discover'
+      path: '/discover'
+      fullPath: '/discover'
+      preLoaderRoute: typeof DiscoverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/create': {
+      id: '/create'
+      path: '/create'
+      fullPath: '/create'
+      preLoaderRoute: typeof CreateRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/community': {
@@ -184,34 +251,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/m/$slug/edit': {
-      id: '/m/$slug/edit'
-      path: '/edit'
+    '/fundraisers/new': {
+      id: '/fundraisers/new'
+      path: '/fundraisers/new'
+      fullPath: '/fundraisers/new'
+      preLoaderRoute: typeof FundraisersNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/f/$slug': {
+      id: '/f/$slug'
+      path: '/f/$slug'
+      fullPath: '/f/$slug'
+      preLoaderRoute: typeof FSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/m_/$slug/edit': {
+      id: '/m_/$slug/edit'
+      path: '/m/$slug/edit'
       fullPath: '/m/$slug/edit'
       preLoaderRoute: typeof MSlugEditRouteImport
-      parentRoute: typeof MSlugRoute
+      parentRoute: typeof rootRouteImport
     }
   }
 }
-
-interface MSlugRouteChildren {
-  MSlugEditRoute: typeof MSlugEditRoute
-}
-
-const MSlugRouteChildren: MSlugRouteChildren = {
-  MSlugEditRoute: MSlugEditRoute,
-}
-
-const MSlugRouteWithChildren = MSlugRoute._addFileChildren(MSlugRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
   CommunityRoute: CommunityRoute,
+  CreateRoute: CreateRoute,
   DashboardRoute: DashboardRoute,
+  DiscoverRoute: DiscoverRoute,
   NewRoute: NewRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  MSlugRoute: MSlugRouteWithChildren,
+  FSlugRoute: FSlugRoute,
+  FundraisersNewRoute: FundraisersNewRoute,
+  MSlugRoute: MSlugRoute,
+  MSlugEditRoute: MSlugEditRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -66,7 +66,7 @@ function DashboardShell() {
           <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-border bg-background/80 px-4 backdrop-blur">
             <SidebarTrigger />
             <div className="flex-1 text-sm font-semibold capitalize">{NAV.find((n) => n.key === view)?.label}</div>
-            <Link to="/new" className="btn-primary inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold">
+            <Link to="/create" className="btn-primary inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold">
               <Plus className="h-3.5 w-3.5" /> New
             </Link>
           </header>
@@ -201,7 +201,7 @@ function Dashboard({ view, setView }: { view: ViewKey; setView: (v: ViewKey) => 
               <div className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/15 text-primary"><Plus className="h-6 w-6" /></div>
               <h2 className="text-xl font-semibold">Launch your first membership</h2>
               <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">Design your tiers, add the perks, and Solly gives you a link to share.</p>
-              <Link to="/new" className="btn-primary mt-6 inline-flex rounded-xl px-5 py-2.5 text-sm font-semibold">Create membership</Link>
+              <Link to="/create" className="btn-primary mt-6 inline-flex rounded-xl px-5 py-2.5 text-sm font-semibold">Create membership</Link>
             </div>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -365,7 +365,7 @@ function BotsView({ memberships }: { memberships: Membership[] }) {
       {memberships.length === 0 ? (
         <div className="card-surface mt-8 rounded-2xl p-8 text-center text-sm text-muted-foreground">
           You need at least one membership before you can install a bot.{" "}
-          <Link to="/new" className="font-semibold text-primary hover:underline">Create one →</Link>
+          <Link to="/create" className="font-semibold text-primary hover:underline">Create one →</Link>
         </div>
       ) : (
         <div className="card-surface mt-8 rounded-2xl p-4">
