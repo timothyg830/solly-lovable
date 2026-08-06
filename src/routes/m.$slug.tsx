@@ -79,8 +79,9 @@ function MembershipPage() {
         setMyTierId(tierId);
         const isOwner = m.owner_id === user.id;
         if (tierId || isOwner) {
-          const { data: invite } = await supabase.rpc("get_membership_invite", { _membership_id: m.id });
-          setInviteUrl((invite as string | null) ?? null);
+          const { data: invite } = await supabase
+            .from("membership_invites").select("invite_url").eq("membership_id", m.id).maybeSingle();
+          setInviteUrl(invite?.invite_url ?? null);
         }
       }
       setLoading(false);
@@ -105,8 +106,9 @@ function MembershipPage() {
         toast.success(`Welcome to ${mem.name}!`);
         setMyTierId(res.tierId);
         setMemberCount((c) => c + 1);
-        const { data: invite } = await supabase.rpc("get_membership_invite", { _membership_id: mem.id });
-        setInviteUrl((invite as string | null) ?? null);
+        const { data: invite } = await supabase
+          .from("membership_invites").select("invite_url").eq("membership_id", mem.id).maybeSingle();
+        setInviteUrl(invite?.invite_url ?? null);
       })();
     }
   }, [user, mem]);
@@ -118,8 +120,9 @@ function MembershipPage() {
     toast.success(`Welcome to ${mem.name}!`);
     setMyTierId(tier.id);
     setMemberCount((c) => c + 1);
-    const { data: invite } = await supabase.rpc("get_membership_invite", { _membership_id: mem.id });
-    setInviteUrl((invite as string | null) ?? null);
+    const { data: invite } = await supabase
+      .from("membership_invites").select("invite_url").eq("membership_id", mem.id).maybeSingle();
+    setInviteUrl(invite?.invite_url ?? null);
   };
 
   const launchTs = mem?.launch_at ? new Date(mem.launch_at).getTime() : null;
@@ -210,7 +213,7 @@ function MembershipPage() {
             </button>
           </div>
           {mem.description && <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">{mem.description}</p>}
-          {inviteUrl && (
+          {inviteUrl && inviteUrl.startsWith("https://") && (
             <a href={inviteUrl} target="_blank" rel="noopener noreferrer"
               className="mt-6 inline-flex items-center gap-2 rounded-xl bg-accent/15 px-4 py-2 text-sm font-semibold text-accent hover:bg-accent/25">
               <ExternalLink className="h-4 w-4" /> Open Discord server

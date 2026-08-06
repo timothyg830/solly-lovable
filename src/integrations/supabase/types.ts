@@ -158,6 +158,7 @@ export type Database = {
       }
       fundraisers: {
         Row: {
+          backer_count: number
           business_name: string | null
           category: string | null
           cover_url: string | null
@@ -170,6 +171,7 @@ export type Database = {
           is_published: boolean
           launch_at: string | null
           owner_id: string
+          raised_cents: number
           slug: string
           stripe_account_id: string | null
           tagline: string | null
@@ -177,6 +179,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          backer_count?: number
           business_name?: string | null
           category?: string | null
           cover_url?: string | null
@@ -189,6 +192,7 @@ export type Database = {
           is_published?: boolean
           launch_at?: string | null
           owner_id: string
+          raised_cents?: number
           slug: string
           stripe_account_id?: string | null
           tagline?: string | null
@@ -196,6 +200,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          backer_count?: number
           business_name?: string | null
           category?: string | null
           cover_url?: string | null
@@ -208,6 +213,7 @@ export type Database = {
           is_published?: boolean
           launch_at?: string | null
           owner_id?: string
+          raised_cents?: number
           slug?: string
           stripe_account_id?: string | null
           tagline?: string | null
@@ -221,6 +227,8 @@ export type Database = {
           id: string
           joined_at: string
           membership_id: string
+          stripe_customer_id: string | null
+          stripe_subscription_id: string | null
           tier_id: string
           user_id: string
         }
@@ -228,6 +236,8 @@ export type Database = {
           id?: string
           joined_at?: string
           membership_id: string
+          stripe_customer_id?: string | null
+          stripe_subscription_id?: string | null
           tier_id: string
           user_id: string
         }
@@ -235,6 +245,8 @@ export type Database = {
           id?: string
           joined_at?: string
           membership_id?: string
+          stripe_customer_id?: string | null
+          stripe_subscription_id?: string | null
           tier_id?: string
           user_id?: string
         }
@@ -255,13 +267,41 @@ export type Database = {
           },
         ]
       }
+      membership_invites: {
+        Row: {
+          created_at: string
+          invite_url: string | null
+          membership_id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          invite_url?: string | null
+          membership_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          invite_url?: string | null
+          membership_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "membership_invites_membership_id_fkey"
+            columns: ["membership_id"]
+            isOneToOne: true
+            referencedRelation: "memberships"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       memberships: {
         Row: {
           accent_color: string
           category: string | null
           created_at: string
           description: string | null
-          discord_invite_url: string | null
           discord_server_name: string | null
           ends_at: string | null
           id: string
@@ -278,7 +318,6 @@ export type Database = {
           category?: string | null
           created_at?: string
           description?: string | null
-          discord_invite_url?: string | null
           discord_server_name?: string | null
           ends_at?: string | null
           id?: string
@@ -295,7 +334,6 @@ export type Database = {
           category?: string | null
           created_at?: string
           description?: string | null
-          discord_invite_url?: string | null
           discord_server_name?: string | null
           ends_at?: string | null
           id?: string
@@ -379,18 +417,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      fundraiser_public_stats: {
-        Args: never
-        Returns: {
-          backer_count: number
-          fundraiser_id: string
-          raised_cents: number
-        }[]
-      }
-      get_membership_invite: {
-        Args: { _membership_id: string }
-        Returns: string
-      }
+      [_ in never]: never
     }
     Enums: {
       feature_request_status: "under_review" | "in_progress" | "shipped"

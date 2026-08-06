@@ -95,13 +95,19 @@ export const verifyTierCheckout = createServerFn({ method: "POST" })
       return { ok: false as const, reason: "Missing session metadata" };
     }
 
-    const { error } = await supabase.from("members").insert({
+    // Paid tiers can no longer be self-inserted by clients (RLS allows free tiers only),
+    // so grant access with the privileged client after the payment is confirmed.
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.from("members").insert({
       membership_id: membershipId,
       tier_id: tierId,
       user_id: userId,
+      stripe_subscription_id: typeof session.subscription === "string" ? session.subscription : null,
+      stripe_customer_id: typeof session.customer === "string" ? session.customer : null,
     });
     if (error && error.code !== "23505") {
-      return { ok: false as const, reason: error.message };
+      return { ok: false as const, reason: "Could not grant membership access" };
     }
+    void supabase;
     return { ok: true as const, membershipId, tierId };
   });

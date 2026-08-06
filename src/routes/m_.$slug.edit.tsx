@@ -61,7 +61,7 @@ function EditMembership() {
     (async () => {
       const { data: m, error } = await supabase
         .from("memberships")
-        .select("id,name,tagline,description,discord_server_name,discord_invite_url,launch_at,ends_at,owner_id")
+        .select("id,name,tagline,description,discord_server_name,launch_at,ends_at,owner_id")
         .eq("slug", slug).maybeSingle();
       if (error || !m) { toast.error("Membership not found"); navigate({ to: "/dashboard" }); return; }
       if (m.owner_id !== user.id) { toast.error("You can only edit your own memberships"); navigate({ to: "/dashboard" }); return; }
@@ -70,7 +70,9 @@ function EditMembership() {
       setTagline(m.tagline ?? "");
       setDescription(m.description ?? "");
       setDiscordName(m.discord_server_name ?? "");
-      setDiscordUrl(m.discord_invite_url ?? "");
+      const { data: inv } = await supabase
+        .from("membership_invites").select("invite_url").eq("membership_id", m.id).maybeSingle();
+      setDiscordUrl(inv?.invite_url ?? "");
       setLaunchAt(toLocalInput(m.launch_at));
       setIsSpecial(Boolean(m.ends_at));
       setEndsAt(toLocalInput(m.ends_at));
@@ -119,12 +121,16 @@ function EditMembership() {
         tagline: tagline || null,
         description: description || null,
         discord_server_name: discordName || null,
-        discord_invite_url: discordUrl || null,
         launch_at: launchIso,
         ends_at: endsIso,
         updated_at: new Date().toISOString(),
       }).eq("id", memId);
       if (mErr) throw mErr;
+
+      const { error: iErr } = await supabase
+        .from("membership_invites")
+        .upsert({ membership_id: memId, invite_url: discordUrl.trim() || null }, { onConflict: "membership_id" });
+      if (iErr) throw iErr;
 
       if (removedTierIds.length) {
         const { error } = await supabase.from("tiers").delete().in("id", removedTierIds);

@@ -44,19 +44,18 @@ function FundraiserPage() {
   const load = async () => {
     const { data } = await supabase
       .from("fundraisers")
-      .select("id,slug,title,tagline,description,category,goal_cents,currency,launch_at,ends_at,is_published,owner_id,business_name")
+      .select("id,slug,title,tagline,description,category,goal_cents,currency,launch_at,ends_at,is_published,owner_id,business_name,raised_cents,backer_count")
       .eq("slug", slug)
       .maybeSingle();
     setFund(data ?? null);
     if (data) {
-      const [r, stats] = await Promise.all([
-        supabase.from("fundraiser_rewards").select("id,title,description,amount_cents,claim_limit,sort_order").eq("fundraiser_id", data.id).order("sort_order"),
-        supabase.rpc("fundraiser_public_stats"),
-      ]);
+      const r = await supabase
+        .from("fundraiser_rewards")
+        .select("id,title,description,amount_cents,claim_limit,sort_order")
+        .eq("fundraiser_id", data.id).order("sort_order");
       setRewards(r.data ?? []);
-      const row = (stats.data ?? []).find((s) => s.fundraiser_id === data.id);
-      setRaised(row?.raised_cents ?? 0);
-      setBackers(row?.backer_count ?? 0);
+      setRaised(Number(data.raised_cents ?? 0));
+      setBackers(Number(data.backer_count ?? 0));
     }
     setLoading(false);
   };
