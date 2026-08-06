@@ -158,6 +158,7 @@ export type Database = {
       }
       fundraisers: {
         Row: {
+          backer_count: number
           business_name: string | null
           category: string | null
           cover_url: string | null
@@ -170,6 +171,7 @@ export type Database = {
           is_published: boolean
           launch_at: string | null
           owner_id: string
+          raised_cents: number
           slug: string
           stripe_account_id: string | null
           tagline: string | null
@@ -177,6 +179,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          backer_count?: number
           business_name?: string | null
           category?: string | null
           cover_url?: string | null
@@ -189,6 +192,7 @@ export type Database = {
           is_published?: boolean
           launch_at?: string | null
           owner_id: string
+          raised_cents?: number
           slug: string
           stripe_account_id?: string | null
           tagline?: string | null
@@ -196,6 +200,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          backer_count?: number
           business_name?: string | null
           category?: string | null
           cover_url?: string | null
@@ -208,6 +213,7 @@ export type Database = {
           is_published?: boolean
           launch_at?: string | null
           owner_id?: string
+          raised_cents?: number
           slug?: string
           stripe_account_id?: string | null
           tagline?: string | null
@@ -408,22 +414,7 @@ export type Database = {
       }
     }
     Views: {
-      fundraiser_public_stats: {
-        Row: {
-          backer_count: number | null
-          fundraiser_id: string | null
-          raised_cents: number | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "fundraiser_backers_fundraiser_id_fkey"
-            columns: ["fundraiser_id"]
-            isOneToOne: false
-            referencedRelation: "fundraisers"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
+      [_ in never]: never
     }
     Functions: {
       [_ in never]: never
