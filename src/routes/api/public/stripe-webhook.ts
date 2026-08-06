@@ -52,7 +52,7 @@ export const Route = createFileRoute("/api/public/stripe-webhook")({
             const charge = event.data.object.charge;
             const chargeId = typeof charge === "string" ? charge : charge?.id;
             if (chargeId) {
-              const full = await stripe.charges.retrieve(chargeId);
+              const full = (await stripe.charges.retrieve(chargeId)) as unknown as { invoice?: string | { id: string } | null };
               const inv = typeof full.invoice === "string" ? full.invoice : full.invoice?.id;
               if (inv) {
                 const invoice = await stripe.invoices.retrieve(inv);

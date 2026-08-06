@@ -21,6 +21,7 @@ import { Route as MSlugRouteImport } from './routes/m.$slug'
 import { Route as FundraisersNewRouteImport } from './routes/fundraisers.new'
 import { Route as FSlugRouteImport } from './routes/f.$slug'
 import { Route as MSlugEditRouteImport } from './routes/m_.$slug.edit'
+import { Route as ApiPublicStripeWebhookRouteImport } from './routes/api/public/stripe-webhook'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
@@ -82,6 +83,11 @@ const MSlugEditRoute = MSlugEditRouteImport.update({
   path: '/m/$slug/edit',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicStripeWebhookRoute = ApiPublicStripeWebhookRouteImport.update({
+  id: '/api/public/stripe-webhook',
+  path: '/api/public/stripe-webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -95,6 +101,7 @@ export interface FileRoutesByFullPath {
   '/f/$slug': typeof FSlugRoute
   '/fundraisers/new': typeof FundraisersNewRoute
   '/m/$slug': typeof MSlugRoute
+  '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
   '/m/$slug/edit': typeof MSlugEditRoute
 }
 export interface FileRoutesByTo {
@@ -109,6 +116,7 @@ export interface FileRoutesByTo {
   '/f/$slug': typeof FSlugRoute
   '/fundraisers/new': typeof FundraisersNewRoute
   '/m/$slug': typeof MSlugRoute
+  '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
   '/m/$slug/edit': typeof MSlugEditRoute
 }
 export interface FileRoutesById {
@@ -124,6 +132,7 @@ export interface FileRoutesById {
   '/f/$slug': typeof FSlugRoute
   '/fundraisers/new': typeof FundraisersNewRoute
   '/m/$slug': typeof MSlugRoute
+  '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
   '/m_/$slug/edit': typeof MSlugEditRoute
 }
 export interface FileRouteTypes {
@@ -140,6 +149,7 @@ export interface FileRouteTypes {
     | '/f/$slug'
     | '/fundraisers/new'
     | '/m/$slug'
+    | '/api/public/stripe-webhook'
     | '/m/$slug/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -154,6 +164,7 @@ export interface FileRouteTypes {
     | '/f/$slug'
     | '/fundraisers/new'
     | '/m/$slug'
+    | '/api/public/stripe-webhook'
     | '/m/$slug/edit'
   id:
     | '__root__'
@@ -168,6 +179,7 @@ export interface FileRouteTypes {
     | '/f/$slug'
     | '/fundraisers/new'
     | '/m/$slug'
+    | '/api/public/stripe-webhook'
     | '/m_/$slug/edit'
   fileRoutesById: FileRoutesById
 }
@@ -183,6 +195,7 @@ export interface RootRouteChildren {
   FSlugRoute: typeof FSlugRoute
   FundraisersNewRoute: typeof FundraisersNewRoute
   MSlugRoute: typeof MSlugRoute
+  ApiPublicStripeWebhookRoute: typeof ApiPublicStripeWebhookRoute
   MSlugEditRoute: typeof MSlugEditRoute
 }
 
@@ -272,6 +285,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MSlugEditRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/stripe-webhook': {
+      id: '/api/public/stripe-webhook'
+      path: '/api/public/stripe-webhook'
+      fullPath: '/api/public/stripe-webhook'
+      preLoaderRoute: typeof ApiPublicStripeWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -287,6 +307,7 @@ const rootRouteChildren: RootRouteChildren = {
   FSlugRoute: FSlugRoute,
   FundraisersNewRoute: FundraisersNewRoute,
   MSlugRoute: MSlugRoute,
+  ApiPublicStripeWebhookRoute: ApiPublicStripeWebhookRoute,
   MSlugEditRoute: MSlugEditRoute,
 }
 export const routeTree = rootRouteImport
