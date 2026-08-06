@@ -164,7 +164,7 @@ export const sitePages: SitePage[] = [
     cta: { label: "Request an integration", to: "/dashboard" },
   },
   {
-    slug: "fundraisers",
+    slug: "fundraising",
     nav: "Fundraisers",
     title: "Solly fundraisers — Kickstarter-style campaigns for communities",
     description: "Raise money for a project with goals, reward tiers, and payouts to your own Stripe account.",
