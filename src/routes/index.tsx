@@ -1,8 +1,26 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Nav } from "@/components/Nav";
-import { Check, Link2, Sparkles, Users, Zap, Shield } from "lucide-react";
+import { SiteFooter } from "@/components/SiteFooter";
+import { Check, Link2, Sparkles, Users, Zap, Shield, GraduationCap, Gamepad2, HeartHandshake, LineChart } from "lucide-react";
 
-export const Route = createFileRoute("/")({ component: Landing });
+const title = "Solly — Memberships for Discord communities";
+const description =
+  "Solly turns your Discord server into a membership: paid tiers, stacked perks, private invites, fundraisers, and one link to share.";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Landing,
+});
+
 
 function Landing() {
   return (
