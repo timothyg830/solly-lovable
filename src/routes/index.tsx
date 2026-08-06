@@ -1,8 +1,26 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Nav } from "@/components/Nav";
-import { Check, Link2, Sparkles, Users, Zap, Shield } from "lucide-react";
+import { SiteFooter } from "@/components/SiteFooter";
+import { Check, Link2, Sparkles, Users, Zap, Shield, GraduationCap, Gamepad2, HeartHandshake, LineChart } from "lucide-react";
 
-export const Route = createFileRoute("/")({ component: Landing });
+const title = "Solly — Memberships for Discord communities";
+const description =
+  "Solly turns your Discord server into a membership: paid tiers, stacked perks, private invites, fundraisers, and one link to share.";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Landing,
+});
+
 
 function Landing() {
   return (
@@ -110,6 +128,86 @@ function Landing() {
         </div>
       </section>
 
+      {/* Who it's for */}
+      <section className="mx-auto max-w-6xl px-6 py-24">
+        <div className="text-center">
+          <div className="text-sm font-semibold uppercase tracking-widest text-primary">Who Solly is for</div>
+          <h2 className="mt-3 text-4xl font-bold text-gradient sm:text-5xl">Built for every kind of server.</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
+            Creators, guilds, study groups, and schools all run the same way on Discord — Solly just gives each of them
+            the tiers and roles they were handing out by hand.
+          </p>
+        </div>
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {[
+            { icon: Sparkles, title: "Creators", desc: "Package streams, early access, and private channels into tiers.", to: "/creators" },
+            { icon: Gamepad2, title: "Gaming guilds", desc: "Collect clan dues and run seasonal supporter passes.", to: "/gaming" },
+            { icon: GraduationCap, title: "Schools", desc: "Clubs, class groups, and teams with verified student roles — free for educators.", to: "/schools" },
+            { icon: HeartHandshake, title: "Fundraisers", desc: "Goals, rewards, and payouts to your own Stripe account.", to: "/fundraising" },
+          ].map((c) => (
+            <Link key={c.title} to={c.to} className="card-surface group rounded-2xl p-6 transition hover:border-primary/60">
+              <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary/15 text-primary">
+                <c.icon className="h-5 w-5" />
+              </div>
+              <h3 className="font-semibold">{c.title}</h3>
+              <p className="mt-1.5 text-sm text-muted-foreground">{c.desc}</p>
+              <span className="mt-3 inline-block text-sm font-medium text-primary opacity-0 transition group-hover:opacity-100">
+                Learn more →
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Deeper details */}
+      <section className="mx-auto max-w-6xl px-6 py-12">
+        <div className="grid gap-6 lg:grid-cols-3">
+          <div className="card-surface rounded-2xl p-7">
+            <LineChart className="h-6 w-6 text-primary" />
+            <h3 className="mt-4 text-lg font-semibold">Know your community</h3>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Every join is recorded with the tier and the date, so you can see growth, spot churn, and reward the people
+              who have been there since day one.
+            </p>
+          </div>
+          <div className="card-surface rounded-2xl p-7">
+            <Shield className="h-6 w-6 text-primary" />
+            <h3 className="mt-4 text-lg font-semibold">Invites stay private</h3>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Your Discord invite is never printed on a public page. It is revealed only to members who joined a tier and
+              to you, the owner.
+            </p>
+          </div>
+          <div className="card-surface rounded-2xl p-7">
+            <Zap className="h-6 w-6 text-primary" />
+            <h3 className="mt-4 text-lg font-semibold">Launch on your date</h3>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Schedule a launch with a live countdown and, for limited runs, an end date — perfect for seasons, cohorts,
+              and school terms.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="mx-auto max-w-4xl px-6 py-24">
+        <h2 className="text-center text-4xl font-bold text-gradient sm:text-5xl">Questions, answered.</h2>
+        <div className="mt-12 space-y-4">
+          {[
+            { q: "Do I need a bot to use Solly?", a: "No. Solly works with just a link. If you want tier-to-role automation, you can install Solly Bot from the dashboard." },
+            { q: "How much does it cost?", a: "Free to launch with unlimited free tiers. Paid tiers and payouts unlock with Solly Stripe." },
+            { q: "Can a school use this?", a: "Yes — Solly for Schools gives clubs and class groups verified roles with payments off by default, free for verified educators." },
+            { q: "Where does the money go?", a: "Straight to your own Stripe account. Solly never holds your payouts." },
+            { q: "Can I edit a membership later?", a: "Any time. Rename tiers, change prices, add perks, or close a limited membership from the dashboard." },
+          ].map((f) => (
+            <div key={f.q} className="rounded-2xl border border-border bg-surface/60 p-6">
+              <h3 className="font-semibold">{f.q}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="mx-auto max-w-4xl px-6 py-24">
         <div className="card-surface relative overflow-hidden rounded-3xl p-12 text-center">
@@ -120,8 +218,8 @@ function Landing() {
         </div>
       </section>
 
-      <footer className="border-t border-border/60 py-8 text-center text-sm text-muted-foreground">
-        <div className="mb-6 flex flex-wrap items-center justify-center gap-4">
+      <SiteFooter>
+        <div className="mb-10 flex flex-wrap items-center justify-center gap-4">
           {/* tinystartups · Launched on Tiny Startups */}
           <a
             href="https://www.tinystartups.com/startup/solly"
@@ -177,8 +275,7 @@ function Landing() {
             />
           </a>
         </div>
-        <div>Solly · Memberships for Discord communities</div>
-      </footer>
+      </SiteFooter>
     </div>
   );
 }
