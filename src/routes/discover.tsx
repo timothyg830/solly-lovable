@@ -48,16 +48,15 @@ function Discover() {
           .limit(60),
         supabase
           .from("fundraisers")
-          .select("id,slug,title,tagline,category,goal_cents,currency,ends_at")
+          .select("id,slug,title,tagline,category,goal_cents,currency,ends_at,raised_cents")
           .eq("is_published", true)
           .order("created_at", { ascending: false })
           .limit(60),
       ]);
       setMems(m.data ?? []);
       setFunds(f.data ?? []);
-      const stats = await supabase.rpc("fundraiser_public_stats");
       const map: Record<string, number> = {};
-      for (const row of stats.data ?? []) map[row.fundraiser_id] = row.raised_cents;
+      for (const row of f.data ?? []) map[row.id] = Number(row.raised_cents ?? 0);
       setRaised(map);
       setLoading(false);
     })();

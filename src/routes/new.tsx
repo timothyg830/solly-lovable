@@ -54,10 +54,17 @@ function NewMembership() {
     try {
       const { data: mem, error: mErr } = await supabase.from("memberships").insert({
         owner_id: user.id, slug, name, tagline: tagline || null, description: description || null,
-        discord_server_name: discordName || null, discord_invite_url: discordUrl || null,
+        discord_server_name: discordName || null,
         launch_at: launchIso, ends_at: endsIso,
       }).select("id,slug").single();
       if (mErr) throw mErr;
+
+      if (discordUrl.trim()) {
+        const { error: iErr } = await supabase
+          .from("membership_invites")
+          .insert({ membership_id: mem.id, invite_url: discordUrl.trim() });
+        if (iErr) throw iErr;
+      }
 
       const rows = tiers.map((t, i) => ({
         membership_id: mem.id,
