@@ -103,13 +103,18 @@ export const verifyPledge = createServerFn({ method: "POST" })
       .maybeSingle();
     if (existing) return { ok: true as const, alreadyRecorded: true };
 
-    const { error } = await supabase.from("fundraiser_backers").insert({
+    // Pledges can no longer be inserted by clients — record it with the
+    // privileged client only after Stripe confirms the payment, using the
+    // amount Stripe actually charged.
+    const paidAmount = session.amount_total ?? Number(meta.amount_cents ?? 0);
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error } = await supabaseAdmin.from("fundraiser_backers").insert({
       fundraiser_id: meta.fundraiser_id,
       reward_id: meta.reward_id ? meta.reward_id : null,
       user_id: userId,
-      amount_cents: Number(meta.amount_cents ?? 0),
+      amount_cents: paidAmount,
       stripe_session_id: session.id,
     });
-    if (error) return { ok: false as const, reason: error.message };
+    if (error) return { ok: false as const, reason: "Could not record your pledge" };
     return { ok: true as const, alreadyRecorded: false };
   });
