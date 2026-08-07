@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Nav } from "@/components/Nav";
 import { SiteFooter } from "@/components/SiteFooter";
+import { TrustedByStrip, TrustedStories } from "@/components/TrustedBy";
+
 import { Check, Link2, Sparkles, Users, Zap, Shield, GraduationCap, Gamepad2, HeartHandshake, LineChart } from "lucide-react";
 
 const title = "Solly — Memberships for Discord communities";
@@ -209,6 +211,9 @@ function Landing() {
           ))}
         </div>
       </section>
+
+      <TrustedStories />
+
 
       {/* CTA */}
       <section className="mx-auto max-w-4xl px-6 py-24">
