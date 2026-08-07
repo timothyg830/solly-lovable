@@ -46,7 +46,9 @@ function Landing() {
               <a href="#how" className="rounded-xl border border-border bg-surface px-6 py-3 text-base font-medium text-foreground hover:bg-muted">See how it works</a>
             </div>
             <p className="mt-4 text-xs text-muted-foreground">Free to start · No credit card required</p>
+            <TrustedByStrip />
           </div>
+
 
           {/* Mock membership card */}
           <div className="relative mx-auto mt-20 max-w-3xl animate-float">
