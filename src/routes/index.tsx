@@ -274,6 +274,33 @@ function Landing() {
               height="54"
             />
           </a>
+
+          {/* Product Hunt embed badge */}
+          <a
+            href="https://www.producthunt.com/products/solly?embed=true&utm_source=embed&utm_medium=post_embed"
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center gap-3 rounded-xl border border-[rgb(224,224,224)] bg-white px-4 py-3 no-underline shadow-[rgba(0,0,0,0.05)_0px_2px_8px]"
+            style={{ color: 'rgb(26,26,26)', fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif' }}
+          >
+            <img
+              src="https://ph-files.imgix.net/7558d5c5-a474-471a-af71-5953598652ef.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&h=80&w=80"
+              alt="Solly on Product Hunt"
+              width="48"
+              height="48"
+              className="rounded-lg object-cover"
+            />
+            <span className="flex flex-col text-left">
+              <span className="text-[15px] font-semibold leading-tight">Solly</span>
+              <span className="mt-0.5 text-[13px] text-[rgb(102,102,102)] leading-snug">Memberships for Discord servers</span>
+            </span>
+            <span
+              className="ml-2 inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold text-white"
+              style={{ background: 'rgb(255,97,84)' }}
+            >
+              Check it out on Product Hunt →
+            </span>
+          </a>
         </div>
       </SiteFooter>
     </div>
