@@ -16,7 +16,7 @@ export const trustedCompanies: Company[] = [
   { name: "GitHub", logo: "https://upload.wikimedia.org/wikipedia/commons/c/c2/GitHub_Invertocat_Logo.svg", href: "https://github.com", invert: true },
   { name: "Blender", logo: "https://upload.wikimedia.org/wikipedia/commons/0/0c/Blender_logo_no_text.svg", href: "https://www.blender.org" },
   { name: "OpenAI", logo: "https://upload.wikimedia.org/wikipedia/commons/9/97/OpenAI_logo_2025.svg", href: "https://openai.com", invert: true },
-  { name: "Notion", logo: "https://upload.wikimedia.org/wikipedia/commons/4/45/Notion_app_logo.png", href: "https://www.notion.so", invert: true },
+  { name: "Notion", logo: "https://upload.wikimedia.org/wikipedia/commons/e/e9/Notion-logo.svg", href: "https://www.notion.so", invert: true },
   { name: "Figma", logo: "https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg", href: "https://www.figma.com" },
 ];
 
