@@ -42,6 +42,18 @@ export const Route = createFileRoute("/api/public/stripe-webhook")({
             await revoke(event.data.object.id);
             break;
           }
+          case "customer.subscription.updated": {
+            const sub = event.data.object;
+            const dead = ["canceled", "unpaid", "incomplete_expired", "past_due"];
+            if (dead.includes(sub.status)) {
+              await revoke(sub.id);
+            }
+            break;
+          }
+          case "customer.subscription.paused": {
+            await revoke(event.data.object.id);
+            break;
+          }
           case "invoice.payment_failed": {
             const invoice = event.data.object as unknown as { subscription?: string | { id: string } | null };
             const sub = invoice.subscription;
