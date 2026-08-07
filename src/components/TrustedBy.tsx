@@ -16,9 +16,35 @@ export const trustedCompanies: Company[] = [
   { name: "GitHub", logo: "https://upload.wikimedia.org/wikipedia/commons/c/c2/GitHub_Invertocat_Logo.svg", href: "https://github.com", invert: true },
   { name: "Blender", logo: "https://upload.wikimedia.org/wikipedia/commons/0/0c/Blender_logo_no_text.svg", href: "https://www.blender.org" },
   { name: "OpenAI", logo: "https://upload.wikimedia.org/wikipedia/commons/9/97/OpenAI_logo_2025.svg", href: "https://openai.com", invert: true },
-  { name: "Notion", logo: "https://upload.wikimedia.org/wikipedia/commons/4/45/Notion_app_logo.png", href: "https://www.notion.so", invert: true },
+  { name: "Notion", logo: "https://upload.wikimedia.org/wikipedia/commons/e/e9/Notion-logo.svg", href: "https://www.notion.so", invert: true },
   { name: "Figma", logo: "https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg", href: "https://www.figma.com" },
 ];
+
+function LogoItem({ c }: { c: Company }) {
+  const img = (
+    <img
+      src={c.logo}
+      alt={`${c.name} logo`}
+      loading="lazy"
+      className={`h-7 w-auto max-w-[120px] object-contain opacity-60 transition group-hover:opacity-100 sm:h-8 ${
+        c.invert ? "brightness-0 invert" : ""
+      }`}
+    />
+  );
+  return c.href ? (
+    <a
+      href={c.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group inline-flex shrink-0 items-center"
+      title={`Visit ${c.name}`}
+    >
+      {img}
+    </a>
+  ) : (
+    <span className="group inline-flex shrink-0 items-center">{img}</span>
+  );
+}
 
 export function TrustedByStrip() {
   return (
@@ -26,37 +52,28 @@ export function TrustedByStrip() {
       <h2 id="trusted-by" className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
         Trusted by communities at
       </h2>
-      <ul className="mx-auto mt-7 flex max-w-4xl flex-wrap items-center justify-center gap-x-8 gap-y-6">
-        {trustedCompanies.map((c) => {
-          const img = (
-            <img
-              src={c.logo}
-              alt={`${c.name} logo`}
-              loading="lazy"
-              className={`h-7 w-auto max-w-[120px] object-contain opacity-60 transition group-hover:opacity-100 sm:h-8 ${
-                c.invert ? "brightness-0 invert" : ""
-              }`}
-            />
-          );
-          return (
-            <li key={c.name}>
-              {c.href ? (
-                <a
-                  href={c.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center"
-                  title={`Visit ${c.name}`}
-                >
-                  {img}
-                </a>
-              ) : (
-                <span className="group inline-flex items-center">{img}</span>
-              )}
-            </li>
-          );
-        })}
+
+      {/* Mobile: static wrapped grid */}
+      <ul className="mx-auto mt-7 flex max-w-4xl flex-wrap items-center justify-center gap-x-8 gap-y-6 md:hidden">
+        {trustedCompanies.map((c) => (
+          <li key={c.name}>
+            <LogoItem c={c} />
+          </li>
+        ))}
       </ul>
+
+      {/* Desktop: continuous marquee */}
+      <div className="marquee-mask mt-7 hidden overflow-hidden md:block">
+        <div className="animate-marquee flex w-max items-center gap-14">
+          {[0, 1].map((dup) => (
+            <div key={dup} className="flex items-center gap-14" aria-hidden={dup === 1}>
+              {trustedCompanies.map((c) => (
+                <LogoItem key={`${dup}-${c.name}`} c={c} />
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
