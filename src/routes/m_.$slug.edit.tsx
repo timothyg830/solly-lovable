@@ -53,6 +53,8 @@ function EditMembership() {
   const [endsAt, setEndsAt] = useState("");
   const [tiers, setTiers] = useState<TierDraft[]>([]);
   const [removedTierIds, setRemovedTierIds] = useState<string[]>([]);
+  const [stripeAccountId, setStripeAccountId] = useState("");
+  const [businessName, setBusinessName] = useState("");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -61,7 +63,7 @@ function EditMembership() {
     (async () => {
       const { data: m, error } = await supabase
         .from("memberships")
-        .select("id,name,tagline,description,discord_server_name,launch_at,ends_at,owner_id")
+        .select("id,name,tagline,description,discord_server_name,launch_at,ends_at,owner_id,stripe_account_id,business_name")
         .eq("slug", slug).maybeSingle();
       if (error || !m) { toast.error("Membership not found"); navigate({ to: "/dashboard" }); return; }
       if (m.owner_id !== user.id) { toast.error("You can only edit your own memberships"); navigate({ to: "/dashboard" }); return; }
@@ -70,6 +72,8 @@ function EditMembership() {
       setTagline(m.tagline ?? "");
       setDescription(m.description ?? "");
       setDiscordName(m.discord_server_name ?? "");
+      setStripeAccountId(m.stripe_account_id ?? "");
+      setBusinessName(m.business_name ?? "");
       const { data: inv } = await supabase
         .from("membership_invites").select("invite_url").eq("membership_id", m.id).maybeSingle();
       setDiscordUrl(inv?.invite_url ?? "");
@@ -114,6 +118,13 @@ function EditMembership() {
     if (launchIso && endsIso && new Date(endsIso) <= new Date(launchIso)) {
       toast.error("End date must be after the launch date"); return;
     }
+    const hasPaid = tiers.some((t) => Math.round(parseFloat(t.price || "0") * 100) > 0);
+    if (hasPaid && (!stripeAccountId.trim() || !businessName.trim())) {
+      toast.error("Add your Stripe account ID and business name to sell paid tiers"); return;
+    }
+    if (stripeAccountId.trim() && !/^acct_[A-Za-z0-9]+$/.test(stripeAccountId.trim())) {
+      toast.error("Stripe account ID should look like acct_XXXXXXXX"); return;
+    }
     setBusy(true);
     try {
       const { error: mErr } = await supabase.from("memberships").update({
@@ -123,6 +134,8 @@ function EditMembership() {
         discord_server_name: discordName || null,
         launch_at: launchIso,
         ends_at: endsIso,
+        stripe_account_id: stripeAccountId.trim() || null,
+        business_name: businessName.trim() || null,
         updated_at: new Date().toISOString(),
       }).eq("id", memId);
       if (mErr) throw mErr;
