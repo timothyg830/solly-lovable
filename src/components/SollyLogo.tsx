@@ -1,4 +1,10 @@
-export function SollyLogo({ className = "h-8 w-auto" }: { className?: string }) {
+export function SollyLogo({
+  className = "h-8 w-auto",
+  beta = true,
+}: {
+  className?: string;
+  beta?: boolean;
+}) {
   return (
     <div className={`flex items-center gap-2 ${className}`}>
       <div className="relative h-8 w-8">
@@ -8,6 +14,11 @@ export function SollyLogo({ className = "h-8 w-auto" }: { className?: string }) 
         </svg>
       </div>
       <span className="text-xl font-bold tracking-tight text-foreground">Solly</span>
+      {beta && (
+        <span className="rounded-full border border-primary/40 bg-primary/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-primary">
+          Beta
+        </span>
+      )}
     </div>
   );
 }
