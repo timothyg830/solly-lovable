@@ -172,12 +172,15 @@ function StoryCard({ story }: { story: Story }) {
   return (
     <article className="card-surface rounded-2xl p-6">
       <div className="flex items-center justify-between gap-4">
-        <img
-          src={story.logo}
-          alt={`${story.company} logo`}
-          loading="lazy"
-          className={`h-7 w-auto max-w-[110px] object-contain ${story.invert ? "brightness-0 invert" : ""}`}
-        />
+        <span className="inline-flex items-center justify-center rounded-xl bg-foreground/90 px-3.5 py-2.5 shadow-sm">
+          <img
+            src={story.logo}
+            alt={`${story.company} logo`}
+            loading="lazy"
+            className="h-7 w-auto max-w-[110px] object-contain"
+          />
+        </span>
+
         <span className="rounded-full bg-accent/15 px-3 py-1 text-xs font-medium text-accent">{story.stat}</span>
       </div>
       <h3 className="mt-5 text-lg font-semibold">{story.headline}</h3>
