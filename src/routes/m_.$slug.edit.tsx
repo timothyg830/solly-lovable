@@ -56,6 +56,8 @@ function EditMembership() {
   const [stripeAccountId, setStripeAccountId] = useState("");
   const [businessName, setBusinessName] = useState("");
   const [busy, setBusy] = useState(false);
+  const [connecting, setConnecting] = useState(false);
+  const connectPayouts = useServerFn(createPayoutOnboardingLink);
 
   useEffect(() => {
     if (loading) return;
