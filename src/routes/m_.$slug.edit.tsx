@@ -268,7 +268,26 @@ function EditMembership() {
                 <div>
                   <label className="text-xs font-medium text-muted-foreground">Stripe account ID</label>
                   <input value={stripeAccountId} onChange={(e) => setStripeAccountId(e.target.value.trim())} placeholder="acct_1A2b3C4d5E6f7G8h" className={inputClass} />
-                  <p className="mt-1 text-xs text-muted-foreground">Find it in your Stripe dashboard under Settings → Account details.</p>
+                  <p className="mt-1 text-xs text-muted-foreground">Already have a Stripe account? Paste its ID (Stripe → Settings → Account details). Otherwise connect one below and Solly sets it up for you.</p>
+                  <button
+                    type="button"
+                    disabled={!memId || connecting}
+                    onClick={async () => {
+                      if (!memId) return;
+                      setConnecting(true);
+                      try {
+                        const res = await connectPayouts({ data: { membershipId: memId } });
+                        if (res.url) window.location.href = res.url;
+                      } catch (e) {
+                        toast.error(e instanceof Error ? e.message : "Could not start Stripe setup");
+                      } finally {
+                        setConnecting(false);
+                      }
+                    }}
+                    className="mt-3 inline-flex rounded-xl border border-border bg-surface px-4 py-2 text-xs font-semibold hover:bg-muted disabled:opacity-60"
+                  >
+                    {connecting ? "Opening Stripe…" : "Connect Stripe & enable payouts"}
+                  </button>
                 </div>
                 <div>
                   <label className="text-xs font-medium text-muted-foreground">Business or creator name</label>
