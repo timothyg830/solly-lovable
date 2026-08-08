@@ -260,6 +260,24 @@ function EditMembership() {
               </div>
             </section>
 
+            {/* Payouts */}
+            <section className="card-surface rounded-2xl p-6">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Payouts</h2>
+              <p className="mt-1 text-xs text-muted-foreground">Money from paid tiers goes straight to your own Stripe account — Solly never holds it. Add your Stripe account ID (starts with acct_) and your business name to enable paid tiers.</p>
+              <div className="mt-4 space-y-3">
+                <div>
+                  <label className="text-xs font-medium text-muted-foreground">Stripe account ID</label>
+                  <input value={stripeAccountId} onChange={(e) => setStripeAccountId(e.target.value.trim())} placeholder="acct_1A2b3C4d5E6f7G8h" className={inputClass} />
+                  <p className="mt-1 text-xs text-muted-foreground">Find it in your Stripe dashboard under Settings → Account details.</p>
+                </div>
+                <div>
+                  <label className="text-xs font-medium text-muted-foreground">Business or creator name</label>
+                  <input value={businessName} onChange={(e) => setBusinessName(e.target.value)} placeholder="Pixel Forge LLC" className={inputClass} />
+                </div>
+              </div>
+            </section>
+
+
             <section className="card-surface rounded-2xl p-6">
               <div className="flex items-center justify-between">
                 <div>
