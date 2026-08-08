@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SecurityRouteImport } from './routes/security'
 import { Route as SchoolsRouteImport } from './routes/schools'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
@@ -61,6 +62,11 @@ const StatusRoute = StatusRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SecurityRoute = SecurityRouteImport.update({
@@ -270,6 +276,7 @@ export interface FileRoutesByFullPath {
   '/roadmap': typeof RoadmapRoute
   '/schools': typeof SchoolsRoute
   '/security': typeof SecurityRoute
+  '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/status': typeof StatusRoute
   '/terms': typeof TermsRoute
@@ -310,6 +317,7 @@ export interface FileRoutesByTo {
   '/roadmap': typeof RoadmapRoute
   '/schools': typeof SchoolsRoute
   '/security': typeof SecurityRoute
+  '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/status': typeof StatusRoute
   '/terms': typeof TermsRoute
@@ -351,6 +359,7 @@ export interface FileRoutesById {
   '/roadmap': typeof RoadmapRoute
   '/schools': typeof SchoolsRoute
   '/security': typeof SecurityRoute
+  '/settings': typeof SettingsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/status': typeof StatusRoute
   '/terms': typeof TermsRoute
@@ -393,6 +402,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/schools'
     | '/security'
+    | '/settings'
     | '/sitemap.xml'
     | '/status'
     | '/terms'
@@ -433,6 +443,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/schools'
     | '/security'
+    | '/settings'
     | '/sitemap.xml'
     | '/status'
     | '/terms'
@@ -473,6 +484,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/schools'
     | '/security'
+    | '/settings'
     | '/sitemap.xml'
     | '/status'
     | '/terms'
@@ -514,6 +526,7 @@ export interface RootRouteChildren {
   RoadmapRoute: typeof RoadmapRoute
   SchoolsRoute: typeof SchoolsRoute
   SecurityRoute: typeof SecurityRoute
+  SettingsRoute: typeof SettingsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StatusRoute: typeof StatusRoute
   TermsRoute: typeof TermsRoute
@@ -545,6 +558,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/security': {
@@ -826,6 +846,7 @@ const rootRouteChildren: RootRouteChildren = {
   RoadmapRoute: RoadmapRoute,
   SchoolsRoute: SchoolsRoute,
   SecurityRoute: SecurityRoute,
+  SettingsRoute: SettingsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StatusRoute: StatusRoute,
   TermsRoute: TermsRoute,
@@ -838,13 +859,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
