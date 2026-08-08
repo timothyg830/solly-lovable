@@ -4,6 +4,8 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/use-auth";
 import { Nav } from "@/components/Nav";
+import { useServerFn } from "@tanstack/react-start";
+import { createPayoutOnboardingLink } from "@/lib/stripe-checkout.functions";
 import { Plus, Trash2, Star } from "lucide-react";
 
 export const Route = createFileRoute("/m_/$slug/edit")({
