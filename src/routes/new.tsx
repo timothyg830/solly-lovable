@@ -31,6 +31,8 @@ function NewMembership() {
     { name: "Supporter", price: "0", description: "Show your love", perks: "Members-only chat\nSupporter role", featured: false },
     { name: "Pro", price: "9", description: "For real fans", perks: "All Supporter perks\nWeekly stream\nEarly access", featured: true },
   ]);
+  const [stripeAccountId, setStripeAccountId] = useState("");
+  const [businessName, setBusinessName] = useState("");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => { if (!loading && !user) navigate({ to: "/auth" }); }, [user, loading, navigate]);
@@ -50,12 +52,21 @@ function NewMembership() {
     if (launchIso && endsIso && new Date(endsIso) <= new Date(launchIso)) {
       toast.error("End date must be after the launch date"); return;
     }
+    const hasPaid = tiers.some((t) => Math.round(parseFloat(t.price || "0") * 100) > 0);
+    if (hasPaid && (!stripeAccountId.trim() || !businessName.trim())) {
+      toast.error("Add your Stripe account ID and business name to sell paid tiers"); return;
+    }
+    if (stripeAccountId.trim() && !/^acct_[A-Za-z0-9]+$/.test(stripeAccountId.trim())) {
+      toast.error("Stripe account ID should look like acct_XXXXXXXX"); return;
+    }
     setBusy(true);
     try {
       const { data: mem, error: mErr } = await supabase.from("memberships").insert({
         owner_id: user.id, slug, name, tagline: tagline || null, description: description || null,
         discord_server_name: discordName || null,
         launch_at: launchIso, ends_at: endsIso,
+        stripe_account_id: stripeAccountId.trim() || null,
+        business_name: businessName.trim() || null,
       }).select("id,slug").single();
       if (mErr) throw mErr;
 
@@ -162,12 +173,30 @@ function NewMembership() {
 
 
 
+
+          {/* Payouts */}
+          <section className="card-surface rounded-2xl p-6">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Payouts</h2>
+            <p className="mt-1 text-xs text-muted-foreground">Money from paid tiers goes straight to your own Stripe account — Solly never holds it. Add your Stripe account ID (starts with acct_) and your business name to enable paid tiers.</p>
+            <div className="mt-4 space-y-3">
+              <div>
+                <label className="text-xs font-medium text-muted-foreground">Stripe account ID</label>
+                <input value={stripeAccountId} onChange={(e) => setStripeAccountId(e.target.value.trim())} placeholder="acct_1A2b3C4d5E6f7G8h" className={"mt-1 w-full rounded-xl border border-border bg-surface px-4 py-2.5 text-sm focus:border-primary focus:outline-none"} />
+                <p className="mt-1 text-xs text-muted-foreground">Find it in your Stripe dashboard under Settings → Account details.</p>
+              </div>
+              <div>
+                <label className="text-xs font-medium text-muted-foreground">Business or creator name</label>
+                <input value={businessName} onChange={(e) => setBusinessName(e.target.value)} placeholder="Pixel Forge LLC" className={"mt-1 w-full rounded-xl border border-border bg-surface px-4 py-2.5 text-sm focus:border-primary focus:outline-none"} />
+              </div>
+            </div>
+          </section>
+
           {/* Tiers */}
           <section className="card-surface rounded-2xl p-6">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Tiers & perks</h2>
-                <p className="mt-1 text-xs text-muted-foreground">Free tiers work today. Paid tiers unlock when Stripe is enabled.</p>
+                <p className="mt-1 text-xs text-muted-foreground">Paid tiers require your Stripe payout details above.</p>
               </div>
               <button type="button" onClick={addTier} className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium hover:bg-muted">
                 <Plus className="h-3 w-3" /> Add tier

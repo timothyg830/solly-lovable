@@ -299,6 +299,7 @@ export type Database = {
       memberships: {
         Row: {
           accent_color: string
+          business_name: string | null
           category: string | null
           created_at: string
           description: string | null
@@ -310,11 +311,13 @@ export type Database = {
           name: string
           owner_id: string
           slug: string
+          stripe_account_id: string | null
           tagline: string | null
           updated_at: string
         }
         Insert: {
           accent_color?: string
+          business_name?: string | null
           category?: string | null
           created_at?: string
           description?: string | null
@@ -326,11 +329,13 @@ export type Database = {
           name: string
           owner_id: string
           slug: string
+          stripe_account_id?: string | null
           tagline?: string | null
           updated_at?: string
         }
         Update: {
           accent_color?: string
+          business_name?: string | null
           category?: string | null
           created_at?: string
           description?: string | null
@@ -342,6 +347,7 @@ export type Database = {
           name?: string
           owner_id?: string
           slug?: string
+          stripe_account_id?: string | null
           tagline?: string | null
           updated_at?: string
         }
@@ -350,20 +356,29 @@ export type Database = {
       profiles: {
         Row: {
           avatar_url: string | null
+          bio: string | null
           created_at: string
+          display_name: string | null
           id: string
+          onboarded_at: string | null
           username: string | null
         }
         Insert: {
           avatar_url?: string | null
+          bio?: string | null
           created_at?: string
+          display_name?: string | null
           id: string
+          onboarded_at?: string | null
           username?: string | null
         }
         Update: {
           avatar_url?: string | null
+          bio?: string | null
           created_at?: string
+          display_name?: string | null
           id?: string
+          onboarded_at?: string | null
           username?: string | null
         }
         Relationships: []

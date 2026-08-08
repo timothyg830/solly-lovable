@@ -26,10 +26,13 @@ export const createTierCheckout = createServerFn({ method: "POST" })
 
     const { data: membership, error: memErr } = await supabase
       .from("memberships")
-      .select("id, slug, name")
+      .select("id, slug, name, stripe_account_id, business_name")
       .eq("id", tier.membership_id)
       .maybeSingle();
     if (memErr || !membership) throw new Error("Membership not found");
+    if (!membership.stripe_account_id) {
+      throw new Error("This creator hasn't connected a Stripe account yet, so paid tiers are unavailable.");
+    }
 
     const secret = process.env.STRIPE_SECRET_KEY;
     if (!secret) throw new Error("Stripe not configured");
@@ -57,6 +60,14 @@ export const createTierCheckout = createServerFn({ method: "POST" })
           },
         },
       ],
+      subscription_data: {
+        transfer_data: { destination: membership.stripe_account_id },
+        metadata: {
+          tier_id: tier.id,
+          membership_id: membership.id,
+          user_id: userId,
+        },
+      },
       metadata: {
         tier_id: tier.id,
         membership_id: membership.id,

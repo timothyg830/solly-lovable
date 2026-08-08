@@ -18,6 +18,7 @@ import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PressRouteImport } from './routes/press'
+import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as NewRouteImport } from './routes/new'
 import { Route as IntegrationsRouteImport } from './routes/integrations'
 import { Route as HelpRouteImport } from './routes/help'
@@ -90,6 +91,11 @@ const PricingRoute = PricingRouteImport.update({
 const PressRoute = PressRouteImport.update({
   id: '/press',
   path: '/press',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingRoute = OnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NewRoute = NewRouteImport.update({
@@ -257,6 +263,7 @@ export interface FileRoutesByFullPath {
   '/help': typeof HelpRoute
   '/integrations': typeof IntegrationsRoute
   '/new': typeof NewRoute
+  '/onboarding': typeof OnboardingRoute
   '/press': typeof PressRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -296,6 +303,7 @@ export interface FileRoutesByTo {
   '/help': typeof HelpRoute
   '/integrations': typeof IntegrationsRoute
   '/new': typeof NewRoute
+  '/onboarding': typeof OnboardingRoute
   '/press': typeof PressRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -336,6 +344,7 @@ export interface FileRoutesById {
   '/help': typeof HelpRoute
   '/integrations': typeof IntegrationsRoute
   '/new': typeof NewRoute
+  '/onboarding': typeof OnboardingRoute
   '/press': typeof PressRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
@@ -377,6 +386,7 @@ export interface FileRouteTypes {
     | '/help'
     | '/integrations'
     | '/new'
+    | '/onboarding'
     | '/press'
     | '/pricing'
     | '/privacy'
@@ -416,6 +426,7 @@ export interface FileRouteTypes {
     | '/help'
     | '/integrations'
     | '/new'
+    | '/onboarding'
     | '/press'
     | '/pricing'
     | '/privacy'
@@ -455,6 +466,7 @@ export interface FileRouteTypes {
     | '/help'
     | '/integrations'
     | '/new'
+    | '/onboarding'
     | '/press'
     | '/pricing'
     | '/privacy'
@@ -495,6 +507,7 @@ export interface RootRouteChildren {
   HelpRoute: typeof HelpRoute
   IntegrationsRoute: typeof IntegrationsRoute
   NewRoute: typeof NewRoute
+  OnboardingRoute: typeof OnboardingRoute
   PressRoute: typeof PressRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -574,6 +587,13 @@ declare module '@tanstack/react-router' {
       path: '/press'
       fullPath: '/press'
       preLoaderRoute: typeof PressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding': {
+      id: '/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof OnboardingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/new': {
@@ -799,6 +819,7 @@ const rootRouteChildren: RootRouteChildren = {
   HelpRoute: HelpRoute,
   IntegrationsRoute: IntegrationsRoute,
   NewRoute: NewRoute,
+  OnboardingRoute: OnboardingRoute,
   PressRoute: PressRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,

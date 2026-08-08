@@ -53,6 +53,8 @@ function EditMembership() {
   const [endsAt, setEndsAt] = useState("");
   const [tiers, setTiers] = useState<TierDraft[]>([]);
   const [removedTierIds, setRemovedTierIds] = useState<string[]>([]);
+  const [stripeAccountId, setStripeAccountId] = useState("");
+  const [businessName, setBusinessName] = useState("");
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -61,7 +63,7 @@ function EditMembership() {
     (async () => {
       const { data: m, error } = await supabase
         .from("memberships")
-        .select("id,name,tagline,description,discord_server_name,launch_at,ends_at,owner_id")
+        .select("id,name,tagline,description,discord_server_name,launch_at,ends_at,owner_id,stripe_account_id,business_name")
         .eq("slug", slug).maybeSingle();
       if (error || !m) { toast.error("Membership not found"); navigate({ to: "/dashboard" }); return; }
       if (m.owner_id !== user.id) { toast.error("You can only edit your own memberships"); navigate({ to: "/dashboard" }); return; }
@@ -70,6 +72,8 @@ function EditMembership() {
       setTagline(m.tagline ?? "");
       setDescription(m.description ?? "");
       setDiscordName(m.discord_server_name ?? "");
+      setStripeAccountId(m.stripe_account_id ?? "");
+      setBusinessName(m.business_name ?? "");
       const { data: inv } = await supabase
         .from("membership_invites").select("invite_url").eq("membership_id", m.id).maybeSingle();
       setDiscordUrl(inv?.invite_url ?? "");
@@ -114,6 +118,13 @@ function EditMembership() {
     if (launchIso && endsIso && new Date(endsIso) <= new Date(launchIso)) {
       toast.error("End date must be after the launch date"); return;
     }
+    const hasPaid = tiers.some((t) => Math.round(parseFloat(t.price || "0") * 100) > 0);
+    if (hasPaid && (!stripeAccountId.trim() || !businessName.trim())) {
+      toast.error("Add your Stripe account ID and business name to sell paid tiers"); return;
+    }
+    if (stripeAccountId.trim() && !/^acct_[A-Za-z0-9]+$/.test(stripeAccountId.trim())) {
+      toast.error("Stripe account ID should look like acct_XXXXXXXX"); return;
+    }
     setBusy(true);
     try {
       const { error: mErr } = await supabase.from("memberships").update({
@@ -123,6 +134,8 @@ function EditMembership() {
         discord_server_name: discordName || null,
         launch_at: launchIso,
         ends_at: endsIso,
+        stripe_account_id: stripeAccountId.trim() || null,
+        business_name: businessName.trim() || null,
         updated_at: new Date().toISOString(),
       }).eq("id", memId);
       if (mErr) throw mErr;
@@ -246,6 +259,24 @@ function EditMembership() {
                 )}
               </div>
             </section>
+
+            {/* Payouts */}
+            <section className="card-surface rounded-2xl p-6">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Payouts</h2>
+              <p className="mt-1 text-xs text-muted-foreground">Money from paid tiers goes straight to your own Stripe account — Solly never holds it. Add your Stripe account ID (starts with acct_) and your business name to enable paid tiers.</p>
+              <div className="mt-4 space-y-3">
+                <div>
+                  <label className="text-xs font-medium text-muted-foreground">Stripe account ID</label>
+                  <input value={stripeAccountId} onChange={(e) => setStripeAccountId(e.target.value.trim())} placeholder="acct_1A2b3C4d5E6f7G8h" className={inputClass} />
+                  <p className="mt-1 text-xs text-muted-foreground">Find it in your Stripe dashboard under Settings → Account details.</p>
+                </div>
+                <div>
+                  <label className="text-xs font-medium text-muted-foreground">Business or creator name</label>
+                  <input value={businessName} onChange={(e) => setBusinessName(e.target.value)} placeholder="Pixel Forge LLC" className={inputClass} />
+                </div>
+              </div>
+            </section>
+
 
             <section className="card-surface rounded-2xl p-6">
               <div className="flex items-center justify-between">

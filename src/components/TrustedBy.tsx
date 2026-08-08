@@ -26,10 +26,13 @@ function LogoItem({ c }: { c: Company }) {
       src={c.logo}
       alt={`${c.name} logo`}
       loading="lazy"
-      className={`h-7 w-auto max-w-[120px] object-contain opacity-60 transition group-hover:opacity-100 sm:h-8 ${
-        c.invert ? "brightness-0 invert" : ""
-      }`}
+      className="h-7 w-auto max-w-[110px] object-contain sm:h-8"
     />
+  );
+  const chip = (
+    <span className="inline-flex items-center justify-center rounded-xl bg-foreground/90 px-3.5 py-2.5 opacity-75 shadow-sm transition group-hover:opacity-100">
+      {img}
+    </span>
   );
   return c.href ? (
     <a
@@ -39,10 +42,10 @@ function LogoItem({ c }: { c: Company }) {
       className="group inline-flex shrink-0 items-center"
       title={`Visit ${c.name}`}
     >
-      {img}
+      {chip}
     </a>
   ) : (
-    <span className="group inline-flex shrink-0 items-center">{img}</span>
+    <span className="group inline-flex shrink-0 items-center">{chip}</span>
   );
 }
 
@@ -169,12 +172,15 @@ function StoryCard({ story }: { story: Story }) {
   return (
     <article className="card-surface rounded-2xl p-6">
       <div className="flex items-center justify-between gap-4">
-        <img
-          src={story.logo}
-          alt={`${story.company} logo`}
-          loading="lazy"
-          className={`h-7 w-auto max-w-[110px] object-contain ${story.invert ? "brightness-0 invert" : ""}`}
-        />
+        <span className="inline-flex items-center justify-center rounded-xl bg-foreground/90 px-3.5 py-2.5 shadow-sm">
+          <img
+            src={story.logo}
+            alt={`${story.company} logo`}
+            loading="lazy"
+            className="h-7 w-auto max-w-[110px] object-contain"
+          />
+        </span>
+
         <span className="rounded-full bg-accent/15 px-3 py-1 text-xs font-medium text-accent">{story.stat}</span>
       </div>
       <h3 className="mt-5 text-lg font-semibold">{story.headline}</h3>
