@@ -25,7 +25,7 @@ function AuthPage() {
     const res = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin + "/auth" });
     if (res.error) { toast.error(res.error.message ?? "Google sign-in failed"); setBusy(false); return; }
     if (res.redirected) return;
-    navigate({ to: "/dashboard" });
+    navigate({ to: "/onboarding" });
   };
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -35,7 +35,7 @@ function AuthPage() {
       if (mode === "signup") {
         const { error } = await supabase.auth.signUp({
           email, password,
-          options: { emailRedirectTo: window.location.origin + "/dashboard" },
+          options: { emailRedirectTo: window.location.origin + "/onboarding" },
         });
         if (error) throw error;
         toast.success("Welcome to Solly!");
@@ -43,7 +43,7 @@ function AuthPage() {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
       }
-      navigate({ to: "/dashboard" });
+      navigate({ to: "/onboarding" });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Something went wrong");
     } finally { setBusy(false); }
