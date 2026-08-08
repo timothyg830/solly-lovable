@@ -26,10 +26,13 @@ function LogoItem({ c }: { c: Company }) {
       src={c.logo}
       alt={`${c.name} logo`}
       loading="lazy"
-      className={`h-7 w-auto max-w-[120px] object-contain opacity-60 transition group-hover:opacity-100 sm:h-8 ${
-        c.invert ? "brightness-0 invert" : ""
-      }`}
+      className="h-7 w-auto max-w-[110px] object-contain sm:h-8"
     />
+  );
+  const chip = (
+    <span className="inline-flex items-center justify-center rounded-xl bg-foreground/90 px-3.5 py-2.5 opacity-75 shadow-sm transition group-hover:opacity-100">
+      {img}
+    </span>
   );
   return c.href ? (
     <a
@@ -39,10 +42,10 @@ function LogoItem({ c }: { c: Company }) {
       className="group inline-flex shrink-0 items-center"
       title={`Visit ${c.name}`}
     >
-      {img}
+      {chip}
     </a>
   ) : (
-    <span className="group inline-flex shrink-0 items-center">{img}</span>
+    <span className="group inline-flex shrink-0 items-center">{chip}</span>
   );
 }
 
