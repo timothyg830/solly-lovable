@@ -203,3 +203,119 @@ export const getPayoutStatus = createServerFn({ method: "POST" })
       return { connected: false as const, chargesEnabled: false };
     }
   });
+
+export type StripeAccountSummary = {
+  connected: boolean;
+  accountId: string | null;
+  businessName: string | null;
+  email: string | null;
+  country: string | null;
+  currency: string | null;
+  chargesEnabled: boolean;
+  payoutsEnabled: boolean;
+  detailsSubmitted: boolean;
+  type: string | null;
+};
+
+const emptySummary: StripeAccountSummary = {
+  connected: false,
+  accountId: null,
+  businessName: null,
+  email: null,
+  country: null,
+  currency: null,
+  chargesEnabled: false,
+  payoutsEnabled: false,
+  detailsSubmitted: false,
+  type: null,
+};
+
+/** Loads the live Stripe account behind a membership so the owner can see it in Solly. */
+export const getStripeAccountSummary = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data: { membershipId: string }) => data)
+  .handler(async ({ data, context }): Promise<StripeAccountSummary> => {
+    const { supabase, userId } = context;
+    const { data: membership } = await supabase
+      .from("memberships")
+      .select("id, owner_id, stripe_account_id")
+      .eq("id", data.membershipId)
+      .maybeSingle();
+    if (!membership || membership.owner_id !== userId) throw new Error("Membership not found");
+    if (!membership.stripe_account_id) return emptySummary;
+
+    const secret = process.env["STRIPE_SECRET_KEY"];
+    if (!secret) return emptySummary;
+    const Stripe = (await import("stripe")).default;
+    const stripe = new Stripe(secret, { apiVersion: "2025-08-27.basil" as never });
+    try {
+      const acct = await stripe.accounts.retrieve(membership.stripe_account_id);
+      return {
+        connected: true,
+        accountId: acct.id,
+        businessName: acct.business_profile?.name ?? acct.settings?.dashboard?.display_name ?? null,
+        email: acct.email ?? null,
+        country: acct.country ?? null,
+        currency: acct.default_currency ? acct.default_currency.toUpperCase() : null,
+        chargesEnabled: Boolean(acct.charges_enabled),
+        payoutsEnabled: Boolean(acct.payouts_enabled),
+        detailsSubmitted: Boolean(acct.details_submitted),
+        type: acct.type ?? null,
+      };
+    } catch {
+      return emptySummary;
+    }
+  });
+
+/**
+ * Connects an existing Stripe account by its acct_ ID: checks the account really
+ * exists on Stripe, saves it on the membership, and returns what Stripe knows about it.
+ */
+export const linkStripeAccountById = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data: { membershipId: string; accountId: string }) => data)
+  .handler(async ({ data, context }): Promise<StripeAccountSummary> => {
+    const { supabase, userId } = context;
+    const accountId = data.accountId.trim();
+    if (!/^acct_[A-Za-z0-9]+$/.test(accountId)) {
+      throw new Error("That does not look like a Stripe account ID — it should start with acct_");
+    }
+
+    const { data: membership } = await supabase
+      .from("memberships")
+      .select("id, owner_id")
+      .eq("id", data.membershipId)
+      .maybeSingle();
+    if (!membership || membership.owner_id !== userId) throw new Error("Membership not found");
+
+    const secret = process.env["STRIPE_SECRET_KEY"];
+    if (!secret) throw new Error("Payments are not configured yet.");
+    const Stripe = (await import("stripe")).default;
+    const stripe = new Stripe(secret, { apiVersion: "2025-08-27.basil" as never });
+
+    let acct;
+    try {
+      acct = await stripe.accounts.retrieve(accountId);
+    } catch {
+      throw new Error("Stripe could not find that account. Check the ID, or connect a new account below.");
+    }
+
+    const businessName = acct.business_profile?.name ?? acct.settings?.dashboard?.display_name ?? null;
+    const update: { stripe_account_id: string; business_name?: string } = { stripe_account_id: acct.id };
+    if (businessName) update.business_name = businessName;
+    const { error: saveErr } = await supabase.from("memberships").update(update).eq("id", membership.id);
+    if (saveErr) throw new Error("Could not save your Stripe account");
+
+    return {
+      connected: true,
+      accountId: acct.id,
+      businessName,
+      email: acct.email ?? null,
+      country: acct.country ?? null,
+      currency: acct.default_currency ? acct.default_currency.toUpperCase() : null,
+      chargesEnabled: Boolean(acct.charges_enabled),
+      payoutsEnabled: Boolean(acct.payouts_enabled),
+      detailsSubmitted: Boolean(acct.details_submitted),
+      type: acct.type ?? null,
+    };
+  });

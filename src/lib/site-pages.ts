@@ -8,6 +8,8 @@ export type SitePage = {
   intro: string;
   sections: { title: string; body: string }[];
   bullets: string[];
+  /** Extra plain-language detail shown below the highlights. */
+  details?: string[];
   cta: { label: string; to: string };
 };
 
@@ -295,18 +297,32 @@ export const sitePages: SitePage[] = [
   {
     slug: "careers",
     nav: "Careers",
-    title: "Careers at Solly — build for community owners",
-    description: "Open roles and how we work at Solly.",
-    eyebrow: "Careers",
-    heading: "Small team, fast releases.",
-    intro: "We hire people who spend time in communities and ship without ceremony.",
+    title: "Careers at Solly — 88 remote roles, one small team",
+    description: "Solly Remotely: 88 open remote roles across product, payments, design, community and support. Apply straight to Timothy.",
+    eyebrow: "Careers · Solly Remotely",
+    heading: "Small team, fast releases, no offices.",
+    intro:
+      "Solly is remote-first from day one — every one of the 88 open roles is remote, in your own time zone, with the same Discord server as the meeting room. We hire people who spend real time in communities and ship without ceremony.",
     sections: [
-      { title: "How we work", body: "Short cycles, public roadmap, and direct contact with community owners." },
-      { title: "Open roles", body: "Roles open as we grow — introduce yourself in the Discord and tell us what you'd build." },
-      { title: "Where", body: "Remote and async, with community hours in the Solly server." },
+      { title: "How we work", body: "Short cycles, a public roadmap, and direct contact with the community owners who use Solly. If you build it, you talk to the people living in it." },
+      { title: "88 open roles", body: "Engineering, payments, design, data, community, trust and safety, support, docs, growth and operations — at intern, junior, senior and lead level. Pay bands are printed on every listing." },
+      { title: "Where you work", body: "Anywhere. Async by default, with optional community hours in the Solly server so nobody has to sit through a 3am call." },
+      { title: "How to apply", body: "Pick a role, hit Apply, and email Timothy at timgboluaje@gmail.com. A reply, a chat, a small paid trial task, then an offer — no eight-round gauntlet." },
     ],
-    bullets: ["Remote", "Async", "Ship weekly"],
-    cta: { label: "Introduce yourself", to: "/community" },
+    bullets: [
+      "88 remote roles, every team",
+      "Any time zone, async first",
+      "Paid internships and trial tasks",
+      "Clear pay bands on every listing",
+      "You hear back from a person, not a form",
+    ],
+    details: [
+      "Interns are always paid, and every trial task is paid at the role's hourly rate.",
+      "New starters get a real piece of the product in week one, not a three-month reading list.",
+      "Weekly releases mean your work reaches community owners days after you finish it.",
+      "Write your application like a message to a friend — we read every one.",
+    ],
+    cta: { label: "See all 88 remote jobs", to: "/jobs" },
   },
   {
     slug: "press",
@@ -427,6 +443,7 @@ export const footerLinks: { label: string; to: string }[] = [
   { label: "Community", to: "/community" },
   { label: "Create", to: "/create" },
   { label: "Dashboard", to: "/dashboard" },
+  { label: "Jobs — Solly Remotely", to: "/jobs" },
   ...sitePages.map((p) => ({ label: p.nav, to: `/${p.slug}` })),
 ];
 

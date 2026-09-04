@@ -21,6 +21,7 @@ import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PressRouteImport } from './routes/press'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as NewRouteImport } from './routes/new'
+import { Route as JobsRouteImport } from './routes/jobs'
 import { Route as IntegrationsRouteImport } from './routes/integrations'
 import { Route as HelpRouteImport } from './routes/help'
 import { Route as GuidesRouteImport } from './routes/guides'
@@ -107,6 +108,11 @@ const OnboardingRoute = OnboardingRouteImport.update({
 const NewRoute = NewRouteImport.update({
   id: '/new',
   path: '/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JobsRoute = JobsRouteImport.update({
+  id: '/jobs',
+  path: '/jobs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IntegrationsRoute = IntegrationsRouteImport.update({
@@ -268,6 +274,7 @@ export interface FileRoutesByFullPath {
   '/guides': typeof GuidesRoute
   '/help': typeof HelpRoute
   '/integrations': typeof IntegrationsRoute
+  '/jobs': typeof JobsRoute
   '/new': typeof NewRoute
   '/onboarding': typeof OnboardingRoute
   '/press': typeof PressRoute
@@ -309,6 +316,7 @@ export interface FileRoutesByTo {
   '/guides': typeof GuidesRoute
   '/help': typeof HelpRoute
   '/integrations': typeof IntegrationsRoute
+  '/jobs': typeof JobsRoute
   '/new': typeof NewRoute
   '/onboarding': typeof OnboardingRoute
   '/press': typeof PressRoute
@@ -351,6 +359,7 @@ export interface FileRoutesById {
   '/guides': typeof GuidesRoute
   '/help': typeof HelpRoute
   '/integrations': typeof IntegrationsRoute
+  '/jobs': typeof JobsRoute
   '/new': typeof NewRoute
   '/onboarding': typeof OnboardingRoute
   '/press': typeof PressRoute
@@ -394,6 +403,7 @@ export interface FileRouteTypes {
     | '/guides'
     | '/help'
     | '/integrations'
+    | '/jobs'
     | '/new'
     | '/onboarding'
     | '/press'
@@ -435,6 +445,7 @@ export interface FileRouteTypes {
     | '/guides'
     | '/help'
     | '/integrations'
+    | '/jobs'
     | '/new'
     | '/onboarding'
     | '/press'
@@ -476,6 +487,7 @@ export interface FileRouteTypes {
     | '/guides'
     | '/help'
     | '/integrations'
+    | '/jobs'
     | '/new'
     | '/onboarding'
     | '/press'
@@ -518,6 +530,7 @@ export interface RootRouteChildren {
   GuidesRoute: typeof GuidesRoute
   HelpRoute: typeof HelpRoute
   IntegrationsRoute: typeof IntegrationsRoute
+  JobsRoute: typeof JobsRoute
   NewRoute: typeof NewRoute
   OnboardingRoute: typeof OnboardingRoute
   PressRoute: typeof PressRoute
@@ -621,6 +634,13 @@ declare module '@tanstack/react-router' {
       path: '/new'
       fullPath: '/new'
       preLoaderRoute: typeof NewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jobs': {
+      id: '/jobs'
+      path: '/jobs'
+      fullPath: '/jobs'
+      preLoaderRoute: typeof JobsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/integrations': {
@@ -838,6 +858,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuidesRoute: GuidesRoute,
   HelpRoute: HelpRoute,
   IntegrationsRoute: IntegrationsRoute,
+  JobsRoute: JobsRoute,
   NewRoute: NewRoute,
   OnboardingRoute: OnboardingRoute,
   PressRoute: PressRoute,
@@ -859,3 +880,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

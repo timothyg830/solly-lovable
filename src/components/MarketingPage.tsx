@@ -2,26 +2,48 @@ import { Link } from "@tanstack/react-router";
 import { Nav } from "./Nav";
 import { SiteFooter } from "./SiteFooter";
 import type { SitePage } from "@/lib/site-pages";
-import { Check } from "lucide-react";
+import { Check, Mail, MessageCircle, Sparkles } from "lucide-react";
+import { JOBS_CONTACT_EMAIL } from "@/lib/jobs";
 
 export function MarketingPage({ page }: { page: SitePage }) {
   return (
     <div className="min-h-screen">
       <Nav />
-      <main className="mx-auto max-w-4xl px-6 pt-16 pb-24">
-        <div className="text-sm font-semibold uppercase tracking-widest text-primary">{page.eyebrow}</div>
-        <h1 className="mt-3 text-4xl font-black tracking-tight text-gradient sm:text-5xl">{page.heading}</h1>
-        <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{page.intro}</p>
+      <main className="mx-auto max-w-5xl px-6 pt-16 pb-24">
+        {/* Header */}
+        <header className="relative overflow-hidden rounded-3xl card-surface p-8 sm:p-12">
+          <div className="pointer-events-none absolute inset-0 -z-10 bg-[var(--gradient-mesh)] opacity-25 blur-2xl" />
+          <div className="inline-flex items-center gap-2 rounded-full glass px-3 py-1.5 text-xs font-medium text-muted-foreground">
+            <Sparkles className="h-3 w-3 text-primary" />
+            {page.eyebrow}
+          </div>
+          <h1 className="mt-4 max-w-3xl text-4xl font-black tracking-tight text-gradient sm:text-5xl">{page.heading}</h1>
+          <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{page.intro}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link to={page.cta.to} className="btn-primary inline-flex rounded-xl px-6 py-3 text-base font-semibold">
+              {page.cta.label}
+            </Link>
+            <Link
+              to="/community"
+              className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-6 py-3 text-base font-medium hover:bg-muted"
+            >
+              <MessageCircle className="h-4 w-4" /> Ask us in Discord
+            </Link>
+          </div>
+        </header>
 
+        {/* Sections */}
         <div className="mt-12 grid gap-5 sm:grid-cols-2">
-          {page.sections.map((s) => (
+          {page.sections.map((s, i) => (
             <section key={s.title} className="card-surface rounded-2xl p-6">
-              <h2 className="text-lg font-semibold">{s.title}</h2>
+              <div className="text-xs font-bold text-primary">{String(i + 1).padStart(2, "0")}</div>
+              <h2 className="mt-2 text-lg font-semibold">{s.title}</h2>
               <p className="mt-2 text-sm text-muted-foreground">{s.body}</p>
             </section>
           ))}
         </div>
 
+        {/* Highlights */}
         <div className="mt-12 rounded-2xl border border-border bg-surface/60 p-6">
           <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">Highlights</h2>
           <ul className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -34,11 +56,36 @@ export function MarketingPage({ page }: { page: SitePage }) {
           </ul>
         </div>
 
-        <div className="mt-12">
-          <Link to={page.cta.to} className="btn-primary inline-flex rounded-xl px-6 py-3 text-base font-semibold">
-            {page.cta.label}
-          </Link>
-        </div>
+        {/* Extra detail */}
+        {page.details && page.details.length > 0 && (
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            {page.details.map((d) => (
+              <p key={d} className="rounded-2xl border border-border bg-surface/40 p-5 text-sm text-muted-foreground">
+                {d}
+              </p>
+            ))}
+          </div>
+        )}
+
+        {/* Personal note */}
+        <section className="mt-12 card-surface rounded-3xl p-8">
+          <h2 className="text-xl font-bold">Talk to a person, not a support queue</h2>
+          <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
+            Solly is still a small, late-beta team, so the same people building it are the ones who answer you. Tell us
+            what your community needs and it can be in a release the same week.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href={`mailto:${JOBS_CONTACT_EMAIL}`}
+              className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-2.5 text-sm font-semibold hover:bg-muted"
+            >
+              <Mail className="h-4 w-4" /> {JOBS_CONTACT_EMAIL}
+            </a>
+            <Link to="/jobs" className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-2.5 text-sm font-semibold hover:bg-muted">
+              We're hiring — 88 remote roles
+            </Link>
+          </div>
+        </section>
       </main>
       <SiteFooter />
     </div>
