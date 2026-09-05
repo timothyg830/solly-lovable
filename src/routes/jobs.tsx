@@ -141,8 +141,11 @@ function JobsPage() {
           </p>
         )}
 
+        <JobApplicationForm />
+
         {/* Personal note */}
         <section className="mt-16 card-surface rounded-3xl p-8">
+
           <h2 className="text-2xl font-bold">A note from Timothy</h2>
           <p className="mt-3 text-sm text-muted-foreground">
             I started Solly because handing out roles by hand in my own server was a nightmare. It is still a small team,
