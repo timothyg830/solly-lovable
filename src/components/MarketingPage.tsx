@@ -5,6 +5,21 @@ import type { SitePage } from "@/lib/site-pages";
 import { Check, Mail, MessageCircle, Sparkles } from "lucide-react";
 import { JOBS_CONTACT_EMAIL } from "@/lib/jobs";
 
+const DEFAULT_INCLUDED = [
+  { title: "Unlimited tiers and perks", body: "Build as many tiers as your community needs, each with its own price, perks and description." },
+  { title: "Your own membership page", body: "A public page at your own Solly link, with your name, tagline, tiers and Discord server details." },
+  { title: "One link to paste anywhere", body: "Drop it in your server, your bio, a pinned message or a stream overlay — it works the same everywhere." },
+  { title: "Real Stripe checkout", body: "Card payments that pay into your own connected Stripe account, not ours. Free tiers stay free forever." },
+  { title: "Member records", body: "See who joined, which tier they picked and when — exportable, and only visible to you." },
+  { title: "Launch and end dates", body: "Schedule a launch with a live countdown, or set an end date for a limited-run membership." },
+  { title: "Discovery directory", body: "Get listed in the public Solly directory so people who aren't in your server can still find and support you." },
+  { title: "Fundraisers", body: "Run a goal-based fundraiser with reward tiers, Kickstarter-style, alongside your memberships." },
+  { title: "Bots and app marketplace", body: "One-click Discord bots plus real integrations for payouts, automation, calendars and docs." },
+  { title: "Feature request hub", body: "Submit ideas and vote — under review, in progress and shipped are all visible to everyone." },
+  { title: "Safe defaults", body: "Private invite links, staff-only member lists, and paid tiers off until you turn them on." },
+  { title: "Human support", body: "The founders answer the email. No ticket numbers, no bots, no queue." },
+];
+
 export function MarketingPage({ page }: { page: SitePage }) {
   return (
     <div className="min-h-screen">
