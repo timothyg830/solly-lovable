@@ -10,7 +10,12 @@ export type SitePage = {
   bullets: string[];
   /** Extra plain-language detail shown below the highlights. */
   details?: string[];
+  /** "What's included" cards. Falls back to the shared Solly list. */
+  included?: { title: string; body: string }[];
+  /** Optional "Good to know" question and answer pairs. */
+  faqs?: { q: string; a: string }[];
   cta: { label: string; to: string };
+
 };
 
 export const sitePages: SitePage[] = [
