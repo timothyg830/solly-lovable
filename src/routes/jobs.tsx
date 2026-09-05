@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { Nav } from "@/components/Nav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { jobs, jobLevels, jobTeams, applyMailto, JOBS_CONTACT_EMAIL } from "@/lib/jobs";
+import { JobApplicationForm } from "@/components/JobApplicationForm";
 import { Globe2, Mail, Search, Clock, Banknote } from "lucide-react";
 
 const title = "Jobs at Solly — 88 remote roles across product, payments and community";
