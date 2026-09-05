@@ -56,9 +56,26 @@ export function MarketingPage({ page }: { page: SitePage }) {
           </ul>
         </div>
 
+        {/* What's included */}
+        <section className="mt-12">
+          <h2 className="text-2xl font-bold">What's included</h2>
+          <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+            Everything below is part of Solly today — no add-ons, no per-seat pricing, and nothing that switches off when
+            your community grows.
+          </p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {(page.included ?? DEFAULT_INCLUDED).map((item) => (
+              <div key={item.title} className="card-surface rounded-2xl p-5">
+                <h3 className="text-sm font-semibold">{item.title}</h3>
+                <p className="mt-1.5 text-sm text-muted-foreground">{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Extra detail */}
         {page.details && page.details.length > 0 && (
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
             {page.details.map((d) => (
               <p key={d} className="rounded-2xl border border-border bg-surface/40 p-5 text-sm text-muted-foreground">
                 {d}
@@ -66,6 +83,22 @@ export function MarketingPage({ page }: { page: SitePage }) {
             ))}
           </div>
         )}
+
+        {/* Good to know */}
+        {page.faqs && page.faqs.length > 0 && (
+          <section className="mt-12">
+            <h2 className="text-2xl font-bold">Good to know</h2>
+            <div className="mt-6 space-y-3">
+              {page.faqs.map((f) => (
+                <details key={f.q} className="card-surface rounded-2xl p-5">
+                  <summary className="cursor-pointer text-sm font-semibold">{f.q}</summary>
+                  <p className="mt-2 text-sm text-muted-foreground">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
 
         {/* Personal note */}
         <section className="mt-12 card-surface rounded-3xl p-8">
