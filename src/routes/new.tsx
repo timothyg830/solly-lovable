@@ -61,6 +61,13 @@ function NewMembership() {
     }
     setBusy(true);
     try {
+      const spent = await spend({ data: { amount: 1, reason: "membership" } });
+      if (!spent.ok) {
+        toast.error(`${spent.reason} Credits reset every day, or upgrade to Solly Stripe.`);
+        setBusy(false);
+        return;
+      }
+
       const { data: mem, error: mErr } = await supabase.from("memberships").insert({
         owner_id: user.id, slug, name, tagline: tagline || null, description: description || null,
         discord_server_name: discordName || null,
