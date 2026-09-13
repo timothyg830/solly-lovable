@@ -19,6 +19,7 @@ function slugify(s: string) {
 function NewMembership() {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
+  const spend = useServerFn(spendCredits);
   const [name, setName] = useState("");
   const [slug, setSlug] = useState("");
   const [slugTouched, setSlugTouched] = useState(false);
