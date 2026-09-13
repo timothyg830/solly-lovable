@@ -400,6 +400,7 @@ function Dashboard({
       </div>
     );
   }
+  if (view === "aibuilder") return <AiBuilderView />;
   if (view === "rewards") return <RewardsView />;
   if (view === "requests") return <FeatureRequestsView userId={user?.id} />;
   if (view === "billing") {
