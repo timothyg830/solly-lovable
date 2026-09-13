@@ -18,8 +18,9 @@ import {
   Plus, ExternalLink, Copy, Users, Bot, Blocks, BarChart3, Bell, Palette,
   Megaphone, Sparkles, Check, Crown, Zap, Shield, MessageSquare, Calendar,
   Gift, Trophy, Wallet, LineChart, Globe, Rocket, LayoutDashboard, Search,
-  Plug, ArrowRight, Lightbulb, Coins, LifeBuoy,
+  Plug, ArrowRight, Lightbulb, Coins, LifeBuoy, Wand2,
 } from "lucide-react";
+import { draftMembershipWithAi, type AiMembershipDraft } from "@/lib/ai-membership.functions";
 import { FeatureRequestsView } from "@/components/FeatureRequestsView";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
