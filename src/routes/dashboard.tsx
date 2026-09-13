@@ -18,9 +18,8 @@ import {
   Plus, ExternalLink, Copy, Users, Bot, Blocks, BarChart3, Bell, Palette,
   Megaphone, Sparkles, Check, Crown, Zap, Shield, MessageSquare, Calendar,
   Gift, Trophy, Wallet, LineChart, Globe, Rocket, LayoutDashboard, Search,
-  Plug, ArrowRight, Lightbulb, Coins, LifeBuoy, Wand2,
+  Plug, ArrowRight, Lightbulb, Coins, LifeBuoy,
 } from "lucide-react";
-import { draftMembershipWithAi, type AiMembershipDraft } from "@/lib/ai-membership.functions";
 import { FeatureRequestsView } from "@/components/FeatureRequestsView";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
@@ -36,12 +35,11 @@ type Membership = {
 };
 
 type ViewKey =
-  | "overview" | "aibuilder" | "members" | "bots" | "apps" | "analytics" | "announcements"
+  | "overview" | "members" | "bots" | "apps" | "analytics" | "announcements"
   | "branding" | "discovery" | "events" | "support" | "rewards" | "requests" | "billing";
 
-const NAV: { key: ViewKey; label: string; icon: React.ComponentType<{ className?: string }>; group: "manage" | "grow" | "account"; isNew?: boolean }[] = [
+const NAV: { key: ViewKey; label: string; icon: React.ComponentType<{ className?: string }>; group: "manage" | "grow" | "account" }[] = [
   { key: "overview", label: "Overview", icon: LayoutDashboard, group: "manage" },
-  { key: "aibuilder", label: "Build with AI", icon: Wand2, group: "manage", isNew: true },
   { key: "members", label: "Members", icon: Users, group: "manage" },
   { key: "bots", label: "Solly Bot", icon: Bot, group: "manage" },
   { key: "apps", label: "App marketplace", icon: Blocks, group: "manage" },
@@ -169,11 +167,6 @@ function DashSidebar({ view, setView, account }: { view: ViewKey; setView: (v: V
                     <SidebarMenuButton isActive={view === item.key} onClick={() => setView(item.key)} tooltip={item.label}>
                       <item.icon className="h-4 w-4" />
                       <span>{item.label}</span>
-                      {item.isNew && (
-                        <span className="ml-auto rounded-full bg-primary px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-primary-foreground group-data-[collapsible=icon]:hidden">
-                          New
-                        </span>
-                      )}
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 ))}
@@ -401,7 +394,6 @@ function Dashboard({
       </div>
     );
   }
-  if (view === "aibuilder") return <AiBuilderView />;
   if (view === "rewards") return <RewardsView />;
   if (view === "requests") return <FeatureRequestsView userId={user?.id} />;
   if (view === "billing") {
