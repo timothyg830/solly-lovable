@@ -14,6 +14,56 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_membership_builds: {
+        Row: {
+          blueprint: Json | null
+          brief: string
+          created_at: string
+          error: string | null
+          id: string
+          name: string | null
+          published_membership_id: string | null
+          ready_at: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          blueprint?: Json | null
+          brief: string
+          created_at?: string
+          error?: string | null
+          id?: string
+          name?: string | null
+          published_membership_id?: string | null
+          ready_at?: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          blueprint?: Json | null
+          brief?: string
+          created_at?: string
+          error?: string | null
+          id?: string
+          name?: string | null
+          published_membership_id?: string | null
+          ready_at?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_membership_builds_published_membership_id_fkey"
+            columns: ["published_membership_id"]
+            isOneToOne: false
+            referencedRelation: "memberships"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       credit_accounts: {
         Row: {
           created_at: string
