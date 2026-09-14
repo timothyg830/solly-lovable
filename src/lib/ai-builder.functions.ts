@@ -38,16 +38,6 @@ function toBuild(row: Record<string, unknown>): AiBuild {
   };
 }
 
-async function requireStripePlan(userId: string) {
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data } = await supabaseAdmin
-    .from("credit_accounts")
-    .select("plan")
-    .eq("user_id", userId)
-    .maybeSingle();
-  const plan = data?.plan;
-  return plan === "stripe_1000" || plan === "stripe_5000";
-}
 
 /** Lists the caller's AI membership builds. */
 export const listAiBuilds = createServerFn({ method: "POST" })
@@ -63,7 +53,7 @@ export const listAiBuilds = createServerFn({ method: "POST" })
     return (data ?? []).map((r) => toBuild(r as Record<string, unknown>));
   });
 
-/** Starts an AI membership build. Requires Solly Stripe 1000 or higher. */
+/** Starts an AI membership build. Free for every signed-in creator. */
 export const startAiBuild = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data: { brief: string }) => data)
@@ -71,9 +61,6 @@ export const startAiBuild = createServerFn({ method: "POST" })
     const { userId } = context;
     const brief = (data.brief ?? "").trim().slice(0, 2000);
     if (brief.length < 10) return { ok: false as const, reason: "Tell the builder a bit more about your community." };
-    if (!(await requireStripePlan(userId))) {
-      return { ok: false as const, reason: "The AI membership builder needs Solly Stripe 1000 or higher." };
-    }
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: inserted, error: insertErr } = await supabaseAdmin

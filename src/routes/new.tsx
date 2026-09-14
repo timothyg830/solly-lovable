@@ -36,6 +36,7 @@ function NewMembership() {
   const [stripeAccountId, setStripeAccountId] = useState("");
   const [businessName, setBusinessName] = useState("");
   const [busy, setBusy] = useState(false);
+  const spend = useServerFn(spendCredits);
 
   useEffect(() => { if (!loading && !user) navigate({ to: "/auth" }); }, [user, loading, navigate]);
   useEffect(() => { if (!slugTouched) setSlug(slugify(name)); }, [name, slugTouched]);
