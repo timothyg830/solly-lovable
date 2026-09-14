@@ -36,10 +36,11 @@ type Membership = {
 
 type ViewKey =
   | "overview" | "members" | "bots" | "apps" | "analytics" | "announcements"
-  | "branding" | "discovery" | "events" | "support" | "rewards" | "requests" | "billing";
+  | "branding" | "discovery" | "events" | "support" | "rewards" | "requests" | "billing" | "aibuild";
 
-const NAV: { key: ViewKey; label: string; icon: React.ComponentType<{ className?: string }>; group: "manage" | "grow" | "account" }[] = [
+const NAV: { key: ViewKey; label: string; icon: React.ComponentType<{ className?: string }>; group: "manage" | "grow" | "account"; badge?: string }[] = [
   { key: "overview", label: "Overview", icon: LayoutDashboard, group: "manage" },
+  { key: "aibuild", label: "Build with AI", icon: Sparkles, group: "manage", badge: "New" },
   { key: "members", label: "Members", icon: Users, group: "manage" },
   { key: "bots", label: "Solly Bot", icon: Bot, group: "manage" },
   { key: "apps", label: "App marketplace", icon: Blocks, group: "manage" },
