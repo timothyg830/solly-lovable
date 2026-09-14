@@ -402,6 +402,7 @@ function Dashboard({
   }
   if (view === "rewards") return <RewardsView />;
   if (view === "requests") return <FeatureRequestsView userId={user?.id} />;
+  if (view === "aibuild") return <AiBuilderView />;
   if (view === "billing") {
     return <BillingView account={account} onBack={() => setView("overview")} refreshCredits={refreshCredits} setAccount={setAccount} />;
   }
