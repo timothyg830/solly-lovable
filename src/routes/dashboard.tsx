@@ -411,6 +411,7 @@ function Dashboard({
 
 const NAV_DESC: Record<ViewKey, string> = {
   overview: "Your memberships at a glance",
+  aibuild: "Let AI design your membership",
   members: "Who joined and when",
   bots: "Install Discord bots",
   apps: "Payments, automation, docs",
