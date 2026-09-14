@@ -168,6 +168,11 @@ function DashSidebar({ view, setView, account }: { view: ViewKey; setView: (v: V
                     <SidebarMenuButton isActive={view === item.key} onClick={() => setView(item.key)} tooltip={item.label}>
                       <item.icon className="h-4 w-4" />
                       <span>{item.label}</span>
+                      {item.badge && (
+                        <span className="ml-auto rounded-full bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold uppercase text-primary group-data-[collapsible=icon]:hidden">
+                          {item.badge}
+                        </span>
+                      )}
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 ))}
