@@ -61,9 +61,6 @@ export const startAiBuild = createServerFn({ method: "POST" })
     const { userId } = context;
     const brief = (data.brief ?? "").trim().slice(0, 2000);
     if (brief.length < 10) return { ok: false as const, reason: "Tell the builder a bit more about your community." };
-    if (!(await requireStripePlan(userId))) {
-      return { ok: false as const, reason: "The AI membership builder needs Solly Stripe 1000 or higher." };
-    }
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: inserted, error: insertErr } = await supabaseAdmin
