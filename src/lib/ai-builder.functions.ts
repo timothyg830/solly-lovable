@@ -53,7 +53,7 @@ export const listAiBuilds = createServerFn({ method: "POST" })
     return (data ?? []).map((r) => toBuild(r as Record<string, unknown>));
   });
 
-/** Starts an AI membership build. Requires Solly Stripe 1000 or higher. */
+/** Starts an AI membership build. Free for every signed-in creator. */
 export const startAiBuild = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data: { brief: string }) => data)
