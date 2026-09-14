@@ -21,6 +21,7 @@ import {
   Plug, ArrowRight, Lightbulb, Coins, LifeBuoy,
 } from "lucide-react";
 import { FeatureRequestsView } from "@/components/FeatureRequestsView";
+import { AiBuilderView } from "@/components/AiBuilderView";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
   SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger,
