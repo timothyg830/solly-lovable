@@ -38,16 +38,6 @@ function toBuild(row: Record<string, unknown>): AiBuild {
   };
 }
 
-async function requireStripePlan(userId: string) {
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data } = await supabaseAdmin
-    .from("credit_accounts")
-    .select("plan")
-    .eq("user_id", userId)
-    .maybeSingle();
-  const plan = data?.plan;
-  return plan === "stripe_1000" || plan === "stripe_5000";
-}
 
 /** Lists the caller's AI membership builds. */
 export const listAiBuilds = createServerFn({ method: "POST" })
