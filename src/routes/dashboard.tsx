@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { FeatureRequestsView } from "@/components/FeatureRequestsView";
 import { AiBuilderView } from "@/components/AiBuilderView";
+import { PayoutsView } from "@/components/PayoutsView";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
   SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger,
@@ -37,11 +38,12 @@ type Membership = {
 
 type ViewKey =
   | "overview" | "members" | "bots" | "apps" | "analytics" | "announcements"
-  | "branding" | "discovery" | "events" | "support" | "rewards" | "requests" | "billing" | "aibuild";
+  | "branding" | "discovery" | "events" | "support" | "rewards" | "requests" | "billing" | "aibuild" | "payouts";
 
 const NAV: { key: ViewKey; label: string; icon: React.ComponentType<{ className?: string }>; group: "manage" | "grow" | "account"; badge?: string }[] = [
   { key: "overview", label: "Overview", icon: LayoutDashboard, group: "manage" },
   { key: "aibuild", label: "Build with AI", icon: Sparkles, group: "manage", badge: "New" },
+  { key: "payouts", label: "Payouts", icon: Wallet, group: "manage" },
   { key: "members", label: "Members", icon: Users, group: "manage" },
   { key: "bots", label: "Solly Bot", icon: Bot, group: "manage" },
   { key: "apps", label: "App marketplace", icon: Blocks, group: "manage" },
@@ -404,6 +406,7 @@ function Dashboard({
   if (view === "rewards") return <RewardsView />;
   if (view === "requests") return <FeatureRequestsView userId={user?.id} />;
   if (view === "aibuild") return <AiBuilderView />;
+  if (view === "payouts") return <PayoutsView memberships={memberships} />;
   if (view === "billing") {
     return <BillingView account={account} onBack={() => setView("overview")} refreshCredits={refreshCredits} setAccount={setAccount} />;
   }
@@ -413,6 +416,7 @@ function Dashboard({
 const NAV_DESC: Record<ViewKey, string> = {
   overview: "Your memberships at a glance",
   aibuild: "Let AI design your membership",
+  payouts: "Get paid straight to your Stripe account",
   members: "Who joined and when",
   bots: "Install Discord bots",
   apps: "Payments, automation, docs",
