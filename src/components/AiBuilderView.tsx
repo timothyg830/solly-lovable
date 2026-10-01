@@ -20,12 +20,22 @@ function fmt(ms: number) {
   return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
 }
 
+const QUESTIONS: { key: string; label: string; options: string[] }[] = [
+  { key: "Payouts", label: "How do you want to get paid?", options: ["Stripe payouts to my account", "Set up payouts later", "Free tiers only"] },
+  { key: "Audience", label: "Who is your community for?", options: ["Gamers", "Creators & artists", "Developers", "Students", "Traders & investors"] },
+  { key: "Price range", label: "Price range for paid tiers?", options: ["$1–5/mo", "$5–15/mo", "$15–50/mo", "$50+/mo"] },
+  { key: "Number of tiers", label: "How many tiers?", options: ["2", "3", "4"] },
+  { key: "Top perk", label: "Most important perk?", options: ["Exclusive channels", "Events & live sessions", "1:1 access / coaching", "Early access & drops", "Downloads & resources"] },
+  { key: "Tone", label: "Tone of voice?", options: ["Friendly & casual", "Professional", "Hype & bold", "Cozy & chill"] },
+];
+
 export function AiBuilderView() {
   const list = useServerFn(listAiBuilds);
   const start = useServerFn(startAiBuild);
   const publish = useServerFn(publishAiBuild);
   const [builds, setBuilds] = useState<AiBuild[]>([]);
   const [brief, setBrief] = useState("");
+  const [answers, setAnswers] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [publishing, setPublishing] = useState<string | null>(null);
 
@@ -44,7 +54,7 @@ export function AiBuilderView() {
   const onStart = async () => {
     setBusy(true);
     try {
-      const res = await start({ data: { brief } });
+      const res = await start({ data: { brief, answers } });
       if (!res.ok) {
         toast.error(res.reason);
       } else {
@@ -103,7 +113,29 @@ export function AiBuilderView() {
           placeholder="A Discord for indie game devs — weekly playtests, asset packs, code reviews and a private jobs board."
           className="mt-3 w-full rounded-xl border border-border bg-background p-3 text-sm outline-none focus:border-primary"
         />
-        <div className="mt-3 flex items-center justify-between gap-3">
+        <div className="mt-5 space-y-4">
+          {QUESTIONS.map((q) => (
+            <div key={q.key}>
+              <div className="text-xs font-semibold">{q.label}</div>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {q.options.map((o) => {
+                  const on = answers[q.key] === o;
+                  return (
+                    <button
+                      key={o}
+                      type="button"
+                      onClick={() => setAnswers((a) => ({ ...a, [q.key]: on ? "" : o }))}
+                      className={`rounded-full border px-3 py-1 text-xs transition ${on ? "border-primary bg-primary/15 text-primary" : "border-border text-muted-foreground hover:border-primary/50"}`}
+                    >
+                      {o}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-5 flex items-center justify-between gap-3">
           <span className="text-xs text-muted-foreground">{brief.trim().length} / 2000</span>
           <button
             onClick={onStart}
