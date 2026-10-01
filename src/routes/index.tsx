@@ -282,6 +282,22 @@ function Landing() {
             />
           </a>
 
+          {/* Idea Kiln featured badge */}
+          <a
+            href="https://ideakiln.com/ideas/solly"
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center"
+          >
+            <img
+              src="https://ideakiln.com/light.svg"
+              alt="Featured on Idea Kiln"
+              width="200"
+              height="54"
+            />
+          </a>
+
+
           {/* Product Hunt embed badge */}
           <a
             href="https://www.producthunt.com/products/solly?embed=true&utm_source=embed&utm_medium=post_embed"
