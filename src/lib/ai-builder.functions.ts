@@ -56,11 +56,17 @@ export const listAiBuilds = createServerFn({ method: "POST" })
 /** Starts an AI membership build. Free for every signed-in creator. */
 export const startAiBuild = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: { brief: string }) => data)
+  .inputValidator((data: { brief: string; answers?: Record<string, string> }) => data)
   .handler(async ({ data, context }) => {
     const { userId } = context;
-    const brief = (data.brief ?? "").trim().slice(0, 2000);
-    if (brief.length < 10) return { ok: false as const, reason: "Tell the builder a bit more about your community." };
+    const description = (data.brief ?? "").trim().slice(0, 2000);
+    if (description.length < 10) return { ok: false as const, reason: "Tell the builder a bit more about your community." };
+    const qa = Object.entries(data.answers ?? {})
+      .filter(([, v]) => typeof v === "string" && v.trim())
+      .slice(0, 10)
+      .map(([k, v]) => `- ${k.slice(0, 80)}: ${v.trim().slice(0, 300)}`)
+      .join("\n");
+    const brief = qa ? `${description}\n\nCreator answers:\n${qa}`.slice(0, 4000) : description;
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: inserted, error: insertErr } = await supabaseAdmin
@@ -87,7 +93,7 @@ export const startAiBuild = createServerFn({ method: "POST" })
             {
               role: "system",
               content:
-                "You design Discord membership programs. Return a name, a punchy tagline, a 2-4 sentence description, and 3-4 tiers ordered from cheapest to priciest. Prices are whole US dollars per month; the first tier is free (0). Each tier lists 3-5 short concrete perks. Mark exactly one tier as featured.",
+                "You design Discord membership programs. Return a name, a punchy tagline, a 2-4 sentence description, and tiers ordered from cheapest to priciest (3-4 unless the creator asks for a specific count). Prices are whole US dollars per month; the first tier is free (0). If the creator says they only want free tiers or have no payouts set up yet, make every tier free. Respect their price range, audience, tone, top perks and launch plans. Each tier lists 3-5 short concrete perks. Mark exactly one tier as featured.",
             },
             { role: "user", content: brief },
           ],
