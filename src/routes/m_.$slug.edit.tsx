@@ -58,6 +58,7 @@ function EditMembership() {
   const [stripeAccountId, setStripeAccountId] = useState("");
   const [businessName, setBusinessName] = useState("");
   const [busy, setBusy] = useState(false);
+  const [isOwner, setIsOwner] = useState(true);
   const [connecting, setConnecting] = useState(false);
   const connectPayouts = useServerFn(createPayoutOnboardingLink);
 
@@ -70,7 +71,12 @@ function EditMembership() {
         .select("id,name,tagline,description,discord_server_name,launch_at,ends_at,owner_id,stripe_account_id,business_name")
         .eq("slug", slug).maybeSingle();
       if (error || !m) { toast.error("Membership not found"); navigate({ to: "/dashboard" }); return; }
-      if (m.owner_id !== user.id) { toast.error("You can only edit your own memberships"); navigate({ to: "/dashboard" }); return; }
+      const owner = m.owner_id === user.id;
+      if (!owner) {
+        const { data: st } = await supabase.from("membership_staff").select("id").eq("membership_id", m.id).eq("user_id", user.id).maybeSingle();
+        if (!st) { toast.error("You can only edit memberships you own or staff"); navigate({ to: "/dashboard" }); return; }
+      }
+      setIsOwner(owner);
       setMemId(m.id);
       setName(m.name);
       setTagline(m.tagline ?? "");
@@ -123,7 +129,7 @@ function EditMembership() {
       toast.error("End date must be after the launch date"); return;
     }
     const hasPaid = tiers.some((t) => Math.round(parseFloat(t.price || "0") * 100) > 0);
-    if (hasPaid && (!stripeAccountId.trim() || !businessName.trim())) {
+    if (isOwner && hasPaid && (!stripeAccountId.trim() || !businessName.trim())) {
       toast.error("Add your Stripe account ID and business name to sell paid tiers"); return;
     }
     if (stripeAccountId.trim() && !/^acct_[A-Za-z0-9]+$/.test(stripeAccountId.trim())) {
@@ -138,8 +144,7 @@ function EditMembership() {
         discord_server_name: discordName || null,
         launch_at: launchIso,
         ends_at: endsIso,
-        stripe_account_id: stripeAccountId.trim() || null,
-        business_name: businessName.trim() || null,
+        ...(isOwner ? { stripe_account_id: stripeAccountId.trim() || null, business_name: businessName.trim() || null } : {}),
         updated_at: new Date().toISOString(),
       }).eq("id", memId);
       if (mErr) throw mErr;
@@ -265,7 +270,7 @@ function EditMembership() {
             </section>
 
             {/* Payouts */}
-            <section className="card-surface rounded-2xl p-6">
+            {isOwner && <section className="card-surface rounded-2xl p-6">
               <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Payouts</h2>
               <p className="mt-1 text-xs text-muted-foreground">Money from paid tiers goes straight to your own Stripe account — Solly never holds it. Add your Stripe account ID (starts with acct_) and your business name to enable paid tiers.</p>
               <div className="mt-4 space-y-3">
@@ -298,8 +303,9 @@ function EditMembership() {
                   <input value={businessName} onChange={(e) => setBusinessName(e.target.value)} placeholder="Pixel Forge LLC" className={inputClass} />
                 </div>
               </div>
-            </section>
+            </section>}
 
+            {!isOwner && <p className="rounded-xl border border-border bg-surface/60 px-4 py-3 text-xs text-muted-foreground">You're editing as staff. Payouts and deleting stay with the owner.</p>}
 
             <section className="card-surface rounded-2xl p-6">
               <div className="flex items-center justify-between">
@@ -338,9 +344,9 @@ function EditMembership() {
             </section>
 
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <button type="button" onClick={deleteMembership} disabled={busy} className="rounded-xl border border-destructive/40 px-4 py-2.5 text-sm font-medium text-destructive hover:bg-destructive/10">
+              {isOwner ? <button type="button" onClick={deleteMembership} disabled={busy} className="rounded-xl border border-destructive/40 px-4 py-2.5 text-sm font-medium text-destructive hover:bg-destructive/10">
                 Delete membership
-              </button>
+              </button> : <span />}
               <div className="flex gap-3">
                 <Link to="/m/$slug" params={{ slug }} className="rounded-xl border border-border bg-surface px-5 py-2.5 text-sm font-medium hover:bg-muted">Cancel</Link>
                 <button type="submit" disabled={busy} className="btn-primary rounded-xl px-6 py-2.5 text-sm font-semibold disabled:opacity-60">
