@@ -419,6 +419,7 @@ function Dashboard({
 const NAV_DESC: Record<ViewKey, string> = {
   overview: "Your memberships at a glance",
   aibuild: "Let AI design your membership",
+  collab: "Invite staff with a link and edit your memberships together.",
   payouts: "Get paid straight to your Stripe account",
   members: "Who joined and when",
   bots: "Install Discord bots",
