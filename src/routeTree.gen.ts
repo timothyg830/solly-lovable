@@ -44,6 +44,7 @@ import { Route as AppsRouteImport } from './routes/apps'
 import { Route as AffiliatesRouteImport } from './routes/affiliates'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as StaffInviteTokenRouteImport } from './routes/staff-invite.$token'
 import { Route as MSlugRouteImport } from './routes/m.$slug'
 import { Route as FundraisersNewRouteImport } from './routes/fundraisers.new'
 import { Route as FSlugRouteImport } from './routes/f.$slug'
@@ -225,6 +226,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StaffInviteTokenRoute = StaffInviteTokenRouteImport.update({
+  id: '/staff-invite/$token',
+  path: '/staff-invite/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MSlugRoute = MSlugRouteImport.update({
   id: '/m/$slug',
   path: '/m/$slug',
@@ -290,6 +296,7 @@ export interface FileRoutesByFullPath {
   '/f/$slug': typeof FSlugRoute
   '/fundraisers/new': typeof FundraisersNewRoute
   '/m/$slug': typeof MSlugRoute
+  '/staff-invite/$token': typeof StaffInviteTokenRoute
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
   '/m/$slug/edit': typeof MSlugEditRoute
 }
@@ -332,6 +339,7 @@ export interface FileRoutesByTo {
   '/f/$slug': typeof FSlugRoute
   '/fundraisers/new': typeof FundraisersNewRoute
   '/m/$slug': typeof MSlugRoute
+  '/staff-invite/$token': typeof StaffInviteTokenRoute
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
   '/m/$slug/edit': typeof MSlugEditRoute
 }
@@ -375,6 +383,7 @@ export interface FileRoutesById {
   '/f/$slug': typeof FSlugRoute
   '/fundraisers/new': typeof FundraisersNewRoute
   '/m/$slug': typeof MSlugRoute
+  '/staff-invite/$token': typeof StaffInviteTokenRoute
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
   '/m_/$slug/edit': typeof MSlugEditRoute
 }
@@ -419,6 +428,7 @@ export interface FileRouteTypes {
     | '/f/$slug'
     | '/fundraisers/new'
     | '/m/$slug'
+    | '/staff-invite/$token'
     | '/api/public/stripe-webhook'
     | '/m/$slug/edit'
   fileRoutesByTo: FileRoutesByTo
@@ -461,6 +471,7 @@ export interface FileRouteTypes {
     | '/f/$slug'
     | '/fundraisers/new'
     | '/m/$slug'
+    | '/staff-invite/$token'
     | '/api/public/stripe-webhook'
     | '/m/$slug/edit'
   id:
@@ -503,6 +514,7 @@ export interface FileRouteTypes {
     | '/f/$slug'
     | '/fundraisers/new'
     | '/m/$slug'
+    | '/staff-invite/$token'
     | '/api/public/stripe-webhook'
     | '/m_/$slug/edit'
   fileRoutesById: FileRoutesById
@@ -546,6 +558,7 @@ export interface RootRouteChildren {
   FSlugRoute: typeof FSlugRoute
   FundraisersNewRoute: typeof FundraisersNewRoute
   MSlugRoute: typeof MSlugRoute
+  StaffInviteTokenRoute: typeof StaffInviteTokenRoute
   ApiPublicStripeWebhookRoute: typeof ApiPublicStripeWebhookRoute
   MSlugEditRoute: typeof MSlugEditRoute
 }
@@ -797,6 +810,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/staff-invite/$token': {
+      id: '/staff-invite/$token'
+      path: '/staff-invite/$token'
+      fullPath: '/staff-invite/$token'
+      preLoaderRoute: typeof StaffInviteTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/m/$slug': {
       id: '/m/$slug'
       path: '/m/$slug'
@@ -874,6 +894,7 @@ const rootRouteChildren: RootRouteChildren = {
   FSlugRoute: FSlugRoute,
   FundraisersNewRoute: FundraisersNewRoute,
   MSlugRoute: MSlugRoute,
+  StaffInviteTokenRoute: StaffInviteTokenRoute,
   ApiPublicStripeWebhookRoute: ApiPublicStripeWebhookRoute,
   MSlugEditRoute: MSlugEditRoute,
 }
