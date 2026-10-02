@@ -23,6 +23,7 @@ import {
 import { FeatureRequestsView } from "@/components/FeatureRequestsView";
 import { AiBuilderView } from "@/components/AiBuilderView";
 import { PayoutsView } from "@/components/PayoutsView";
+import { CollaborateView } from "@/components/CollaborateView";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
   SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger,
@@ -38,11 +39,12 @@ type Membership = {
 
 type ViewKey =
   | "overview" | "members" | "bots" | "apps" | "analytics" | "announcements"
-  | "branding" | "discovery" | "events" | "support" | "rewards" | "requests" | "billing" | "aibuild" | "payouts";
+  | "branding" | "discovery" | "events" | "support" | "rewards" | "requests" | "billing" | "aibuild" | "payouts" | "collab";
 
 const NAV: { key: ViewKey; label: string; icon: React.ComponentType<{ className?: string }>; group: "manage" | "grow" | "account"; badge?: string }[] = [
   { key: "overview", label: "Overview", icon: LayoutDashboard, group: "manage" },
   { key: "aibuild", label: "Build with AI", icon: Sparkles, group: "manage", badge: "New" },
+  { key: "collab", label: "Collaborate", icon: Users, group: "manage", badge: "New" },
   { key: "payouts", label: "Payouts", icon: Wallet, group: "manage" },
   { key: "members", label: "Members", icon: Users, group: "manage" },
   { key: "bots", label: "Solly Bot", icon: Bot, group: "manage" },
@@ -406,6 +408,7 @@ function Dashboard({
   if (view === "rewards") return <RewardsView />;
   if (view === "requests") return <FeatureRequestsView userId={user?.id} />;
   if (view === "aibuild") return <AiBuilderView />;
+  if (view === "collab") return <CollaborateView memberships={memberships} userId={user?.id} />;
   if (view === "payouts") return <PayoutsView memberships={memberships} />;
   if (view === "billing") {
     return <BillingView account={account} onBack={() => setView("overview")} refreshCredits={refreshCredits} setAccount={setAccount} />;
@@ -416,6 +419,7 @@ function Dashboard({
 const NAV_DESC: Record<ViewKey, string> = {
   overview: "Your memberships at a glance",
   aibuild: "Let AI design your membership",
+  collab: "Invite staff with a link and edit your memberships together.",
   payouts: "Get paid straight to your Stripe account",
   members: "Who joined and when",
   bots: "Install Discord bots",
