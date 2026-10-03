@@ -593,6 +593,7 @@ export type Database = {
           accent_color: string
           avatar_url: string | null
           banner_style: string
+          banner_url: string | null
           bio: string | null
           created_at: string
           custom_links: Json
@@ -606,6 +607,7 @@ export type Database = {
           accent_color?: string
           avatar_url?: string | null
           banner_style?: string
+          banner_url?: string | null
           bio?: string | null
           created_at?: string
           custom_links?: Json
@@ -619,6 +621,7 @@ export type Database = {
           accent_color?: string
           avatar_url?: string | null
           banner_style?: string
+          banner_url?: string | null
           bio?: string | null
           created_at?: string
           custom_links?: Json
