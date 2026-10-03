@@ -15,6 +15,13 @@
       "when": 1791038988951,
       "tag": "0001_creator_profile_fields",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791039148810,
+      "tag": "0002_profile_custom_banner",
+      "breakpoints": true
     }
   ]
 }
