@@ -7,7 +7,8 @@ import { useServerFn } from "@tanstack/react-start";
 import { deleteMyAccount } from "@/lib/account.functions";
 import { Nav } from "@/components/Nav";
 import { SiteFooter } from "@/components/SiteFooter";
-import { Upload, Shuffle, Trash2, AlertTriangle, Check } from "lucide-react";
+import { Upload, Shuffle, Trash2, AlertTriangle, Check, Plus, ExternalLink } from "lucide-react";
+import { SOCIALS, ACCENTS, BANNERS, bannerBg, type CustomLink } from "@/lib/creator-profile";
 
 const title = "Account settings — Solly";
 const description =
@@ -52,6 +53,10 @@ function Settings() {
   const [uploading, setUploading] = useState(false);
   const [confirm, setConfirm] = useState("");
   const [deleting, setDeleting] = useState(false);
+  const [socials, setSocials] = useState<Record<string, string>>({});
+  const [links, setLinks] = useState<CustomLink[]>([]);
+  const [accent, setAccent] = useState("#5865F2");
+  const [banner, setBanner] = useState("aurora");
 
   useEffect(() => {
     if (loading) return;
@@ -59,7 +64,7 @@ function Settings() {
     (async () => {
       const { data } = await supabase
         .from("profiles")
-        .select("username, display_name, bio, avatar_url")
+        .select("username, display_name, bio, avatar_url, social_links, custom_links, accent_color, banner_style")
         .eq("id", user.id)
         .maybeSingle();
       const fallback = user.email?.split("@")[0] ?? "creator";
@@ -68,6 +73,10 @@ function Settings() {
       setBio(data?.bio ?? "");
       setAvatar(data?.avatar_url ?? dicebear("bottts", fallback));
       setSeed(data?.username ?? fallback);
+      setSocials((data?.social_links as Record<string, string>) ?? {});
+      setLinks(Array.isArray(data?.custom_links) ? (data!.custom_links as CustomLink[]) : []);
+      setAccent(data?.accent_color ?? "#5865F2");
+      setBanner(data?.banner_style ?? "aurora");
       setFetching(false);
     })();
   }, [user, loading, navigate]);
@@ -98,6 +107,10 @@ function Settings() {
       display_name: displayName.trim() || username.trim(),
       bio: bio.trim() || null,
       avatar_url: avatar,
+      social_links: Object.fromEntries(Object.entries(socials).map(([k, v]) => [k, v.trim()]).filter(([, v]) => v)),
+      custom_links: links.filter((l) => l.url.trim()).map((l) => ({ label: l.label.trim(), url: l.url.trim() })),
+      accent_color: accent,
+      banner_style: banner,
     });
     setSaving(false);
     if (error) { toast.error(error.message); return; }
@@ -216,6 +229,52 @@ function Settings() {
           >
             <Check className="h-4 w-4" /> {saving ? "Saving…" : "Save changes"}
           </button>
+        </section>
+
+        {/* Creator profile */}
+        <section className="card-surface mt-6 rounded-2xl p-7">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-lg font-semibold">Creator profile</h2>
+            {username && <Link to="/u/$username" params={{ username }} className="inline-flex items-center gap-1 text-sm font-medium text-primary">View public profile <ExternalLink className="h-3.5 w-3.5" /></Link>}
+          </div>
+          <p className="mt-1 text-sm text-muted-foreground">Your public page shows the Discord servers and memberships you own, plus your socials and links.</p>
+          <div className="mt-5 h-20 rounded-xl" style={{ background: bannerBg(banner, accent) }} />
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="text-sm font-medium">Banner</span>
+            {BANNERS.map((b) => (
+              <button key={b} onClick={() => setBanner(b)} className={`h-8 w-14 rounded-lg border-2 ${banner === b ? "border-foreground" : "border-transparent"}`} style={{ background: bannerBg(b, accent) }} aria-label={`${b} banner`} />
+            ))}
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <span className="text-sm font-medium">Accent</span>
+            {ACCENTS.map((c) => (
+              <button key={c} onClick={() => setAccent(c)} className={`h-7 w-7 rounded-full border-2 ${accent === c ? "border-foreground" : "border-transparent"}`} style={{ background: c }} aria-label={`Accent ${c}`} />
+            ))}
+          </div>
+          <h3 className="mt-6 text-sm font-semibold">Social links</h3>
+          <div className="mt-2 grid gap-3 sm:grid-cols-2">
+            {SOCIALS.map((s) => (
+              <div key={s.key}>
+                <label className="text-xs font-medium text-muted-foreground">{s.label}</label>
+                <input className={inputClass} value={socials[s.key] ?? ""} placeholder={s.placeholder} onChange={(e) => setSocials((p) => ({ ...p, [s.key]: e.target.value }))} />
+              </div>
+            ))}
+          </div>
+          <div className="mt-6 flex items-center justify-between">
+            <h3 className="text-sm font-semibold">Custom links</h3>
+            <button onClick={() => setLinks((l) => [...l, { label: "", url: "" }])} disabled={links.length >= 10} className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium hover:bg-muted disabled:opacity-50"><Plus className="h-3 w-3" /> Add link</button>
+          </div>
+          <div className="mt-2 space-y-2">
+            {links.length === 0 && <p className="text-xs text-muted-foreground">Add links to your store, portfolio, schedule — anything.</p>}
+            {links.map((l, i) => (
+              <div key={i} className="flex gap-2">
+                <input className={`${inputClass} mt-0 w-1/3`} value={l.label} placeholder="Label" onChange={(e) => setLinks((p) => p.map((x, j) => j === i ? { ...x, label: e.target.value } : x))} />
+                <input className={`${inputClass} mt-0 flex-1`} value={l.url} placeholder="https://" onChange={(e) => setLinks((p) => p.map((x, j) => j === i ? { ...x, url: e.target.value } : x))} />
+                <button onClick={() => setLinks((p) => p.filter((_, j) => j !== i))} className="rounded-xl border border-border px-3 text-muted-foreground hover:text-destructive" aria-label="Remove link"><Trash2 className="h-4 w-4" /></button>
+              </div>
+            ))}
+          </div>
+          <button onClick={save} disabled={saving} className="btn-primary mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold disabled:opacity-60"><Check className="h-4 w-4" /> {saving ? "Saving…" : "Save profile"}</button>
         </section>
 
         {/* Payouts pointer */}

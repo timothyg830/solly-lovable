@@ -8,6 +8,13 @@
       "when": 1790974970883,
       "tag": "0000_membership_staff",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791038988951,
+      "tag": "0001_creator_profile_fields",
+      "breakpoints": true
     }
   ]
 }
