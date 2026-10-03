@@ -590,30 +590,42 @@ export type Database = {
       }
       profiles: {
         Row: {
+          accent_color: string
           avatar_url: string | null
+          banner_style: string
           bio: string | null
           created_at: string
+          custom_links: Json
           display_name: string | null
           id: string
           onboarded_at: string | null
+          social_links: Json
           username: string | null
         }
         Insert: {
+          accent_color?: string
           avatar_url?: string | null
+          banner_style?: string
           bio?: string | null
           created_at?: string
+          custom_links?: Json
           display_name?: string | null
           id: string
           onboarded_at?: string | null
+          social_links?: Json
           username?: string | null
         }
         Update: {
+          accent_color?: string
           avatar_url?: string | null
+          banner_style?: string
           bio?: string | null
           created_at?: string
+          custom_links?: Json
           display_name?: string | null
           id?: string
           onboarded_at?: string | null
+          social_links?: Json
           username?: string | null
         }
         Relationships: []
