@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/use-auth";
 import { useServerFn } from "@tanstack/react-start";
+import { useCredits } from "@/lib/use-credits";
 import { deleteMyAccount } from "@/lib/account.functions";
 import { Nav } from "@/components/Nav";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -57,6 +58,11 @@ function Settings() {
   const [links, setLinks] = useState<CustomLink[]>([]);
   const [accent, setAccent] = useState("#5865F2");
   const [banner, setBanner] = useState("aurora");
+  const [bannerUrl, setBannerUrl] = useState<string | null>(null);
+  const [bannerUploading, setBannerUploading] = useState(false);
+  const bannerRef = useRef<HTMLInputElement>(null);
+  const { account } = useCredits(!!user);
+  const canBanner = account?.plan === "stripe_1000" || account?.plan === "stripe_5000";
 
   useEffect(() => {
     if (loading) return;
@@ -64,7 +70,7 @@ function Settings() {
     (async () => {
       const { data } = await supabase
         .from("profiles")
-        .select("username, display_name, bio, avatar_url, social_links, custom_links, accent_color, banner_style")
+        .select("username, display_name, bio, avatar_url, social_links, custom_links, accent_color, banner_style, banner_url")
         .eq("id", user.id)
         .maybeSingle();
       const fallback = user.email?.split("@")[0] ?? "creator";
@@ -77,6 +83,7 @@ function Settings() {
       setLinks(Array.isArray(data?.custom_links) ? (data!.custom_links as CustomLink[]) : []);
       setAccent(data?.accent_color ?? "#5865F2");
       setBanner(data?.banner_style ?? "aurora");
+      setBannerUrl(data?.banner_url ?? null);
       setFetching(false);
     })();
   }, [user, loading, navigate]);
@@ -97,6 +104,22 @@ function Settings() {
     toast.success("Picture uploaded — hit Save changes to keep it");
   };
 
+  const uploadBanner = async (file: File) => {
+    if (!user || !canBanner) return;
+    if (!file.type.startsWith("image/")) { toast.error("Pick an image file"); return; }
+    if (file.size > 8 * 1024 * 1024) { toast.error("Banners must be under 8MB"); return; }
+    setBannerUploading(true);
+    const ext = file.name.split(".").pop()?.toLowerCase() || "png";
+    const path = `${user.id}/banner-${Date.now()}.${ext}`;
+    const { error } = await supabase.storage.from("avatars").upload(path, file, { upsert: true });
+    if (error) { setBannerUploading(false); toast.error("Upload failed. Try again."); return; }
+    const { data: signed } = await supabase.storage.from("avatars").createSignedUrl(path, TEN_YEARS);
+    setBannerUploading(false);
+    if (!signed?.signedUrl) { toast.error("Could not read the uploaded image"); return; }
+    setBannerUrl(signed.signedUrl);
+    toast.success("Banner uploaded — hit Save profile to keep it");
+  };
+
   const save = async () => {
     if (!user) return;
     if (!username.trim()) { toast.error("Pick a username"); return; }
@@ -111,6 +134,7 @@ function Settings() {
       custom_links: links.filter((l) => l.url.trim()).map((l) => ({ label: l.label.trim(), url: l.url.trim() })),
       accent_color: accent,
       banner_style: banner,
+      ...(canBanner || !bannerUrl ? { banner_url: bannerUrl } : {}),
     });
     setSaving(false);
     if (error) { toast.error(error.message); return; }
@@ -234,11 +258,26 @@ function Settings() {
         {/* Creator profile */}
         <section className="card-surface mt-6 rounded-2xl p-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-lg font-semibold">Creator profile</h2>
+            <h2 className="flex items-center gap-2 text-lg font-semibold">Creator profile <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">New</span></h2>
             {username && <Link to="/u/$username" params={{ username }} className="inline-flex items-center gap-1 text-sm font-medium text-primary">View public profile <ExternalLink className="h-3.5 w-3.5" /></Link>}
           </div>
           <p className="mt-1 text-sm text-muted-foreground">Your public page shows the Discord servers and memberships you own, plus your socials and links.</p>
-          <div className="mt-5 h-20 rounded-xl" style={{ background: bannerBg(banner, accent) }} />
+          <div className="mt-5 h-24 rounded-xl bg-cover bg-center" style={{ background: bannerUrl ? `center / cover no-repeat url("${bannerUrl}")` : bannerBg(banner, accent) }} />
+          <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-surface/50 p-3">
+            <span className="text-sm font-medium">Custom banner</span>
+            <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">Solly Stripe 1000</span>
+            <div className="ml-auto flex gap-2">
+              {canBanner ? (
+                <>
+                  <button onClick={() => bannerRef.current?.click()} disabled={bannerUploading} className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium hover:bg-muted disabled:opacity-60"><Upload className="h-3 w-3" /> {bannerUploading ? "Uploading…" : "Upload banner"}</button>
+                  {bannerUrl && <button onClick={() => setBannerUrl(null)} className="rounded-lg border border-border px-3 py-1.5 text-xs text-muted-foreground hover:text-destructive">Remove</button>}
+                </>
+              ) : (
+                <Link to="/dashboard" className="btn-primary rounded-lg px-3 py-1.5 text-xs font-semibold">Upgrade to unlock</Link>
+              )}
+            </div>
+            <input ref={bannerRef} type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void uploadBanner(f); e.target.value = ""; }} />
+          </div>
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <span className="text-sm font-medium">Banner</span>
             {BANNERS.map((b) => (

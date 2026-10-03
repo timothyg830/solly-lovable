@@ -22,7 +22,7 @@ export const Route = createFileRoute("/u/$username")({
 
 type Profile = {
   id: string; username: string | null; display_name: string | null; bio: string | null; avatar_url: string | null;
-  social_links: Record<string, string>; custom_links: CustomLink[]; accent_color: string; banner_style: string;
+  social_links: Record<string, string>; custom_links: CustomLink[]; accent_color: string; banner_style: string; banner_url: string | null;
 };
 type Mem = { id: string; slug: string; name: string; tagline: string | null; discord_server_name: string | null };
 
@@ -35,7 +35,7 @@ function CreatorProfile() {
   useEffect(() => {
     (async () => {
       const { data } = await supabase.from("profiles")
-        .select("id,username,display_name,bio,avatar_url,social_links,custom_links,accent_color,banner_style")
+        .select("id,username,display_name,bio,avatar_url,social_links,custom_links,accent_color,banner_style,banner_url")
         .eq("username", username).maybeSingle();
       if (!data) { setState("missing"); return; }
       setP(data as unknown as Profile);
@@ -64,7 +64,7 @@ function CreatorProfile() {
   return (
     <div className="min-h-screen">
       <Nav />
-      <div className="h-44 w-full sm:h-56" style={{ background: bannerBg(p.banner_style, accent) }} />
+      <div className="h-44 w-full sm:h-56" style={{ background: p.banner_url ? `center / cover no-repeat url("${p.banner_url}")` : bannerBg(p.banner_style, accent) }} />
       <main className="mx-auto -mt-16 max-w-3xl px-6 pb-16">
         <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end">
           {p.avatar_url
