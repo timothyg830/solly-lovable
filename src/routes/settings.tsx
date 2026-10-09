@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/use-auth";
 import { useServerFn } from "@tanstack/react-start";
 import { useCredits } from "@/lib/use-credits";
 import { deleteMyAccount } from "@/lib/account.functions";
+import { createSollyStripeCheckout } from "@/lib/credits.functions";
 import { Nav } from "@/components/Nav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Upload, Shuffle, Trash2, AlertTriangle, Check, Plus, ExternalLink } from "lucide-react";
@@ -43,6 +44,19 @@ function Settings() {
   const navigate = useNavigate();
   const fileRef = useRef<HTMLInputElement>(null);
   const runDelete = useServerFn(deleteMyAccount);
+  const checkout = useServerFn(createSollyStripeCheckout);
+  const [upgrading, setUpgrading] = useState(false);
+  const upgrade = async () => {
+    setUpgrading(true);
+    try {
+      const { url } = await checkout({ data: { plan: "stripe_1000" } });
+      if (!url) throw new Error("No checkout URL");
+      const win = window.open(url, "_blank", "noopener,noreferrer");
+      if (!win) { try { window.top!.location.href = url; } catch { window.location.href = url; } }
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not start checkout");
+    } finally { setUpgrading(false); }
+  };
 
   const [fetching, setFetching] = useState(true);
   const [username, setUsername] = useState("");
@@ -130,11 +144,13 @@ function Settings() {
       display_name: displayName.trim() || username.trim(),
       bio: bio.trim() || null,
       avatar_url: avatar,
+      ...(canBanner ? {
       social_links: Object.fromEntries(Object.entries(socials).map(([k, v]) => [k, v.trim()]).filter(([, v]) => v)),
       custom_links: links.filter((l) => l.url.trim()).map((l) => ({ label: l.label.trim(), url: l.url.trim() })),
       accent_color: accent,
       banner_style: banner,
-      ...(canBanner || !bannerUrl ? { banner_url: bannerUrl } : {}),
+      banner_url: bannerUrl,
+      } : {}),
     });
     setSaving(false);
     if (error) { toast.error(error.message); return; }
@@ -258,9 +274,16 @@ function Settings() {
         {/* Creator profile */}
         <section className="card-surface mt-6 rounded-2xl p-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="flex items-center gap-2 text-lg font-semibold">Creator profile <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">New</span></h2>
+            <h2 className="flex items-center gap-2 text-lg font-semibold">Creator profile <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">New</span><span className="rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">Solly Stripe 1000</span></h2>
             {username && <Link to="/u/$username" params={{ username }} className="inline-flex items-center gap-1 text-sm font-medium text-primary">View public profile <ExternalLink className="h-3.5 w-3.5" /></Link>}
           </div>
+          {!canBanner && (
+            <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-primary/40 bg-primary/10 p-4">
+              <p className="flex-1 text-sm">The creator profile is part of <span className="font-semibold">Solly Stripe 1000</span>. Upgrade to customize your banner, accent, socials and links.</p>
+              <button onClick={upgrade} disabled={upgrading} className="btn-primary rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-60">{upgrading ? "Opening…" : "Upgrade to unlock"}</button>
+            </div>
+          )}
+          <div className={canBanner ? "" : "pointer-events-none select-none opacity-40"} aria-disabled={!canBanner}>
           <p className="mt-1 text-sm text-muted-foreground">Your public page shows the Discord servers and memberships you own, plus your socials and links.</p>
           <div className="mt-5 h-24 rounded-xl bg-cover bg-center" style={{ background: bannerUrl ? `center / cover no-repeat url("${bannerUrl}")` : bannerBg(banner, accent) }} />
           <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-surface/50 p-3">
@@ -273,7 +296,7 @@ function Settings() {
                   {bannerUrl && <button onClick={() => setBannerUrl(null)} className="rounded-lg border border-border px-3 py-1.5 text-xs text-muted-foreground hover:text-destructive">Remove</button>}
                 </>
               ) : (
-                <Link to="/dashboard" className="btn-primary rounded-lg px-3 py-1.5 text-xs font-semibold">Upgrade to unlock</Link>
+                <button onClick={upgrade} disabled={upgrading} className="btn-primary rounded-lg px-3 py-1.5 text-xs font-semibold disabled:opacity-60">{upgrading ? "Opening…" : "Upgrade to unlock"}</button>
               )}
             </div>
             <input ref={bannerRef} type="file" accept="image/*" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) void uploadBanner(f); e.target.value = ""; }} />
@@ -314,6 +337,7 @@ function Settings() {
             ))}
           </div>
           <button onClick={save} disabled={saving} className="btn-primary mt-6 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold disabled:opacity-60"><Check className="h-4 w-4" /> {saving ? "Saving…" : "Save profile"}</button>
+          </div>
         </section>
 
         {/* Payouts pointer */}
