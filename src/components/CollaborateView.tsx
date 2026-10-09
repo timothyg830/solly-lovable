@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { Copy, Link2, Trash2, Users, Pencil } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { StaffChat } from "@/components/StaffChat";
 
 type Mem = { id: string; slug: string; name: string };
 type Invite = { id: string; token: string; expires_at: string };
@@ -119,6 +120,8 @@ export function CollaborateView({ memberships, userId }: { memberships: Mem[]; u
           </div>
         </section>
       )}
+
+      <StaffChat memberships={[...memberships, ...staffOf.filter((s) => !memberships.some((m) => m.id === s.id))]} userId={userId} />
 
       <section className="card-surface rounded-2xl p-6">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Memberships you staff</h3>

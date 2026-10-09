@@ -22,6 +22,13 @@
       "when": 1791039148810,
       "tag": "0002_profile_custom_banner",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1791549577280,
+      "tag": "0003_staff_messages",
+      "breakpoints": true
     }
   ]
 }
