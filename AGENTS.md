@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep membership planning in a dedicated dashboard view using the existing membership_plans table and RLS; owner review must remain separate from staff proposals.
+- Keep /jobs as an external redirect to the hiring board while /careers remains a Solly content page; existing hiring links must keep working.

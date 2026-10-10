@@ -8,7 +8,17 @@ import { useAuth } from "@/lib/use-auth";
 import { Nav } from "@/components/Nav";
 import { Plus, Trash2, Star } from "lucide-react";
 
-export const Route = createFileRoute("/new")({ component: NewMembership });
+export const Route = createFileRoute("/new")({
+  head: () => ({ meta: [
+    { title: "Create a membership — Solly" },
+    { name: "description", content: "Create your Discord membership with tiers, perks and a shareable Solly link." },
+    { property: "og:title", content: "Create a membership — Solly" },
+    { property: "og:description", content: "Create your Discord membership with tiers, perks and a shareable Solly link." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
+  component: NewMembership,
+});
 
 type TierDraft = { name: string; price: string; description: string; perks: string; featured: boolean };
 

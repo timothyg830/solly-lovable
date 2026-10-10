@@ -2,7 +2,17 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Nav } from "@/components/Nav";
 import { MessageCircle, Users, Mic, Calendar, Sparkles, ArrowRight } from "lucide-react";
 
-export const Route = createFileRoute("/community")({ component: CommunityPage });
+export const Route = createFileRoute("/community")({
+  head: () => ({ meta: [
+    { title: "Solly community — meet Discord creators" },
+    { name: "description", content: "Meet community owners, share launches and help shape Solly in our Discord community." },
+    { property: "og:title", content: "Solly community — meet Discord creators" },
+    { property: "og:description", content: "Meet community owners, share launches and help shape Solly in our Discord community." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
+  component: CommunityPage,
+});
 
 function CommunityPage() {
   return (

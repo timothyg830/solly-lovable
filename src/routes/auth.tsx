@@ -5,7 +5,17 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { SollyLogo } from "@/components/SollyLogo";
 
-export const Route = createFileRoute("/auth")({ component: AuthPage });
+export const Route = createFileRoute("/auth")({
+  head: () => ({ meta: [
+    { title: "Sign in — Solly" },
+    { name: "description", content: "Sign in to Solly to create and manage Discord memberships." },
+    { property: "og:title", content: "Sign in — Solly" },
+    { property: "og:description", content: "Sign in to Solly to create and manage Discord memberships." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
+  component: AuthPage,
+});
 
 function AuthPage() {
   const navigate = useNavigate();
