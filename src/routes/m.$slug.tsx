@@ -39,6 +39,8 @@ export const Route = createFileRoute("/m/$slug")({
       { name: "description", content: `Join the ${params.slug} membership on Solly and get access to exclusive perks.` },
       { property: "og:title", content: `${params.slug} on Solly` },
       { property: "og:description", content: `Support ${params.slug} and unlock member perks.` },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
 });
