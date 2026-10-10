@@ -73,10 +73,9 @@ export function MarketingPage({ page }: { page: SitePage }) {
 
         {/* What's included */}
         <section className="mt-12">
-          <h2 className="text-2xl font-bold">What's included</h2>
+          <h2 className="text-2xl font-bold">{page.slug === "careers" ? "Where you can contribute" : "What's included"}</h2>
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-            Everything below is part of Solly today — no add-ons, no per-seat pricing, and nothing that switches off when
-            your community grows.
+            {page.slug === "careers" ? "Explore current openings and role requirements on our jobs board." : "Everything below is part of Solly today — no add-ons, no per-seat pricing, and nothing that switches off when your community grows."}
           </p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {(page.included ?? DEFAULT_INCLUDED).map((item) => (
@@ -130,7 +129,7 @@ export function MarketingPage({ page }: { page: SitePage }) {
               <Mail className="h-4 w-4" /> {JOBS_CONTACT_EMAIL}
             </a>
             <Link to="/jobs" className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-2.5 text-sm font-semibold hover:bg-muted">
-              We're hiring — 88 remote roles
+              View open jobs
             </Link>
           </div>
         </section>

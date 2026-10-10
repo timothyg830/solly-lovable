@@ -24,13 +24,24 @@ import { FeatureRequestsView } from "@/components/FeatureRequestsView";
 import { AiBuilderView } from "@/components/AiBuilderView";
 import { PayoutsView } from "@/components/PayoutsView";
 import { CollaborateView } from "@/components/CollaborateView";
+import { PlanMembershipView } from "@/components/PlanMembershipView";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
   SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger,
   SidebarHeader, SidebarFooter,
 } from "@/components/ui/sidebar";
 
-export const Route = createFileRoute("/dashboard")({ component: DashboardShell });
+export const Route = createFileRoute("/dashboard")({
+  head: () => ({ meta: [
+    { title: "Creator dashboard — Solly" },
+    { name: "description", content: "Manage your Solly memberships, staff, plans and payouts." },
+    { property: "og:title", content: "Creator dashboard — Solly" },
+    { property: "og:description", content: "Manage your Solly memberships, staff, plans and payouts." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
+  component: DashboardShell,
+});
 
 type Membership = {
   id: string; slug: string; name: string; tagline: string | null;
@@ -39,12 +50,13 @@ type Membership = {
 
 type ViewKey =
   | "overview" | "members" | "bots" | "apps" | "analytics" | "announcements"
-  | "branding" | "discovery" | "events" | "support" | "rewards" | "requests" | "billing" | "aibuild" | "payouts" | "collab";
+  | "branding" | "discovery" | "events" | "support" | "rewards" | "requests" | "billing" | "aibuild" | "payouts" | "collab" | "planning";
 
 const NAV: { key: ViewKey; label: string; icon: React.ComponentType<{ className?: string }>; group: "manage" | "grow" | "account"; badge?: string }[] = [
   { key: "overview", label: "Overview", icon: LayoutDashboard, group: "manage" },
   { key: "aibuild", label: "Build with AI", icon: Sparkles, group: "manage", badge: "New" },
   { key: "collab", label: "Collaborate", icon: Users, group: "manage", badge: "New" },
+  { key: "planning", label: "Plan membership", icon: Calendar, group: "manage", badge: "New" },
   { key: "payouts", label: "Payouts", icon: Wallet, group: "manage" },
   { key: "members", label: "Members", icon: Users, group: "manage" },
   { key: "bots", label: "Solly Bot", icon: Bot, group: "manage" },
@@ -107,7 +119,7 @@ function DashboardShell() {
     >
       <div className="flex min-h-screen w-full bg-background">
         <DashSidebar view={view} setView={setView} account={account} />
-        <div className="flex flex-1 flex-col">
+        <div className="flex min-w-0 flex-1 flex-col">
           <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-border bg-background/80 px-4 backdrop-blur sm:px-6">
             <SidebarTrigger />
             <div className="min-w-0 flex-1">
@@ -409,6 +421,7 @@ function Dashboard({
   if (view === "requests") return <FeatureRequestsView userId={user?.id} />;
   if (view === "aibuild") return <AiBuilderView />;
   if (view === "collab") return <CollaborateView memberships={memberships} userId={user?.id} />;
+  if (view === "planning") return <PlanMembershipView userId={user?.id} />;
   if (view === "payouts") return <PayoutsView memberships={memberships} />;
   if (view === "billing") {
     return <BillingView account={account} onBack={() => setView("overview")} refreshCredits={refreshCredits} setAccount={setAccount} />;
@@ -420,6 +433,7 @@ const NAV_DESC: Record<ViewKey, string> = {
   overview: "Your memberships at a glance",
   aibuild: "Let AI design your membership",
   collab: "Invite staff with a link and edit your memberships together.",
+  planning: "Membership and tier suggestions for owner review",
   payouts: "Get paid straight to your Stripe account",
   members: "Who joined and when",
   bots: "Install Discord bots",
