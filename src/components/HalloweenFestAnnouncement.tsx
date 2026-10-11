@@ -41,7 +41,10 @@ export function HalloweenFestAnnouncement({ enabled = true }: { enabled?: boolea
   return (
     <Dialog open={open && active && enabled} onOpenChange={setOpen}>
       <DialogContent className="w-[calc(100%-2rem)] max-w-md rounded-lg border-fest/40 p-6 sm:p-8">
-        <div className="text-5xl" aria-hidden="true">🎃</div>
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" className="h-12 w-12 text-fest">
+          <path d="M24 13c-5-6-14-3-17 4-5 12 1 25 10 25 3 0 5-2 7-2s4 2 7 2c9 0 15-13 10-25-3-7-12-10-17-4Z" stroke="currentColor" strokeWidth="2" />
+          <path d="M24 13V6l5-2M15 21l6 5h-8l2-5Zm18 0-6 5h8l-2-5ZM14 32l5 4 5-4 5 4 5-4" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+        </svg>
         <DialogHeader className="text-left">
           <p className="text-xs font-semibold uppercase tracking-widest text-fest">Until October 30, 2026</p>
           <DialogTitle className="text-3xl tracking-normal">Halloween Fest</DialogTitle>
