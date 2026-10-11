@@ -11,3 +11,4 @@
 
 - Keep membership planning in a dedicated dashboard view using the existing membership_plans table and RLS; owner review must remain separate from staff proposals.
 - Keep /jobs as an external redirect to the hiring board while /careers remains a Solly content page; existing hiring links must keep working.
+- Keep seasonal campaign dates and hydration-safe activation in a shared browser-safe module; reuse one announcement across dashboard and sign-up with campaign-specific local dismissal so dates and dismissal stay consistent.
