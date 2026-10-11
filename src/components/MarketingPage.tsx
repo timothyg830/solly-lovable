@@ -4,6 +4,7 @@ import { SiteFooter } from "./SiteFooter";
 import type { SitePage } from "@/lib/site-pages";
 import { Check, Mail, MessageCircle, Sparkles } from "lucide-react";
 import { JOBS_CONTACT_EMAIL } from "@/lib/jobs";
+import workspaceAsset from "@/assets/solly-startup-workspace.png.asset.json";
 
 const DEFAULT_INCLUDED = [
   { title: "Unlimited tiers and perks", body: "Build as many tiers as your community needs, each with its own price, perks and description." },
@@ -25,6 +26,9 @@ export function MarketingPage({ page }: { page: SitePage }) {
     <div className="min-h-screen">
       <Nav />
       <main className="mx-auto max-w-5xl px-6 pt-16 pb-24">
+        {page.slug === "careers" && (
+          <img src={workspaceAsset.url} alt="Solly startup team collaborating in a workspace" width={1152} height={768} fetchPriority="high" className="mb-8 aspect-[3/2] w-full rounded-lg object-cover" />
+        )}
         {/* Header */}
         <header className="relative overflow-hidden rounded-3xl card-surface p-8 sm:p-12">
           <div className="pointer-events-none absolute inset-0 -z-10 bg-[var(--gradient-mesh)] opacity-25 blur-2xl" />

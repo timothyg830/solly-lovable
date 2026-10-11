@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { SollyLogo } from "@/components/SollyLogo";
+import { HalloweenFestAnnouncement } from "@/components/HalloweenFestAnnouncement";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({ meta: [
@@ -61,6 +62,7 @@ function AuthPage() {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <HalloweenFestAnnouncement enabled={mode === "signup"} />
       <div className="mx-auto w-full max-w-6xl px-6 py-6">
         <Link to="/"><SollyLogo /></Link>
       </div>

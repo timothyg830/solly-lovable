@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/use-auth";
 import { useCredits } from "@/lib/use-credits";
 import { SollyLogo } from "@/components/SollyLogo";
+import { HalloweenFestAnnouncement } from "@/components/HalloweenFestAnnouncement";
 import { EventsManager } from "@/components/EventsManager";
 import { SupportInbox } from "@/components/SupportInbox";
 import {
@@ -118,6 +119,7 @@ function DashboardShell() {
       style={{ "--sidebar-width": "16.5rem", "--sidebar-width-icon": "3rem" } as React.CSSProperties}
     >
       <div className="flex min-h-screen w-full bg-background">
+        <HalloweenFestAnnouncement enabled={!!user} />
         <DashSidebar view={view} setView={setView} account={account} />
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-border bg-background/80 px-4 backdrop-blur sm:px-6">
