@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { buildInputSchema } from "@/lib/ai-builder-input";
 
 export type AiBuild = {
   id: string;
@@ -43,20 +44,20 @@ function toBuild(row: Record<string, unknown>): AiBuild {
 export const listAiBuilds = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }): Promise<AiBuild[]> => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data } = await supabaseAdmin
+    const { data, error } = await context.supabase
       .from("ai_membership_builds")
       .select("*")
       .eq("user_id", context.userId)
       .order("created_at", { ascending: false })
       .limit(20);
+    if (error) throw new Error("Could not load your builds.");
     return (data ?? []).map((r) => toBuild(r as Record<string, unknown>));
   });
 
 /** Starts an AI membership build. Free for every signed-in creator. */
 export const startAiBuild = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((data: { brief: string; answers?: Record<string, string> }) => data)
+  .inputValidator((data) => buildInputSchema.parse(data))
   .handler(async ({ data, context }) => {
     const { userId } = context;
     const description = (data.brief ?? "").trim().slice(0, 2000);
@@ -67,6 +68,17 @@ export const startAiBuild = createServerFn({ method: "POST" })
       .map(([k, v]) => `- ${k.slice(0, 80)}: ${v.trim().slice(0, 300)}`)
       .join("\n");
     const brief = qa ? `${description}\n\nCreator answers:\n${qa}`.slice(0, 4000) : description;
+    const attachments = data.attachments ?? [];
+    const textReferences = attachments.filter((file) => file.type.startsWith("text/"))
+      .map((file) => `Reference: ${file.name}\n${file.content}`).join("\n\n");
+    const userContent = [
+      { type: "text", text: `${brief}\n\n${textReferences}` },
+      ...attachments.filter((file) => file.type.startsWith("image/"))
+        .map((file) => ({ type: "image_url", image_url: { url: file.content } })),
+    ];
+
+    const apiKey = process.env["LOVABLE_API_KEY"];
+    if (!apiKey) return { ok: false as const, reason: "The AI builder is not configured yet." };
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: inserted, error: insertErr } = await supabaseAdmin
@@ -75,9 +87,6 @@ export const startAiBuild = createServerFn({ method: "POST" })
       .select("*")
       .single();
     if (insertErr || !inserted) return { ok: false as const, reason: "Could not start the build." };
-
-    const apiKey = process.env["LOVABLE_API_KEY"];
-    if (!apiKey) return { ok: false as const, reason: "The AI builder is not configured yet." };
 
     try {
       const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
@@ -95,7 +104,7 @@ export const startAiBuild = createServerFn({ method: "POST" })
               content:
                 "You design Discord membership programs. Return a name, a punchy tagline, a 2-4 sentence description, and tiers ordered from cheapest to priciest (3-4 unless the creator asks for a specific count). Prices are whole US dollars per month; the first tier is free (0). If the creator says they only want free tiers or have no payouts set up yet, make every tier free. Respect their price range, audience, tone, top perks and launch plans. Each tier lists 3-5 short concrete perks. Mark exactly one tier as featured.",
             },
-            { role: "user", content: brief },
+            { role: "user", content: userContent },
           ],
           response_format: {
             type: "json_schema",
