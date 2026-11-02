@@ -1,0 +1,9 @@
+{
+  "name": "solly-desktop",
+  "version": "1.0.0",
+  "description": "Solly desktop for Apple Silicon Macs",
+  "main": "main.cjs",
+  "author": "Solly",
+  "license": "UNLICENSED",
+  "private": true
+}
