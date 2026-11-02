@@ -517,8 +517,8 @@ const BOT_CATALOG = [
     key: "solly",
     name: "Solly Bot",
     desc: "Sync paid tiers to Discord roles, welcome DMs and gated channels.",
-    invite: (state: string) =>
-      `https://discord.com/oauth2/authorize?client_id=1234567890&scope=bot%20applications.commands&permissions=268561488&state=${encodeURIComponent(state)}`,
+    invite: (_state: string) =>
+      "https://discord.com/oauth2/authorize?client_id=1529863335825113158",
     docs: "https://discord.com/developers/docs/topics/oauth2",
   },
   {
