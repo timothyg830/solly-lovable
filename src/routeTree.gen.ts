@@ -24,6 +24,7 @@ import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as CreateRouteImport } from './routes/create'
 import { Route as CreatorsRouteImport } from './routes/creators'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as DesktopRouteImport } from './routes/desktop'
 import { Route as DiscoverRouteImport } from './routes/discover'
 import { Route as FeaturesRouteImport } from './routes/features'
 import { Route as FundraisingRouteImport } from './routes/fundraising'
@@ -125,6 +126,11 @@ const CreatorsRoute = CreatorsRouteImport.update({
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesktopRoute = DesktopRouteImport.update({
+  id: '/desktop',
+  path: '/desktop',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DiscoverRoute = DiscoverRouteImport.update({
@@ -279,6 +285,7 @@ export interface FileRoutesByFullPath {
   '/create': typeof CreateRoute
   '/creators': typeof CreatorsRoute
   '/dashboard': typeof DashboardRoute
+  '/desktop': typeof DesktopRoute
   '/discover': typeof DiscoverRoute
   '/features': typeof FeaturesRoute
   '/fundraising': typeof FundraisingRoute
@@ -323,6 +330,7 @@ export interface FileRoutesByTo {
   '/create': typeof CreateRoute
   '/creators': typeof CreatorsRoute
   '/dashboard': typeof DashboardRoute
+  '/desktop': typeof DesktopRoute
   '/discover': typeof DiscoverRoute
   '/features': typeof FeaturesRoute
   '/fundraising': typeof FundraisingRoute
@@ -368,6 +376,7 @@ export interface FileRoutesById {
   '/create': typeof CreateRoute
   '/creators': typeof CreatorsRoute
   '/dashboard': typeof DashboardRoute
+  '/desktop': typeof DesktopRoute
   '/discover': typeof DiscoverRoute
   '/features': typeof FeaturesRoute
   '/fundraising': typeof FundraisingRoute
@@ -414,6 +423,7 @@ export interface FileRouteTypes {
     | '/create'
     | '/creators'
     | '/dashboard'
+    | '/desktop'
     | '/discover'
     | '/features'
     | '/fundraising'
@@ -458,6 +468,7 @@ export interface FileRouteTypes {
     | '/create'
     | '/creators'
     | '/dashboard'
+    | '/desktop'
     | '/discover'
     | '/features'
     | '/fundraising'
@@ -502,6 +513,7 @@ export interface FileRouteTypes {
     | '/create'
     | '/creators'
     | '/dashboard'
+    | '/desktop'
     | '/discover'
     | '/features'
     | '/fundraising'
@@ -547,6 +559,7 @@ export interface RootRouteChildren {
   CreateRoute: typeof CreateRoute
   CreatorsRoute: typeof CreatorsRoute
   DashboardRoute: typeof DashboardRoute
+  DesktopRoute: typeof DesktopRoute
   DiscoverRoute: typeof DiscoverRoute
   FeaturesRoute: typeof FeaturesRoute
   FundraisingRoute: typeof FundraisingRoute
@@ -681,6 +694,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/desktop': {
+      id: '/desktop'
+      path: '/desktop'
+      fullPath: '/desktop'
+      preLoaderRoute: typeof DesktopRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/discover': {
@@ -891,6 +911,7 @@ const rootRouteChildren: RootRouteChildren = {
   CreateRoute: CreateRoute,
   CreatorsRoute: CreatorsRoute,
   DashboardRoute: DashboardRoute,
+  DesktopRoute: DesktopRoute,
   DiscoverRoute: DiscoverRoute,
   FeaturesRoute: FeaturesRoute,
   FundraisingRoute: FundraisingRoute,
