@@ -7,6 +7,7 @@ export function SiteFooter({ children }: { children?: React.ReactNode }) {
       <div className="mx-auto max-w-6xl px-6">
         {children}
         <nav aria-label="All pages" className="grid gap-x-6 gap-y-2.5 sm:grid-cols-3 lg:grid-cols-4">
+          <Link to="/desktop" className="text-sm text-muted-foreground transition hover:text-foreground">Desktop app</Link>
           {footerLinks.map((l) => (
             <Link
               key={l.to}

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { MarketingPage, pageHead } from "@/components/MarketingPage";
 import { getPage } from "@/lib/site-pages";
 
-const page = getPage("help");
+export const page = getPage("help");
 
 export const Route = createFileRoute("/help")({
   head: () => pageHead(page),
