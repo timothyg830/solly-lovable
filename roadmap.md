@@ -1,4 +1,6 @@
 # Current tasks
+- [x] Package and inspect a downloadable Solly macOS 14+ Apple Silicon desktop ZIP.
+- [ ] Verify desktop launch and sign-in on a Mac — blocked: macOS hardware is unavailable; Apple signing/notarization requires the owner's Apple Developer credentials.
 - [ ] Expand Build with AI into a workspace with suggestions, attachments, preview, and build history.
 - [ ] Validate attachment handling and verify the AI builder flow where authentication permits.
 - [x] Add Careers workspace photo, Halloween Fest announcement, sharing, seasonal logo, and dismissal.
