@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Nav } from "./Nav";
 import { SiteFooter } from "./SiteFooter";
 import type { SitePage } from "@/lib/site-pages";
-import { Check, Mail, MessageCircle, Sparkles } from "lucide-react";
+import { Briefcase, Check, Mail, MessageCircle, Sparkles } from "lucide-react";
 import { JOBS_CONTACT_EMAIL } from "@/lib/jobs";
 import workspaceAsset from "@/assets/solly-startup-workspace.png.asset.json";
 
@@ -32,9 +32,20 @@ export function MarketingPage({ page }: { page: SitePage }) {
         {/* Header */}
         <header className="relative overflow-hidden rounded-3xl card-surface p-8 sm:p-12">
           <div className="pointer-events-none absolute inset-0 -z-10 bg-[var(--gradient-mesh)] opacity-25 blur-2xl" />
-          <div className="inline-flex items-center gap-2 rounded-full glass px-3 py-1.5 text-xs font-medium text-muted-foreground">
-            <Sparkles className="h-3 w-3 text-primary" />
-            {page.eyebrow}
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex items-center gap-2 rounded-full glass px-3 py-1.5 text-xs font-medium text-muted-foreground">
+              <Sparkles className="h-3 w-3 text-primary" />
+              {page.eyebrow}
+            </div>
+            {page.slug === "careers" && (
+              <Link
+                to="/jobs"
+                className="inline-flex items-center gap-1.5 rounded-full bg-fest px-3 py-1.5 text-xs font-bold text-fest-foreground shadow-sm transition-transform hover:-translate-y-0.5"
+              >
+                <Briefcase className="h-3 w-3" />
+                We're hiring
+              </Link>
+            )}
           </div>
           <h1 className="mt-4 max-w-3xl text-4xl font-black tracking-tight text-gradient sm:text-5xl">{page.heading}</h1>
           <p className="mt-5 max-w-2xl text-lg text-muted-foreground">{page.intro}</p>
