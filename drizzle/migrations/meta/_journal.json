@@ -36,6 +36,13 @@
       "when": 1791550907961,
       "tag": "0004_membership_plans",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1794002443190,
+      "tag": "0005_ai_build_credit_charging",
+      "breakpoints": true
     }
   ]
 }
