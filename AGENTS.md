@@ -14,3 +14,4 @@
 - Keep seasonal campaign dates and hydration-safe activation in a shared browser-safe module; reuse one announcement across dashboard and sign-up with campaign-specific local dismissal so dates and dismissal stay consistent.
 - Keep AI reference validation shared between browser and server, send attachments only as inline text or image data, and render previews from the saved blueprint; this avoids remote URL fetching and keeps previews consistent with generated builds.
 - Package the desktop app as an isolated Electron hosted-site wrapper with sandboxing and no Node integration; TanStack SSR needs the live service, so desktop packaging must not change the website build configuration.
+- Derive the desktop bundle icon and website favicon from the same Solly icon asset; desktop previews use real website captures, not fabricated app screens.
