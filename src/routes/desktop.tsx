@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Download, Monitor, ArrowUpRight } from "lucide-react";
+import { Download, ArrowUpRight } from "lucide-react";
 import { Nav } from "@/components/Nav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SollyLogo } from "@/components/SollyLogo";
 import { Button } from "@/components/ui/button";
-import desktopAsset from "@/assets/solly-desktop.zip.asset.json";
+import desktopAsset from "@/assets/solly-desktop-v2.zip.asset.json";
+import desktopPreview from "@/assets/solly-desktop-preview.png.asset.json";
+import appIcon from "@/assets/solly-app-icon.png";
 
 export const Route = createFileRoute("/desktop")({
   head: () => ({ meta: [
@@ -23,16 +25,24 @@ function DesktopPage() {
     <Nav />
     <main className="mx-auto max-w-5xl px-6 py-16">
       <header className="border-b border-border pb-12">
-        <Monitor className="mb-6 h-10 w-10 text-accent" />
+        <img src={appIcon} alt="Solly app icon — lightning bolt with an orbiting spark" width={1024} height={1024} className="mb-6 h-24 w-24" />
         <p className="text-xs font-semibold uppercase tracking-widest text-accent">Made for your Mac</p>
         <h1 className="mt-3 text-4xl font-bold sm:text-5xl">Solly Desktop</h1>
         <p className="mt-5 max-w-xl text-lg text-muted-foreground">Your Discord memberships, community and creator workspace in one app.</p>
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          <Button size="lg" asChild><a href={desktopAsset.url} download="Solly-macOS14-Apple-Silicon.zip"><Download /> Download for Mac</a></Button>
-          <span className="text-xs text-muted-foreground">v1.0.0 · 120.5 MB · ZIP</span>
+          <Button size="lg" asChild><a href={desktopAsset.url} download="Solly-macOS14-Apple-Silicon-v2.zip"><Download /> Download for Mac</a></Button>
+          <span className="text-xs text-muted-foreground">v1.0.0 · {(desktopAsset.size / 1_000_000).toFixed(1)} MB · ZIP</span>
         </div>
         <p className="mt-4 text-sm text-muted-foreground">Apple Silicon (M1 or newer) · macOS 14 Sonoma or newer · Internet required</p>
       </header>
+      <section aria-labelledby="desktop-preview-title" className="border-b border-border py-10">
+        <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="desktop-preview-title" className="text-xl font-semibold">A look inside Solly</h2>
+          <span className="text-sm text-muted-foreground">Discover communities</span>
+        </div>
+        <img src={desktopPreview.url} alt="Solly’s live Discover page displayed inside a Mac-style window" width={1408} height={1024} loading="lazy" className="h-auto w-full rounded-lg" />
+        <p className="mt-3 text-xs text-muted-foreground">Captured from the live Solly website and framed for preview. The Mac app opens the same service.</p>
+      </section>
       <div className="grid gap-10 py-12 sm:grid-cols-2">
         <section><h2 className="text-xl font-semibold">Install Solly</h2>
           <ol className="mt-5 space-y-4 text-sm text-muted-foreground">

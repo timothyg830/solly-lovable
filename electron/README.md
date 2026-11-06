@@ -17,6 +17,7 @@ This is a hosted wrapper, not a static Vite export: do not change the website's 
 - Info.plist declares macOS 14.0 as the minimum.
 - app.asar contains the desktop entry point and package metadata, not an unbuilt source tree.
 - Framework symlinks are preserved in the ZIP.
+- Revised download includes a custom Solly icon in Resources/solly.icns, referenced by CFBundleIconFile. Icon appearance in Finder and the Dock still needs checking on macOS.
 
 ## Still needs testing on macOS 14
 
