@@ -1,5 +1,6 @@
 # Current tasks
-- [ ] Charge Solly credits for AI membership builds and refresh the dashboard balance.
+- [x] Charge Solly credits for AI membership builds and refresh the dashboard balance; seven credit/attachment tests pass.
+- [ ] Verify signed-in AI generation and credit balance end-to-end — blocked: no account matches the requesting user; sign in to the preview.
 - [x] Add a real desktop preview and matching app icon to the download page and Mac package; show both.
 - [x] Reverify the Mac ZIP, document Mac testing, and add a Desktop download page with tested download.
 - [x] Package and inspect a downloadable Solly macOS 14+ Apple Silicon desktop ZIP.
