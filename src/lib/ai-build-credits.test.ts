@@ -7,7 +7,7 @@ async function database() {
   const db = new PGlite();
   await db.exec(`
     CREATE TABLE public.credit_accounts (user_id uuid PRIMARY KEY, credits integer NOT NULL DEFAULT 5, daily_allowance integer NOT NULL DEFAULT 5, plan text NOT NULL DEFAULT 'free', last_refresh_on date NOT NULL DEFAULT CURRENT_DATE, updated_at timestamptz DEFAULT now());
-    CREATE TABLE public.ai_membership_builds (id uuid PRIMARY KEY, user_id uuid NOT NULL, status text NOT NULL DEFAULT 'building', blueprint jsonb);
+    CREATE TABLE public.ai_membership_builds (id uuid PRIMARY KEY, user_id uuid NOT NULL, status text NOT NULL DEFAULT 'building', blueprint jsonb, created_at timestamptz NOT NULL DEFAULT now());
   `);
   const migration = readdirSync("drizzle/migrations").find(name => name.endsWith("_ai_build_credit_charging.sql"));
   if (migration) await db.exec(readFileSync(`drizzle/migrations/${migration}`, "utf8").replace(/REVOKE[^;]+;/g, ""));
