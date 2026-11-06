@@ -28,7 +28,10 @@ const QUESTIONS: { key: string; label: string; options: string[] }[] = [
   { key: "Tone", label: "Tone of voice?", options: ["Friendly & casual", "Professional", "Hype & bold", "Cozy & chill"] },
 ];
 
-export function AiBuilderView() {
+export function AiBuilderView({ account, refreshCredits }: {
+  account: { credits: number } | null;
+  refreshCredits: () => Promise<void>;
+}) {
   const list = useServerFn(listAiBuilds);
   const start = useServerFn(startAiBuild);
   const publish = useServerFn(publishAiBuild);
@@ -99,7 +102,7 @@ export function AiBuilderView() {
       setTab("preview");
       toast.success("Your design is ready to preview. Publishing unlocks after the 10-minute countdown.");
     } catch { toast.error("Could not start the build. Please try again."); }
-    finally { setBusy(false); }
+    finally { await refreshCredits(); setBusy(false); }
   };
 
   const onPublish = async () => {
@@ -116,7 +119,7 @@ export function AiBuilderView() {
   return (
     <div className="mx-auto max-w-7xl min-w-0">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
-        <div><p className="mb-2 text-xs font-semibold uppercase tracking-widest text-accent">Membership studio · Free</p><h1 className="text-3xl font-bold">Build with AI</h1></div>
+        <div><p className="mb-2 text-xs font-semibold uppercase tracking-widest text-accent">Membership studio · 1 credit per build</p><h1 className="text-3xl font-bold">Build with AI</h1></div>
         <Button variant="outline" onClick={() => { setSelectedId(null); setBrief(""); setAnswers({}); setAttachments([]); setTab("brief"); }} disabled={busy}><Plus /> New build</Button>
       </header>
       <div className="flex gap-2 border-b border-border py-3 lg:hidden">
@@ -137,7 +140,8 @@ export function AiBuilderView() {
           <p className="mt-1 text-xs text-muted-foreground">PNG, JPG, WebP, TXT, Markdown · 1 MB each · 3 files</p>
           {attachments.length > 0 && <ul className="mt-3 space-y-2">{attachments.map((file, i) => <li key={i} className="flex min-w-0 items-center gap-3 rounded-md border border-border p-2">{file.type.startsWith("image/") ? <img src={file.content} alt="Attached reference" className="h-10 w-10 rounded object-cover" /> : <Paperclip className="h-5 w-5 shrink-0 text-muted-foreground" />}<span className="min-w-0 flex-1 truncate text-xs">{file.name}</span><Button size="icon" variant="ghost" aria-label={`Remove ${file.name}`} disabled={busy} onClick={() => setAttachments(a => a.filter((_, n) => n !== i))}><X /></Button></li>)}</ul>}
           <details className="mt-6 border-y border-border py-4"><summary className="cursor-pointer text-sm font-semibold">Membership preferences</summary><div className="mt-5 space-y-4">{QUESTIONS.map(q => <label key={q.key} className="block text-xs font-semibold">{q.label}<select value={answers[q.key] ?? ""} disabled={busy} onChange={e => setAnswers(a => ({ ...a, [q.key]: e.target.value }))} className="mt-2 block w-full rounded-md border border-input bg-surface p-2 text-sm font-normal"><option value="">Let AI choose</option>{q.options.map(o => <option key={o}>{o}</option>)}</select></label>)}</div></details>
-          <Button className="mt-6 w-full" size="lg" disabled={busy || reading || brief.trim().length < 10} onClick={onStart}>{busy ? <Loader2 className="animate-spin" /> : <Sparkles />}{busy ? "Designing your membership…" : "Build my membership"}</Button>
+          <Button className="mt-6 w-full" size="lg" disabled={busy || reading || !account || account.credits < 1 || brief.trim().length < 10} onClick={onStart}>{busy ? <Loader2 className="animate-spin" /> : <Sparkles />}{busy ? "Designing your membership…" : "Build my membership · 1 credit"}</Button>
+          {account && account.credits < 1 && <p role="alert" className="mt-3 text-sm text-destructive">You're out of Solly credits. Your daily credits refill at midnight UTC.</p>}
           <section className="mt-8 border-t border-border pt-6"><div className="flex items-center justify-between"><h2 className="font-semibold">Your builds</h2><Button size="icon" variant="ghost" aria-label="Refresh builds" onClick={() => void refresh()} disabled={loading}><RefreshCw className={loading ? "animate-spin" : ""} /></Button></div>
             {loadError ? <p role="alert" className="mt-3 text-sm text-destructive">Couldn’t load builds. Try refreshing.</p> : loading ? <p className="mt-3 text-sm text-muted-foreground">Loading builds…</p> : builds.length === 0 ? <p className="mt-3 text-sm text-muted-foreground">No builds yet.</p> : <div className="mt-3 space-y-2">{builds.map(b => <Button key={b.id} variant={selectedId === b.id ? "secondary" : "ghost"} className="h-auto w-full min-w-0 justify-between gap-3 py-3" onClick={() => { setSelectedId(b.id); setTab("preview"); }}><span className="truncate">{b.name ?? "Untitled build"}</span><span className="shrink-0 text-xs text-muted-foreground">{b.status === "published" ? "Published" : b.status === "failed" ? "Failed" : now !== null && new Date(b.readyAt).getTime() <= now ? "Ready" : "Countdown"}</span></Button>)}</div>}
           </section>

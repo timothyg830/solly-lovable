@@ -54,7 +54,7 @@ export const listAiBuilds = createServerFn({ method: "POST" })
     return (data ?? []).map((r) => toBuild(r as Record<string, unknown>));
   });
 
-/** Starts an AI membership build. Free for every signed-in creator. */
+/** Starts a membership build for one Solly credit; insertion charges atomically. */
 export const startAiBuild = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data) => buildInputSchema.parse(data))
@@ -86,7 +86,12 @@ export const startAiBuild = createServerFn({ method: "POST" })
       .insert({ user_id: userId, brief, status: "building" })
       .select("*")
       .single();
-    if (insertErr || !inserted) return { ok: false as const, reason: "Could not start the build." };
+    if (insertErr || !inserted) return {
+      ok: false as const,
+      reason: insertErr?.message.includes("out of credits")
+        ? "You're out of credits for today. AI builds cost 1 Solly credit."
+        : "Could not start the build. No credits were spent.",
+    };
 
     try {
       const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
@@ -160,14 +165,15 @@ export const startAiBuild = createServerFn({ method: "POST" })
       const content = json.choices?.[0]?.message?.content ?? "";
       const blueprint = JSON.parse(content) as AiBlueprint;
 
-      const { data: updated } = await supabaseAdmin
+      const { data: updated, error: updateErr } = await supabaseAdmin
         .from("ai_membership_builds")
         .update({ blueprint, name: blueprint.name, status: "building" })
         .eq("id", inserted.id)
         .select("*")
         .single();
 
-      return { ok: true as const, build: toBuild((updated ?? inserted) as Record<string, unknown>) };
+      if (updateErr || !updated) throw new Error("Could not save the generated membership.");
+      return { ok: true as const, build: toBuild(updated as Record<string, unknown>) };
     } catch {
       await supabaseAdmin
         .from("ai_membership_builds")

@@ -19,6 +19,7 @@ export type Database = {
           blueprint: Json | null
           brief: string
           created_at: string
+          credit_cost: number
           error: string | null
           id: string
           name: string | null
@@ -32,6 +33,7 @@ export type Database = {
           blueprint?: Json | null
           brief: string
           created_at?: string
+          credit_cost?: number
           error?: string | null
           id?: string
           name?: string | null
@@ -45,6 +47,7 @@ export type Database = {
           blueprint?: Json | null
           brief?: string
           created_at?: string
+          credit_cost?: number
           error?: string | null
           id?: string
           name?: string | null

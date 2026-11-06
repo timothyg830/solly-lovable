@@ -310,7 +310,7 @@ function Dashboard({
             <div className="flex-1">
               <h2 className="text-lg font-semibold">How credits work</h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                Every new membership, fundraiser or event costs 1 credit. The free plan gives you 5 credits a day and they
+                Every new membership, AI build, fundraiser or event costs 1 credit. The free plan gives you 5 credits a day and they
                 refill automatically. Solly Stripe raises that to 1,000 or 5,000 a day and unlocks events, ticketing, DM
                 support, analytics and rewards.
               </p>
@@ -421,7 +421,7 @@ function Dashboard({
   }
   if (view === "rewards") return <RewardsView />;
   if (view === "requests") return <FeatureRequestsView userId={user?.id} />;
-  if (view === "aibuild") return <AiBuilderView />;
+  if (view === "aibuild") return <AiBuilderView account={account} refreshCredits={refreshCredits} />;
   if (view === "collab") return <CollaborateView memberships={memberships} userId={user?.id} />;
   if (view === "planning") return <PlanMembershipView userId={user?.id} />;
   if (view === "payouts") return <PayoutsView memberships={memberships} />;
