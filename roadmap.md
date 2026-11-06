@@ -1,4 +1,5 @@
 # Current tasks
+- [ ] Charge Solly credits for AI membership builds and refresh the dashboard balance.
 - [x] Add a real desktop preview and matching app icon to the download page and Mac package; show both.
 - [x] Reverify the Mac ZIP, document Mac testing, and add a Desktop download page with tested download.
 - [x] Package and inspect a downloadable Solly macOS 14+ Apple Silicon desktop ZIP.
