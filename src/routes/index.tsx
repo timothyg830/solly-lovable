@@ -214,6 +214,20 @@ function Landing() {
 
       <TrustedStories />
 
+      <section aria-labelledby="automatool-review-title" className="border-y border-border bg-surface/40">
+        <div className="mx-auto max-w-4xl px-6 py-12 sm:py-16">
+          <h2 id="automatool-review-title" className="text-xs font-semibold uppercase tracking-widest text-accent">Reviewed on Automatool</h2>
+          <figure className="mt-6">
+            <blockquote className="text-xl font-medium leading-relaxed text-foreground sm:text-2xl">
+              “Tried Solly to add paid tiers to my Discord, setup was straightforward and it handles Stripe billing and role gating without fuss”
+            </blockquote>
+            <figcaption className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+              <span className="font-semibold text-foreground">— IceBreaker</span>
+              <span className="text-muted-foreground">on Automatool</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
 
       {/* CTA */}
       <section className="mx-auto max-w-4xl px-6 py-24">
