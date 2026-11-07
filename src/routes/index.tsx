@@ -2,8 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Nav } from "@/components/Nav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TrustedByStrip, TrustedStories } from "@/components/TrustedBy";
+import { Button } from "@/components/ui/button";
 
-import { Check, Link2, Sparkles, Users, Zap, Shield, GraduationCap, Gamepad2, HeartHandshake, LineChart } from "lucide-react";
+import { Check, Link2, Sparkles, Users, Zap, Shield, GraduationCap, Gamepad2, HeartHandshake, LineChart, ArrowUpRight } from "lucide-react";
 
 const title = "Solly — Memberships for Discord communities";
 const description =
@@ -240,6 +241,16 @@ function Landing() {
       </section>
 
       <SiteFooter>
+        <section aria-labelledby="bigboldapps-title" className="mb-10 flex flex-wrap items-center justify-between gap-5 border-b border-border pb-8">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-accent">We also made</p>
+            <h2 id="bigboldapps-title" className="mt-2 text-2xl font-bold">BIGBOLDAPPS</h2>
+            <p className="mt-2 text-sm text-muted-foreground">Our startup platform.</p>
+          </div>
+          <Button variant="outline" asChild>
+            <a href="https://app-clubhouse-grow.lovable.app" target="_blank" rel="noopener noreferrer">Explore BIGBOLDAPPS <ArrowUpRight /></a>
+          </Button>
+        </section>
         <div className="mb-10 flex flex-wrap items-center justify-center gap-4">
           {/* tinystartups · Launched on Tiny Startups */}
           <a
