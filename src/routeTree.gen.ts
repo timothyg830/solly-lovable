@@ -16,6 +16,7 @@ import { Route as AppsRouteImport } from './routes/apps'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as BotsRouteImport } from './routes/bots'
+import { Route as BrandKitRouteImport } from './routes/brand-kit'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as ChangelogRouteImport } from './routes/changelog'
 import { Route as CommunityRouteImport } from './routes/community'
@@ -86,6 +87,11 @@ const BlogRoute = BlogRouteImport.update({
 const BotsRoute = BotsRouteImport.update({
   id: '/bots',
   path: '/bots',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BrandKitRoute = BrandKitRouteImport.update({
+  id: '/brand-kit',
+  path: '/brand-kit',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CareersRoute = CareersRouteImport.update({
@@ -277,6 +283,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
   '/bots': typeof BotsRoute
+  '/brand-kit': typeof BrandKitRoute
   '/careers': typeof CareersRoute
   '/changelog': typeof ChangelogRoute
   '/community': typeof CommunityRoute
@@ -322,6 +329,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
   '/bots': typeof BotsRoute
+  '/brand-kit': typeof BrandKitRoute
   '/careers': typeof CareersRoute
   '/changelog': typeof ChangelogRoute
   '/community': typeof CommunityRoute
@@ -368,6 +376,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/blog': typeof BlogRoute
   '/bots': typeof BotsRoute
+  '/brand-kit': typeof BrandKitRoute
   '/careers': typeof CareersRoute
   '/changelog': typeof ChangelogRoute
   '/community': typeof CommunityRoute
@@ -415,6 +424,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/blog'
     | '/bots'
+    | '/brand-kit'
     | '/careers'
     | '/changelog'
     | '/community'
@@ -460,6 +470,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/blog'
     | '/bots'
+    | '/brand-kit'
     | '/careers'
     | '/changelog'
     | '/community'
@@ -505,6 +516,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/blog'
     | '/bots'
+    | '/brand-kit'
     | '/careers'
     | '/changelog'
     | '/community'
@@ -551,6 +563,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   BlogRoute: typeof BlogRoute
   BotsRoute: typeof BotsRoute
+  BrandKitRoute: typeof BrandKitRoute
   CareersRoute: typeof CareersRoute
   ChangelogRoute: typeof ChangelogRoute
   CommunityRoute: typeof CommunityRoute
@@ -638,6 +651,13 @@ declare module '@tanstack/react-router' {
       path: '/bots'
       fullPath: '/bots'
       preLoaderRoute: typeof BotsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/brand-kit': {
+      id: '/brand-kit'
+      path: '/brand-kit'
+      fullPath: '/brand-kit'
+      preLoaderRoute: typeof BrandKitRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/careers': {
@@ -903,6 +923,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   BlogRoute: BlogRoute,
   BotsRoute: BotsRoute,
+  BrandKitRoute: BrandKitRoute,
   CareersRoute: CareersRoute,
   ChangelogRoute: ChangelogRoute,
   CommunityRoute: CommunityRoute,
