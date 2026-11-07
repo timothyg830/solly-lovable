@@ -9,26 +9,41 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { Toaster } from "sonner";
+import { ArrowLeft, Home } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import thunder404 from "@/assets/solly-404-thunder.png";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
-      <div className="max-w-md text-center animate-fade-up">
-        <h1 className="text-8xl font-bold text-gradient">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+    <main className="flex min-h-svh items-center justify-center bg-background px-6 py-12">
+      <div className="w-full max-w-lg text-center">
+        <img
+          src={thunder404}
+          alt="Solly thunder holding a mint flag saying 404"
+          width={1024}
+          height={1024}
+          className="mx-auto aspect-square w-full max-w-80 object-contain motion-safe:animate-fade-up sm:max-w-96"
+        />
+        <h1 className="mt-6 text-4xl font-extrabold text-foreground sm:text-5xl">whoops!</h1>
+        <p className="mx-auto mt-4 max-w-sm text-lg leading-relaxed text-muted-foreground">
+          You find a page that dosent exist, try again!
         </p>
-        <div className="mt-6">
-          <Link to="/" className="btn-primary inline-flex items-center rounded-lg px-5 py-2.5 text-sm font-semibold">
-            Back to Solly
-          </Link>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+            <Link to="/"><Home />Back to Solly</Link>
+          </Button>
+          <Button variant="outline" size="lg" onClick={() => {
+            if (window.history.length > 1) window.history.back();
+            else window.location.assign("/");
+          }}>
+            <ArrowLeft />Go back
+          </Button>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
