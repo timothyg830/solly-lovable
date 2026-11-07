@@ -1,5 +1,5 @@
 # Current tasks
-- [ ] Add a public Brand kit with the desktop logo and four matching downloadable designs; verify desktop and mobile.
+- [x] Add a public Brand kit with the desktop logo and four matching downloadable designs; verified all six downloads and desktop/mobile layout.
 - [x] Charge Solly credits for AI membership builds and refresh the dashboard balance; seven credit/attachment tests pass.
 - [ ] Verify signed-in AI generation and credit balance end-to-end — blocked: no account matches the requesting user; sign in to the preview.
 - [x] Add a real desktop preview and matching app icon to the download page and Mac package; show both.
