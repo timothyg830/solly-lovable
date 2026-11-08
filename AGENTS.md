@@ -17,3 +17,4 @@
 - Package the desktop app as an isolated Electron hosted-site wrapper with sandboxing and no Node integration; TanStack SSR needs the live service, so desktop packaging must not change the website build configuration.
 - Derive the desktop bundle icon and website favicon from the same Solly icon asset; desktop previews use real website captures, not fabricated app screens.
 - Keep the public brand kit's individual downloads and combined archive aligned to the same five source assets so visitors receive the designs shown.
+- Keep the 404 runner in a self-contained canvas component with dynamically loaded Matter.js physics; this preserves SSR safety and isolates animation cleanup.
