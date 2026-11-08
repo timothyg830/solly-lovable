@@ -11,7 +11,7 @@ import { useEffect, type ReactNode } from "react";
 import { Toaster } from "sonner";
 import { ArrowLeft, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import thunder404 from "@/assets/solly-404-thunder.png";
+import { ThunderRunner } from "@/components/ThunderRunner";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -19,18 +19,12 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 function NotFoundComponent() {
   return (
     <main className="flex min-h-svh items-center justify-center bg-background px-6 py-12">
-      <div className="w-full max-w-lg text-center">
-        <img
-          src={thunder404}
-          alt="Solly thunder holding a mint flag saying 404"
-          width={1024}
-          height={1024}
-          className="mx-auto aspect-square w-full max-w-80 object-contain motion-safe:animate-fade-up sm:max-w-96"
-        />
-        <h1 className="mt-6 text-4xl font-extrabold text-foreground sm:text-5xl">whoops!</h1>
+      <div className="w-full max-w-2xl text-center">
+        <h1 className="text-4xl font-extrabold text-foreground sm:text-5xl">whoops!</h1>
         <p className="mx-auto mt-4 max-w-sm text-lg leading-relaxed text-muted-foreground">
           You find a page that dosent exist, try again!
         </p>
+        <ThunderRunner />
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
             <Link to="/"><Home />Back to Solly</Link>
