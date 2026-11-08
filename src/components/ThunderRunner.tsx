@@ -100,6 +100,14 @@ export function ThunderRunner() {
           ctx.fillStyle = pixel === "M" ? palette.mint : palette.ink;
           ctx.fillRect(x + rx * 4, y + ry * 4, 4, 4);
         }));
+        // Chunky bent arms remain legible at the original pixel scale.
+        ctx.fillStyle = palette.mint;
+        ctx.fillRect(x - 12, y + 32, 20, 8);
+        ctx.fillRect(x - 16, y + 32, 8, 20);
+        ctx.fillRect(x - 16, y + 44, 16, 8);
+        ctx.fillRect(x + 36, y + 32, 20, 8);
+        ctx.fillRect(x + 52, y + 24, 8, 16);
+        ctx.fillRect(x + 48, y + 20, 16, 8);
         if (state !== "running") flag(x + 54, y + 10);
         if (player.position.y > 172) {
           ctx.fillStyle = palette.mint;
