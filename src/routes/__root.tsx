@@ -20,9 +20,13 @@ function NotFoundComponent() {
   return (
     <main className="flex min-h-svh items-center justify-center bg-background px-6 py-12">
       <div className="w-full max-w-2xl text-center">
-        <h1 className="text-4xl font-extrabold text-foreground sm:text-5xl">whoops!</h1>
+        <p className="mb-3 font-mono text-sm font-bold text-accent">404 — PAGE NOT FOUND</p>
+        <h1 className="text-4xl font-extrabold text-foreground sm:text-5xl">whoops!<span className="mt-3 block text-2xl font-bold sm:text-3xl">This page wandered off.</span></h1>
         <p className="mx-auto mt-4 max-w-sm text-lg leading-relaxed text-muted-foreground">
           You find a page that dosent exist, try again!
+        </p>
+        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
+          The link may be outdated, the address might have a typo, or the page may have moved. Your next community adventure is still out there.
         </p>
         <ThunderRunner />
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
