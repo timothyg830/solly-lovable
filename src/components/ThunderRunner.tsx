@@ -28,8 +28,9 @@ export function ThunderRunner() {
     void import("matter-js").then(({ default: Matter }) => {
       if (disposed) return;
       const canvas = canvasRef.current;
-      const ctx = canvas?.getContext("2d");
-      if (!canvas || !ctx) return;
+      const context = canvas?.getContext("2d");
+      if (!canvas || !context) return;
+      const ctx: CanvasRenderingContext2D = context;
       const css = getComputedStyle(canvas);
       const color = (token: string) => css.getPropertyValue(token).trim();
       const palette = {
@@ -133,7 +134,7 @@ export function ThunderRunner() {
           setFlags(0);
           setPhase("running");
         } else if (player.position.y >= 173 && Math.abs(player.velocity.y) < 1) {
-          Body.setVelocity(player, { x: 0, y: -12.5 });
+          Body.setVelocity(player, { x: 0, y: -8.5 });
         }
       };
       let last = performance.now();
