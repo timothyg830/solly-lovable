@@ -1,4 +1,6 @@
 # Current tasks
+- [ ] Add Thunder mascot launcher and AI membership assistant with separate browser-saved conversations.
+- [ ] Verify Thunder chat, history restoration, and mobile layout.
 - [x] Add a public Brand kit with the desktop logo and four matching downloadable designs; verified all six downloads and desktop/mobile layout.
 - [x] Charge Solly credits for AI membership builds and refresh the dashboard balance; seven credit/attachment tests pass.
 - [ ] Verify signed-in AI generation and credit balance end-to-end — blocked: no account matches the requesting user; sign in to the preview.
