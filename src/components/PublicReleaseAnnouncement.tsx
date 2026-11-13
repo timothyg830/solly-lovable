@@ -19,7 +19,7 @@ type Piece = {
 
 const COLORS = ["#22c55e", "#a3e635", "#facc15", "#38bdf8", "#f472b6", "#fb923c", "#ffffff"];
 
-function burstConfetti(canvas: HTMLCanvasElement) {
+function burstConfetti(canvas: HTMLCanvasElement, originY = 0.35) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return () => {};
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -30,15 +30,15 @@ function burstConfetti(canvas: HTMLCanvasElement) {
   ctx.scale(dpr, dpr);
 
   const pieces: Piece[] = [];
-  for (let i = 0; i < 160; i += 1) {
+  for (let i = 0; i < 220; i += 1) {
     const angle = Math.random() * Math.PI * 2;
-    const speed = 3 + Math.random() * 7;
+    const speed = 3 + Math.random() * 8;
     pieces.push({
-      x: width / 2,
-      y: height * 0.35,
+      x: width / 2 + (Math.random() - 0.5) * width * 0.4,
+      y: height * originY,
       vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed - 4,
-      size: 4 + Math.random() * 6,
+      vy: Math.sin(angle) * speed - 5,
+      size: 4 + Math.random() * 7,
       color: COLORS[i % COLORS.length],
       rotation: Math.random() * Math.PI,
       spin: (Math.random() - 0.5) * 0.3,
@@ -83,6 +83,7 @@ function burstConfetti(canvas: HTMLCanvasElement) {
 export function PublicReleaseAnnouncement({ enabled = true }: { enabled?: boolean }) {
   const [open, setOpen] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const screenRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     let hidden = false;
@@ -95,14 +96,19 @@ export function PublicReleaseAnnouncement({ enabled = true }: { enabled?: boolea
   }, [enabled]);
 
   useEffect(() => {
-    if (!open || !canvasRef.current) return;
-    const stop = burstConfetti(canvasRef.current);
-    const again = window.setTimeout(() => {
-      if (canvasRef.current) burstConfetti(canvasRef.current);
-    }, 900);
+    if (!open) return;
+    const stops: Array<() => void> = [];
+    if (canvasRef.current) stops.push(burstConfetti(canvasRef.current));
+    if (screenRef.current) stops.push(burstConfetti(screenRef.current, 0.2));
+    const timers = [700, 1500, 2400].map((delay, i) =>
+      window.setTimeout(() => {
+        if (canvasRef.current) stops.push(burstConfetti(canvasRef.current));
+        if (screenRef.current) stops.push(burstConfetti(screenRef.current, i % 2 === 0 ? 0.15 : 0.35));
+      }, delay),
+    );
     return () => {
-      stop();
-      window.clearTimeout(again);
+      stops.forEach((stop) => stop());
+      timers.forEach((t) => window.clearTimeout(t));
     };
   }, [open]);
 
@@ -116,7 +122,15 @@ export function PublicReleaseAnnouncement({ enabled = true }: { enabled?: boolea
   };
 
   return (
-    <Dialog open={open} onOpenChange={(next) => (next ? setOpen(true) : dismiss())}>
+    <>
+      {open && (
+        <canvas
+          ref={screenRef}
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-[100] h-full w-full"
+        />
+      )}
+      <Dialog open={open} onOpenChange={(next) => (next ? setOpen(true) : dismiss())}>
       <DialogContent className="w-[calc(100%-2rem)] max-w-md overflow-hidden rounded-lg p-6 sm:p-8">
         <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" />
         <div className="relative">
@@ -137,5 +151,6 @@ export function PublicReleaseAnnouncement({ enabled = true }: { enabled?: boolea
         </div>
       </DialogContent>
     </Dialog>
+    </>
   );
 }
