@@ -41,11 +41,12 @@ export const askThunder = createServerFn({ method: "POST" })
         instructions,
         input: data.messages.map((m) => ({ role: m.role, content: m.text })),
       });
-      const text = (res.output ?? [])
-        .flatMap((o) => ("content" in o && Array.isArray(o.content) ? o.content : []))
-        .map((c) => ("text" in c && typeof c.text === "string" ? c.text : ""))
-        .join("")
-        .trim();
+      let text = "";
+      for (const o of res.output ?? []) {
+        if (o.type !== "message") continue;
+        for (const c of o.content) if (c.type === "output_text") text += c.text;
+      }
+      text = text.trim();
       return { text: text || "Zap! I couldn't come up with an answer. Try asking another way." };
     } catch (e) {
       if (e instanceof GatewayError) {
