@@ -836,6 +836,10 @@ export type Database = {
     }
     Functions: {
       accept_staff_invite: { Args: { _token: string }; Returns: string }
+      get_my_membership_stripe_account: {
+        Args: { _mid: string }
+        Returns: string
+      }
       is_membership_editor: {
         Args: { _mid: string; _uid: string }
         Returns: boolean

@@ -68,7 +68,7 @@ function EditMembership() {
     (async () => {
       const { data: m, error } = await supabase
         .from("memberships")
-        .select("id,name,tagline,description,discord_server_name,launch_at,ends_at,owner_id,stripe_account_id,business_name")
+        .select("id,name,tagline,description,discord_server_name,launch_at,ends_at,owner_id,business_name")
         .eq("slug", slug).maybeSingle();
       if (error || !m) { toast.error("Membership not found"); navigate({ to: "/dashboard" }); return; }
       const owner = m.owner_id === user.id;
@@ -82,7 +82,7 @@ function EditMembership() {
       setTagline(m.tagline ?? "");
       setDescription(m.description ?? "");
       setDiscordName(m.discord_server_name ?? "");
-      setStripeAccountId(m.stripe_account_id ?? "");
+      if (owner) { const { data: acct } = await supabase.rpc("get_my_membership_stripe_account", { _mid: m.id }); setStripeAccountId(acct ?? ""); }
       setBusinessName(m.business_name ?? "");
       const { data: inv } = await supabase
         .from("membership_invites").select("invite_url").eq("membership_id", m.id).maybeSingle();

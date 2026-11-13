@@ -43,6 +43,13 @@
       "when": 1794002443190,
       "tag": "0005_ai_build_credit_charging",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794602610072,
+      "tag": "0006_restrict_membership_payout_and_avatar_reads",
+      "breakpoints": true
     }
   ]
 }

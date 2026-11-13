@@ -18,7 +18,7 @@ export const createTierCheckout = createServerFn({ method: "POST" })
 
     const { data: membership, error: memErr } = await supabase
       .from("memberships")
-      .select("id, slug, name, stripe_account_id, business_name")
+      .select("id, slug, name, business_name")
       .eq("id", tier.membership_id)
       .maybeSingle();
     if (memErr || !membership) throw new Error("Membership not found");
@@ -32,9 +32,10 @@ export const createTierCheckout = createServerFn({ method: "POST" })
     // Only route money to the creator when their connected account can actually receive it.
     // Otherwise the whole checkout used to fail — now the payment still goes through.
     let destination: string | null = null;
-    if (membership.stripe_account_id) {
+    const membershipAccountId = await (await import("@/lib/membership-payout.server")).getMembershipStripeAccountId(membership.id);
+    if (membershipAccountId) {
       try {
-        const acct = await stripe.accounts.retrieve(membership.stripe_account_id);
+        const acct = await stripe.accounts.retrieve(membershipAccountId);
         if (acct.charges_enabled) destination = acct.id;
       } catch {
         destination = null;
@@ -131,7 +132,7 @@ export const createPayoutOnboardingLink = createServerFn({ method: "POST" })
 
     const { data: membership, error } = await supabase
       .from("memberships")
-      .select("id, slug, owner_id, stripe_account_id, business_name")
+      .select("id, slug, owner_id, business_name")
       .eq("id", data.membershipId)
       .maybeSingle();
     if (error || !membership) throw new Error("Membership not found");
@@ -143,7 +144,7 @@ export const createPayoutOnboardingLink = createServerFn({ method: "POST" })
     const Stripe = (await import("stripe")).default;
     const stripe = new Stripe(secret, { apiVersion: "2025-08-27.basil" as never });
 
-    let accountId = membership.stripe_account_id;
+    let accountId = await (await import("@/lib/membership-payout.server")).getMembershipStripeAccountId(membership.id);
     if (accountId) {
       try {
         await stripe.accounts.retrieve(accountId);
@@ -185,11 +186,12 @@ export const getPayoutStatus = createServerFn({ method: "POST" })
 
     const { data: membership } = await supabase
       .from("memberships")
-      .select("id, owner_id, stripe_account_id")
+      .select("id, owner_id")
       .eq("id", data.membershipId)
       .maybeSingle();
     if (!membership || membership.owner_id !== userId) throw new Error("Membership not found");
-    if (!membership.stripe_account_id) return { connected: false as const, chargesEnabled: false };
+    const STRIPE_ACCT_ = await (await import("@/lib/membership-payout.server")).getMembershipStripeAccountId(membership.id);
+    if (!STRIPE_ACCT_) return { connected: false as const, chargesEnabled: false };
 
     const secret = process.env["STRIPE_SECRET_KEY"];
     if (!secret) return { connected: false as const, chargesEnabled: false };
@@ -197,7 +199,7 @@ export const getPayoutStatus = createServerFn({ method: "POST" })
     const Stripe = (await import("stripe")).default;
     const stripe = new Stripe(secret, { apiVersion: "2025-08-27.basil" as never });
     try {
-      const acct = await stripe.accounts.retrieve(membership.stripe_account_id);
+      const acct = await stripe.accounts.retrieve(STRIPE_ACCT_);
       return { connected: true as const, chargesEnabled: Boolean(acct.charges_enabled) };
     } catch {
       return { connected: false as const, chargesEnabled: false };
@@ -238,18 +240,19 @@ export const getStripeAccountSummary = createServerFn({ method: "POST" })
     const { supabase, userId } = context;
     const { data: membership } = await supabase
       .from("memberships")
-      .select("id, owner_id, stripe_account_id")
+      .select("id, owner_id")
       .eq("id", data.membershipId)
       .maybeSingle();
     if (!membership || membership.owner_id !== userId) throw new Error("Membership not found");
-    if (!membership.stripe_account_id) return emptySummary;
+    const STRIPE_ACCT_ = await (await import("@/lib/membership-payout.server")).getMembershipStripeAccountId(membership.id);
+    if (!STRIPE_ACCT_) return emptySummary;
 
     const secret = process.env["STRIPE_SECRET_KEY"];
     if (!secret) return emptySummary;
     const Stripe = (await import("stripe")).default;
     const stripe = new Stripe(secret, { apiVersion: "2025-08-27.basil" as never });
     try {
-      const acct = await stripe.accounts.retrieve(membership.stripe_account_id);
+      const acct = await stripe.accounts.retrieve(STRIPE_ACCT_);
       return {
         connected: true,
         accountId: acct.id,
