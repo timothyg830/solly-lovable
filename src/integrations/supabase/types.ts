@@ -848,6 +848,19 @@ export type Database = {
         Args: { _mid: string; _uid: string }
         Returns: boolean
       }
+      list_feature_requests: {
+        Args: never
+        Returns: {
+          created_at: string
+          description: string
+          id: string
+          is_mine: boolean
+          status: Database["public"]["Enums"]["feature_request_status"]
+          title: string
+          vote_count: number
+          voted_by_me: boolean
+        }[]
+      }
     }
     Enums: {
       feature_request_status: "under_review" | "in_progress" | "shipped"

@@ -50,6 +50,13 @@
       "when": 1794602610072,
       "tag": "0006_restrict_membership_payout_and_avatar_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1794602664637,
+      "tag": "0007_scope_feature_request_reads",
+      "breakpoints": true
     }
   ]
 }

@@ -7,7 +7,7 @@ type Status = "under_review" | "in_progress" | "shipped";
 
 type Request = {
   id: string;
-  user_id: string;
+  is_mine: boolean;
   title: string;
   description: string | null;
   status: Status;
@@ -58,19 +58,15 @@ export function FeatureRequestsView({ userId }: { userId: string | undefined }) 
   const [saving, setSaving] = useState(false);
 
   const load = async () => {
-    const { data, error } = await supabase
-      .from("feature_requests")
-      .select("id,user_id,title,description,status,created_at")
-      .order("created_at", { ascending: false });
+    const { data, error } = await supabase.rpc("list_feature_requests");
     if (error) toast.error(error.message);
-    setRequests((data ?? []) as Request[]);
-
-    const { data: voteRows } = await supabase.from("feature_request_votes").select("request_id,user_id");
+    const rows = data ?? [];
+    setRequests(rows as Request[]);
     const counts: Record<string, number> = {};
     const mine = new Set<string>();
-    (voteRows ?? []).forEach((v: { request_id: string; user_id: string }) => {
-      counts[v.request_id] = (counts[v.request_id] ?? 0) + 1;
-      if (userId && v.user_id === userId) mine.add(v.request_id);
+    rows.forEach((r) => {
+      counts[r.id] = Number(r.vote_count ?? 0);
+      if (r.voted_by_me) mine.add(r.id);
     });
     setVotes(counts);
     setMyVotes(mine);
@@ -227,7 +223,7 @@ export function FeatureRequestsView({ userId }: { userId: string | undefined }) 
                 </div>
                 {r.description && <p className="mt-1 text-sm text-muted-foreground">{r.description}</p>}
               </div>
-              {userId === r.user_id && (
+              {r.is_mine && (
                 <button
                   onClick={() => remove(r.id)}
                   className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"
