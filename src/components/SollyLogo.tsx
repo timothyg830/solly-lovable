@@ -2,10 +2,8 @@ import { useHalloweenFest } from "@/lib/halloween-fest";
 
 export function SollyLogo({
   className = "h-8 w-auto",
-  beta = true,
 }: {
   className?: string;
-  beta?: boolean;
 }) {
   const halloween = useHalloweenFest();
   return (
@@ -28,11 +26,6 @@ export function SollyLogo({
         </svg>}
       </div>
       <span className="text-xl font-bold tracking-tight text-foreground">Solly</span>
-      {beta && (
-        <span className="rounded-full border border-primary/40 bg-primary/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-primary">
-          Late Beta
-        </span>
-      )}
     </div>
   );
 }

@@ -133,7 +133,7 @@ export function MarketingPage({ page }: { page: SitePage }) {
         <section className="mt-12 card-surface rounded-3xl p-8">
           <h2 className="text-xl font-bold">Talk to a person, not a support queue</h2>
           <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
-            Solly is still a small, late-beta team, so the same people building it are the ones who answer you. Tell us
+            Solly is still a small team, so the same people building it are the ones who answer you. Tell us
             what your community needs and it can be in a release the same week.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">

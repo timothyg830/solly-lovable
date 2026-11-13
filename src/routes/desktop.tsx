@@ -59,7 +59,7 @@ function DesktopPage() {
       <section className="border-t border-border py-10">
         <h2 className="text-xl font-semibold">Compatibility notes</h2>
         <p className="mt-4 max-w-3xl text-sm text-muted-foreground">Solly Desktop opens the live Solly service. External links open in your default browser. Google sign-in, Discord authorization and payment handoffs still need testing on macOS 14; use the website if a handoff doesn’t return to the app. Intel Macs and offline use aren’t supported by this download.</p>
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4"><SollyLogo beta={false} /><Button variant="outline" asChild><a href="https://solly-grow-your-community.lovable.app" target="_blank" rel="noopener noreferrer">Open Solly on the web <ArrowUpRight /></a></Button></div>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4"><SollyLogo /><Button variant="outline" asChild><a href="https://solly-grow-your-community.lovable.app" target="_blank" rel="noopener noreferrer">Open Solly on the web <ArrowUpRight /></a></Button></div>
       </section>
     </main>
     <SiteFooter />

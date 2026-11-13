@@ -53,7 +53,7 @@ const timeline = [
   { when: "Sochima joins", what: "The product gets a real design language, an onboarding flow and a Discord community around it." },
   { when: "Payments", what: "Real Stripe checkout arrives, with money going straight to the creator's own Stripe account instead of ours." },
   { when: "Beyond memberships", what: "Fundraisers, the public discovery directory, the feature request hub, and Solly for Schools." },
-  { when: "Late beta", what: "Where we are now — open to everyone, still small, still reading every message." },
+  { when: "Public release", what: "Where we are now — Solly is fully launched, open to everyone, still small, still reading every message." },
 ];
 
 const numbers = [
@@ -67,7 +67,7 @@ const faqs = [
   { q: "Is Solly a company or a side project?", a: "It is a real product with a real roadmap, built by a small founding team. We are deliberately small so that the people building Solly are the same people you talk to." },
   { q: "Who owns the members and the money?", a: "You do. Members join your Discord server, and paid tiers pay into your own connected Stripe account — Solly never sits between you and your community." },
   { q: "Why Discord?", a: "Because that is where communities already live. We would rather make the place people already love work better than ask them to move." },
-  { q: "What does 'late beta' mean?", a: "Everything on the site works and is safe to use with real members and real money. Some newer areas, like events and deeper analytics, are still being finished." },
+  { q: "Is Solly fully launched?", a: "Yes — Solly is a public release. Everything on the site works and is safe to use with real members and real money, and we keep shipping improvements every week." },
   { q: "How do I reach the founders?", a: "Email timgboluaje@gmail.com or join the Solly Discord and say hi in the general channel. Both reach us directly." },
 ];
 
