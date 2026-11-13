@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { Toaster } from "sonner";
+import { ThunderAssistant } from "@/components/ThunderAssistant";
 import { ArrowLeft, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThunderRunner } from "@/components/ThunderRunner";
@@ -114,6 +115,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />
+      <ThunderAssistant />
       <Toaster theme="dark" position="top-center" richColors />
     </QueryClientProvider>
   );
