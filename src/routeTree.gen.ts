@@ -46,6 +46,7 @@ import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as CompareSlugRouteImport } from './routes/compare.$slug'
 import { Route as FSlugRouteImport } from './routes/f.$slug'
 import { Route as FundraisersNewRouteImport } from './routes/fundraisers.new'
 import { Route as MSlugRouteImport } from './routes/m.$slug'
@@ -239,6 +240,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CompareSlugRoute = CompareSlugRouteImport.update({
+  id: '/compare/$slug',
+  path: '/compare/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FSlugRoute = FSlugRouteImport.update({
   id: '/f/$slug',
   path: '/f/$slug',
@@ -313,6 +319,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/status': typeof StatusRoute
   '/terms': typeof TermsRoute
+  '/compare/$slug': typeof CompareSlugRoute
   '/f/$slug': typeof FSlugRoute
   '/fundraisers/new': typeof FundraisersNewRoute
   '/m/$slug': typeof MSlugRoute
@@ -359,6 +366,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/status': typeof StatusRoute
   '/terms': typeof TermsRoute
+  '/compare/$slug': typeof CompareSlugRoute
   '/f/$slug': typeof FSlugRoute
   '/fundraisers/new': typeof FundraisersNewRoute
   '/m/$slug': typeof MSlugRoute
@@ -406,6 +414,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/status': typeof StatusRoute
   '/terms': typeof TermsRoute
+  '/compare/$slug': typeof CompareSlugRoute
   '/f/$slug': typeof FSlugRoute
   '/fundraisers/new': typeof FundraisersNewRoute
   '/m/$slug': typeof MSlugRoute
@@ -454,6 +463,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/status'
     | '/terms'
+    | '/compare/$slug'
     | '/f/$slug'
     | '/fundraisers/new'
     | '/m/$slug'
@@ -500,6 +510,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/status'
     | '/terms'
+    | '/compare/$slug'
     | '/f/$slug'
     | '/fundraisers/new'
     | '/m/$slug'
@@ -546,6 +557,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/status'
     | '/terms'
+    | '/compare/$slug'
     | '/f/$slug'
     | '/fundraisers/new'
     | '/m/$slug'
@@ -593,6 +605,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StatusRoute: typeof StatusRoute
   TermsRoute: typeof TermsRoute
+  CompareSlugRoute: typeof CompareSlugRoute
   FSlugRoute: typeof FSlugRoute
   FundraisersNewRoute: typeof FundraisersNewRoute
   MSlugRoute: typeof MSlugRoute
@@ -863,6 +876,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/compare/$slug': {
+      id: '/compare/$slug'
+      path: '/compare/$slug'
+      fullPath: '/compare/$slug'
+      preLoaderRoute: typeof CompareSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/f/$slug': {
       id: '/f/$slug'
       path: '/f/$slug'
@@ -953,6 +973,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StatusRoute: StatusRoute,
   TermsRoute: TermsRoute,
+  CompareSlugRoute: CompareSlugRoute,
   FSlugRoute: FSlugRoute,
   FundraisersNewRoute: FundraisersNewRoute,
   MSlugRoute: MSlugRoute,
