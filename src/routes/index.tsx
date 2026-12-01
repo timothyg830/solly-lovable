@@ -323,6 +323,21 @@ function Landing() {
           </a>
 
 
+          {/* BuiltByIndies featured badge */}
+          <a
+            href="https://builtbyindies.com/products/solly?utm_source=badge&utm_medium=embed&utm_campaign=live"
+            target="_blank"
+            rel="noopener"
+            className="inline-flex items-center"
+          >
+            <img
+              src="https://builtbyindies.com/badge/d5260ff4-1f24-46b4-815c-3b5ba745312c.svg"
+              alt="BuiltByIndies"
+              width="250"
+              height="60"
+            />
+          </a>
+
           {/* Product Hunt embed badge */}
           <a
             href="https://www.producthunt.com/products/solly?embed=true&utm_source=embed&utm_medium=post_embed"
