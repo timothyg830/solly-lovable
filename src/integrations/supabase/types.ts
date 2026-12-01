@@ -529,6 +529,33 @@ export type Database = {
           },
         ]
       }
+      membership_recruitment: {
+        Row: {
+          description: string
+          is_open: boolean
+          membership_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          description?: string
+          is_open?: boolean
+          membership_id: string
+        }
+        Update: {
+          description?: string
+          is_open?: boolean
+          membership_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "membership_recruitment_membership_id_fkey"
+            columns: ["membership_id"]
+            isOneToOne: true
+            referencedRelation: "memberships"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       membership_staff: {
         Row: {
           created_at: string
@@ -555,6 +582,57 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "membership_staff_membership_id_fkey"
+            columns: ["membership_id"]
+            isOneToOne: false
+            referencedRelation: "memberships"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      membership_staff_applications: {
+        Row: {
+          applicant_id: string
+          availability: string
+          created_at: string
+          discord_name: string
+          experience: string
+          id: string
+          membership_id: string
+          motivation: string
+          review_note: string
+          reviewed_at: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          applicant_id: string
+          availability: string
+          created_at?: string
+          discord_name: string
+          experience: string
+          id?: string
+          membership_id: string
+          motivation: string
+          review_note?: string
+          reviewed_at?: string | null
+          status?: string
+        }
+        Update: {
+          applicant_id?: string
+          availability?: string
+          created_at?: string
+          discord_name?: string
+          experience?: string
+          id?: string
+          membership_id?: string
+          motivation?: string
+          review_note?: string
+          reviewed_at?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "membership_staff_applications_membership_id_fkey"
             columns: ["membership_id"]
             isOneToOne: false
             referencedRelation: "memberships"
@@ -860,6 +938,16 @@ export type Database = {
         Args: { _mid: string }
         Returns: string
       }
+      get_staff_recruitment: {
+        Args: { _slug: string }
+        Returns: {
+          description: string
+          discord_server_name: string
+          is_open: boolean
+          membership_id: string
+          name: string
+        }[]
+      }
       is_membership_editor: {
         Args: { _mid: string; _uid: string }
         Returns: boolean
@@ -880,6 +968,20 @@ export type Database = {
           vote_count: number
           voted_by_me: boolean
         }[]
+      }
+      review_staff_application: {
+        Args: { _application_id: string; _decision: string; _note?: string }
+        Returns: undefined
+      }
+      submit_staff_application: {
+        Args: {
+          _availability: string
+          _discord_name: string
+          _experience: string
+          _membership_id: string
+          _motivation: string
+        }
+        Returns: string
       }
     }
     Enums: {

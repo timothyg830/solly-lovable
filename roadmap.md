@@ -1,4 +1,6 @@
 # Current tasks
+- [ ] Add membership staff applications with owner review and verify the flow.
+- [ ] Refresh dashboard navigation, overview, and membership controls; verify desktop/mobile layout.
 - [x] Add full Dreamliner, MEE6, and Patreon comparison stories linked from the landing page; verified all three links, article titles, and desktop/mobile layout.
 - [ ] Add Thunder mascot launcher and AI membership assistant with separate browser-saved conversations.
 - [ ] Verify Thunder chat, history restoration, and mobile layout.
