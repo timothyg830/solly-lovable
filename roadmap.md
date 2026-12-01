@@ -1,4 +1,5 @@
 # Current tasks
+- [x] Add full Dreamliner, MEE6, and Patreon comparison stories linked from the landing page; verified all three links, article titles, and desktop/mobile layout.
 - [ ] Add Thunder mascot launcher and AI membership assistant with separate browser-saved conversations.
 - [ ] Verify Thunder chat, history restoration, and mobile layout.
 - [x] Add a public Brand kit with the desktop logo and four matching downloadable designs; verified all six downloads and desktop/mobile layout.

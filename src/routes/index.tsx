@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Nav } from "@/components/Nav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TrustedByStrip, TrustedStories } from "@/components/TrustedBy";
+import { ComparisonStories } from "@/components/ComparisonStories";
 import { Button } from "@/components/ui/button";
 
 import { Check, Link2, Sparkles, Users, Zap, Shield, GraduationCap, Gamepad2, HeartHandshake, LineChart, ArrowUpRight } from "lucide-react";
@@ -214,6 +215,7 @@ function Landing() {
       </section>
 
       <TrustedStories />
+      <ComparisonStories />
 
       <section aria-labelledby="automatool-review-title" className="border-y border-border bg-surface/40">
         <div className="mx-auto max-w-4xl px-6 py-12 sm:py-16">
