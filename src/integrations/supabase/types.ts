@@ -29,6 +29,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           blueprint?: Json | null
           brief: string
@@ -80,6 +81,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           credits?: number
@@ -113,6 +115,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_id: string
@@ -148,6 +151,7 @@ export type Database = {
           ticket_price_cents: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           capacity?: number | null
           created_at?: string
@@ -189,6 +193,7 @@ export type Database = {
           request_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -220,6 +225,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -248,6 +254,7 @@ export type Database = {
           stripe_session_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents?: number
           created_at?: string
@@ -294,6 +301,7 @@ export type Database = {
           sort_order: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents?: number
           claim_limit?: number | null
@@ -346,6 +354,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           backer_count?: number
           business_name?: string | null
@@ -400,6 +409,7 @@ export type Database = {
           tier_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           joined_at?: string
@@ -442,6 +452,7 @@ export type Database = {
           membership_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           invite_url?: string | null
@@ -479,6 +490,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -525,6 +537,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -559,6 +572,7 @@ export type Database = {
           revoked: boolean
           token: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
@@ -596,6 +610,7 @@ export type Database = {
           membership_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -641,6 +656,7 @@ export type Database = {
           tagline: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           accent_color?: string
           business_name?: string | null
@@ -687,13 +703,14 @@ export type Database = {
           banner_url: string | null
           bio: string | null
           created_at: string
-          custom_links: Json
+          custom_links: NonNullable<Json>
           display_name: string | null
           id: string
           onboarded_at: string | null
-          social_links: Json
+          social_links: NonNullable<Json>
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           accent_color?: string
           avatar_url?: string | null
@@ -701,11 +718,11 @@ export type Database = {
           banner_url?: string | null
           bio?: string | null
           created_at?: string
-          custom_links?: Json
+          custom_links?: NonNullable<Json>
           display_name?: string | null
           id: string
           onboarded_at?: string | null
-          social_links?: Json
+          social_links?: NonNullable<Json>
           username?: string | null
         }
         Update: {
@@ -715,11 +732,11 @@ export type Database = {
           banner_url?: string | null
           bio?: string | null
           created_at?: string
-          custom_links?: Json
+          custom_links?: NonNullable<Json>
           display_name?: string | null
           id?: string
           onboarded_at?: string | null
-          social_links?: Json
+          social_links?: NonNullable<Json>
           username?: string | null
         }
         Relationships: []
@@ -733,6 +750,7 @@ export type Database = {
           thread_id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
@@ -768,6 +786,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -794,10 +813,11 @@ export type Database = {
           is_featured: boolean
           membership_id: string
           name: string
-          perks: Json
+          perks: NonNullable<Json>
           price_cents: number
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -805,7 +825,7 @@ export type Database = {
           is_featured?: boolean
           membership_id: string
           name: string
-          perks?: Json
+          perks?: NonNullable<Json>
           price_cents?: number
           sort_order?: number
         }
@@ -816,7 +836,7 @@ export type Database = {
           is_featured?: boolean
           membership_id?: string
           name?: string
-          perks?: Json
+          perks?: NonNullable<Json>
           price_cents?: number
           sort_order?: number
         }
@@ -849,7 +869,7 @@ export type Database = {
         Returns: boolean
       }
       list_feature_requests: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           description: string
