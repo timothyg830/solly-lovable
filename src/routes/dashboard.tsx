@@ -26,6 +26,8 @@ import { FeatureRequestsView } from "@/components/FeatureRequestsView";
 import { AiBuilderView } from "@/components/AiBuilderView";
 import { PayoutsView } from "@/components/PayoutsView";
 import { CollaborateView } from "@/components/CollaborateView";
+import { StaffApplicationsView } from "@/components/StaffApplicationsView";
+import { ClipboardList } from "lucide-react";
 import { PlanMembershipView } from "@/components/PlanMembershipView";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
@@ -52,12 +54,13 @@ type Membership = {
 
 type ViewKey =
   | "overview" | "members" | "bots" | "apps" | "analytics" | "announcements"
-  | "branding" | "discovery" | "events" | "support" | "rewards" | "requests" | "billing" | "aibuild" | "payouts" | "collab" | "planning";
+  | "branding" | "discovery" | "events" | "support" | "rewards" | "requests" | "billing" | "aibuild" | "payouts" | "collab" | "planning" | "applications";
 
 const NAV: { key: ViewKey; label: string; icon: React.ComponentType<{ className?: string }>; group: "manage" | "grow" | "account"; badge?: string }[] = [
   { key: "overview", label: "Overview", icon: LayoutDashboard, group: "manage" },
   { key: "aibuild", label: "Build with AI", icon: Sparkles, group: "manage", badge: "New" },
   { key: "collab", label: "Collaborate", icon: Users, group: "manage", badge: "New" },
+  { key: "applications", label: "Staff applications", icon: ClipboardList, group: "manage", badge: "New" },
   { key: "planning", label: "Plan membership", icon: Calendar, group: "manage", badge: "New" },
   { key: "payouts", label: "Payouts", icon: Wallet, group: "manage" },
   { key: "members", label: "Members", icon: Users, group: "manage" },
@@ -186,11 +189,11 @@ function DashSidebar({ view, setView, account }: { view: ViewKey; setView: (v: V
               <SidebarMenu>
                 {NAV.filter((n) => n.group === g.key).map((item) => (
                   <SidebarMenuItem key={item.key}>
-                    <SidebarMenuButton isActive={view === item.key} onClick={() => setView(item.key)} tooltip={item.label}>
+                    <SidebarMenuButton className="rounded-lg data-[active=true]:bg-primary/15 data-[active=true]:text-primary" isActive={view === item.key} onClick={() => setView(item.key)} tooltip={item.label}>
                       <item.icon className="h-4 w-4" />
                       <span>{item.label}</span>
                       {item.badge && (
-                        <span className="ml-auto rounded-full bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold uppercase text-primary group-data-[collapsible=icon]:hidden">
+                        <span className="ml-auto rounded-full bg-linear-to-r from-primary to-fuchsia-500 px-1.5 py-0.5 text-[10px] font-bold uppercase text-white shadow-sm group-data-[collapsible=icon]:hidden">
                           {item.badge}
                         </span>
                       )}
@@ -425,6 +428,7 @@ function Dashboard({
   if (view === "requests") return <FeatureRequestsView userId={user?.id} />;
   if (view === "aibuild") return <AiBuilderView account={account} refreshCredits={refreshCredits} />;
   if (view === "collab") return <CollaborateView memberships={memberships} userId={user?.id} />;
+  if (view === "applications") return <StaffApplicationsView memberships={memberships} />;
   if (view === "planning") return <PlanMembershipView userId={user?.id} />;
   if (view === "payouts") return <PayoutsView memberships={memberships} />;
   if (view === "billing") {
@@ -437,6 +441,7 @@ const NAV_DESC: Record<ViewKey, string> = {
   overview: "Your memberships at a glance",
   aibuild: "Let AI design your membership",
   collab: "Invite staff with a link and edit your memberships together.",
+  applications: "Recruit and review staff",
   planning: "Membership and tier suggestions for owner review",
   payouts: "Get paid straight to your Stripe account",
   members: "Who joined and when",

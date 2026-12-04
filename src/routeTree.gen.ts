@@ -53,6 +53,7 @@ import { Route as MSlugRouteImport } from './routes/m.$slug'
 import { Route as StaffInviteTokenRouteImport } from './routes/staff-invite.$token'
 import { Route as UUsernameRouteImport } from './routes/u.$username'
 import { Route as ApiPublicStripeWebhookRouteImport } from './routes/api/public/stripe-webhook'
+import { Route as MSlugApplyRouteImport } from './routes/m_.$slug.apply'
 import { Route as MSlugEditRouteImport } from './routes/m_.$slug.edit'
 
 const IndexRoute = IndexRouteImport.update({
@@ -275,6 +276,11 @@ const ApiPublicStripeWebhookRoute = ApiPublicStripeWebhookRouteImport.update({
   path: '/api/public/stripe-webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MSlugApplyRoute = MSlugApplyRouteImport.update({
+  id: '/m_/$slug/apply',
+  path: '/m/$slug/apply',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MSlugEditRoute = MSlugEditRouteImport.update({
   id: '/m_/$slug/edit',
   path: '/m/$slug/edit',
@@ -326,6 +332,7 @@ export interface FileRoutesByFullPath {
   '/staff-invite/$token': typeof StaffInviteTokenRoute
   '/u/$username': typeof UUsernameRoute
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
+  '/m/$slug/apply': typeof MSlugApplyRoute
   '/m/$slug/edit': typeof MSlugEditRoute
 }
 export interface FileRoutesByTo {
@@ -373,6 +380,7 @@ export interface FileRoutesByTo {
   '/staff-invite/$token': typeof StaffInviteTokenRoute
   '/u/$username': typeof UUsernameRoute
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
+  '/m/$slug/apply': typeof MSlugApplyRoute
   '/m/$slug/edit': typeof MSlugEditRoute
 }
 export interface FileRoutesById {
@@ -421,6 +429,7 @@ export interface FileRoutesById {
   '/staff-invite/$token': typeof StaffInviteTokenRoute
   '/u/$username': typeof UUsernameRoute
   '/api/public/stripe-webhook': typeof ApiPublicStripeWebhookRoute
+  '/m_/$slug/apply': typeof MSlugApplyRoute
   '/m_/$slug/edit': typeof MSlugEditRoute
 }
 export interface FileRouteTypes {
@@ -470,6 +479,7 @@ export interface FileRouteTypes {
     | '/staff-invite/$token'
     | '/u/$username'
     | '/api/public/stripe-webhook'
+    | '/m/$slug/apply'
     | '/m/$slug/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -517,6 +527,7 @@ export interface FileRouteTypes {
     | '/staff-invite/$token'
     | '/u/$username'
     | '/api/public/stripe-webhook'
+    | '/m/$slug/apply'
     | '/m/$slug/edit'
   id:
     | '__root__'
@@ -564,6 +575,7 @@ export interface FileRouteTypes {
     | '/staff-invite/$token'
     | '/u/$username'
     | '/api/public/stripe-webhook'
+    | '/m_/$slug/apply'
     | '/m_/$slug/edit'
   fileRoutesById: FileRoutesById
 }
@@ -612,6 +624,7 @@ export interface RootRouteChildren {
   StaffInviteTokenRoute: typeof StaffInviteTokenRoute
   UUsernameRoute: typeof UUsernameRoute
   ApiPublicStripeWebhookRoute: typeof ApiPublicStripeWebhookRoute
+  MSlugApplyRoute: typeof MSlugApplyRoute
   MSlugEditRoute: typeof MSlugEditRoute
 }
 
@@ -925,6 +938,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicStripeWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/m_/$slug/apply': {
+      id: '/m_/$slug/apply'
+      path: '/m/$slug/apply'
+      fullPath: '/m/$slug/apply'
+      preLoaderRoute: typeof MSlugApplyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/m_/$slug/edit': {
       id: '/m_/$slug/edit'
       path: '/m/$slug/edit'
@@ -980,6 +1000,7 @@ const rootRouteChildren: RootRouteChildren = {
   StaffInviteTokenRoute: StaffInviteTokenRoute,
   UUsernameRoute: UUsernameRoute,
   ApiPublicStripeWebhookRoute: ApiPublicStripeWebhookRoute,
+  MSlugApplyRoute: MSlugApplyRoute,
   MSlugEditRoute: MSlugEditRoute,
 }
 export const routeTree = rootRouteImport
