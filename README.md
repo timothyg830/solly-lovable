@@ -1,5 +1,5 @@
 # Solly Perks Portal
-
+prompt :
 Create a membership plantform for discord named Solly connect your discord server and make a membership with so many perks and publish it on discord well not on discord solly will generate a link for your membership link paste in on your discord server and bam make the website design smooth and easy.
 
 This project was built with [Lovable](https://lovable.dev).
