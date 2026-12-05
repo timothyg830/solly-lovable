@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
+import { AccountCovered } from "@/components/AccountCovered";
 import { useAuth } from "@/lib/use-auth";
 import { useCredits } from "@/lib/use-credits";
 import { SollyLogo } from "@/components/SollyLogo";
@@ -269,6 +270,7 @@ function Dashboard({
   if (view === "overview") {
     return (
       <div className="space-y-8">
+        {!fetching && <AccountCovered name={user?.email?.split("@")[0] ?? "Creator"} memberships={memberships.length} servers={new Set(memberships.map((m) => m.discord_server_name).filter(Boolean)).size} members={totalMembers} />}
         {/* Personal hero */}
         <section className="relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-primary/12 via-surface to-accent/10 p-6 sm:p-9">
           <div className="pointer-events-none absolute inset-0 -z-10 bg-[var(--gradient-mesh)] opacity-25 blur-2xl" />
@@ -276,7 +278,7 @@ function Dashboard({
             <div>
               <div className="text-xs font-semibold uppercase tracking-widest text-primary">{account?.planLabel ?? "Free"} plan</div>
               <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">
-                {greeting()}{user?.email ? `, ${user.email.split("@")[0]}` : ""}.
+                {greeting()}{user?.email ? <>, <span className="covered-shine">{user.email.split("@")[0]}</span></> : ""}.
               </h1>
               <p className="mt-2 max-w-xl text-sm text-muted-foreground">
                 {memberships.length === 0

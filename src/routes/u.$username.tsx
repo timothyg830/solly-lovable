@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { ExternalLink, Server, Link2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Nav } from "@/components/Nav";
+import { AccountCovered } from "@/components/AccountCovered";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SOCIALS, bannerBg, safeUrl, type CustomLink } from "@/lib/creator-profile";
 
@@ -98,6 +99,8 @@ function CreatorProfile() {
             ))}
           </section>
         )}
+
+        <div className="mt-10"><AccountCovered name={p.display_name || p.username || "Creator"} memberships={mems.length} servers={servers.length} /></div>
 
         <section className="mt-10">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Discord servers ({servers.length})</h2>
