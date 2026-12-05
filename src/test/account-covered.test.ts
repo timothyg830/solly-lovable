@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "bun:test";
 import { coveredRank } from "@/lib/account-covered";
 describe("coveredRank", () => {
   it("ranks by memberships", () => {
