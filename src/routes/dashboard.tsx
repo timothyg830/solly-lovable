@@ -171,6 +171,17 @@ function CreditChip({ account, loading, onClick }: { account: CreditAccount | nu
   );
 }
 
+function SidebarName() {
+  const { user } = useAuth();
+  if (!user?.email) return null;
+  return (
+    <div className="mt-2 truncate px-1 text-sm font-bold group-data-[collapsible=icon]:hidden">
+      <span className="covered-shine">{user.email.split("@")[0]}</span>
+      <span className="ml-1.5 rounded-full bg-primary/15 px-1.5 py-0.5 text-[9px] font-bold uppercase text-primary">Covered</span>
+    </div>
+  );
+}
+
 function DashSidebar({ view, setView, account }: { view: ViewKey; setView: (v: ViewKey) => void; account: CreditAccount | null }) {
   const groups: { label: string; key: "manage" | "grow" | "account" }[] = [
     { label: "Manage", key: "manage" },
@@ -181,6 +192,7 @@ function DashSidebar({ view, setView, account }: { view: ViewKey; setView: (v: V
     <Sidebar collapsible="icon">
       <SidebarHeader className="border-b border-border/60 px-3 py-3">
         <Link to="/"><SollyLogo /></Link>
+        <SidebarName />
       </SidebarHeader>
       <SidebarContent>
         {groups.map((g) => (

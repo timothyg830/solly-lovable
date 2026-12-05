@@ -189,3 +189,20 @@
   animation: covered-shine 2.8s linear infinite;
 }
 @keyframes covered-shine { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+
+@utility covered-teaser { background: linear-gradient(120deg, color-mix(in oklab, var(--primary) 25%, var(--background)), var(--background), color-mix(in oklab, var(--accent) 25%, var(--background))); background-size: 200% 200%; animation: covered-pan 8s ease infinite; }
+@utility covered-stage { background: radial-gradient(circle at 30% 10%, color-mix(in oklab, var(--primary) 45%, var(--background)), var(--background) 70%); }
+@utility covered-blob { position: absolute; border-radius: 9999px; filter: blur(50px); opacity: .55; animation: covered-float 9s ease-in-out infinite; pointer-events: none; }
+@utility covered-blob-a { width: 220px; height: 220px; top: -40px; left: -60px; background: var(--primary); }
+@utility covered-blob-b { width: 260px; height: 260px; bottom: -80px; right: -80px; background: oklch(0.65 0.25 330); animation-delay: -3s; }
+@utility covered-blob-c { width: 160px; height: 160px; top: 45%; left: 55%; background: oklch(0.8 0.16 85); animation-delay: -6s; opacity: .35; }
+@utility covered-progress { animation: covered-fill 5s linear forwards; }
+@utility covered-rise { opacity: 0; animation: covered-rise .7s cubic-bezier(.2,.8,.2,1) forwards; }
+@utility covered-pop { opacity: 0; animation: covered-pop .8s cubic-bezier(.2,1.4,.4,1) forwards; }
+@utility covered-spin { animation: covered-spin 1.2s cubic-bezier(.2,1.2,.4,1) both; }
+@keyframes covered-pan { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes covered-float { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(30px,40px) scale(1.15); } }
+@keyframes covered-fill { from { width: 0; } to { width: 100%; } }
+@keyframes covered-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes covered-pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+@keyframes covered-spin { from { transform: rotate(-200deg) scale(0); } to { transform: none; } }
