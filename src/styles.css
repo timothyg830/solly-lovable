@@ -17,6 +17,12 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -46,6 +52,12 @@
 
 :root {
   --radius: 0.875rem;
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-accent: var(--muted);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
 
   /* Discord-native dark */
   --background: oklch(0.17 0.015 265);
@@ -206,3 +218,49 @@
 @keyframes covered-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @keyframes covered-pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
 @keyframes covered-spin { from { transform: rotate(-200deg) scale(0); } to { transform: none; } }
+
+/* The refreshed public page and creator workspace share scoped semantic tokens. */
+.landing-refresh, .dashboard-workspace, [data-sidebar="sidebar"][data-mobile="true"] {
+  --background: oklch(0.155 0.004 160);
+  --foreground: oklch(0.96 0.006 160);
+  --surface: oklch(0.19 0.005 160);
+  --card: oklch(0.205 0.005 160);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.84 0.13 158);
+  --primary-foreground: oklch(0.18 0.025 158);
+  --primary-glow: var(--primary);
+  --secondary: oklch(0.25 0.006 160);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: oklch(0.7 0.012 160);
+  --accent: oklch(0.8 0.11 80);
+  --accent-foreground: var(--background);
+  --border: oklch(1 0 0 / 11%);
+  --input: var(--border);
+  --ring: var(--primary);
+  --gradient-primary: linear-gradient(var(--primary), var(--primary));
+  --gradient-card: linear-gradient(var(--card), var(--card));
+  --shadow-glow: none;
+  --shadow-card: none;
+  --radius: .5rem;
+  --font-sans: "Avenir Next", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+  background: var(--background);
+}
+.dashboard-workspace [data-sidebar="sidebar"] { background: var(--surface); }
+.dashboard-workspace [data-sidebar="group-label"] { font-size: 10px; color: var(--muted-foreground); }
+.dashboard-workspace .covered-teaser { padding: 20px; border-radius: 8px; background: var(--surface); animation: none; border-color: var(--border); }
+.dashboard-workspace .covered-teaser > div { flex-wrap: wrap; }
+.dashboard-workspace .covered-teaser h3 { font-size: 19px; white-space: normal; overflow-wrap: anywhere; }
+.dashboard-workspace .covered-teaser p { font-size: 12px; line-height: 1.7; }
+.dashboard-workspace .covered-teaser > div > span { width: 36px; height: 36px; }
+.credit-meter { appearance: none; border: 0; background: var(--muted); border-radius: 4px; overflow: hidden; }
+.credit-meter::-webkit-progress-bar { background: var(--muted); }
+.credit-meter::-webkit-progress-value { background: var(--primary); }
+.credit-meter::-moz-progress-bar { background: var(--primary); }
+@media (prefers-reduced-motion: reduce) {
+  .covered-shine, .covered-progress, .covered-rise, .covered-pop, .covered-spin, .covered-blob { animation: none; opacity: 1; }
+}

@@ -20,3 +20,7 @@
 - [x] Replace Jobs with the supplied Notion jobs page and expand Careers.
 - [x] Verify Careers and Jobs navigation in the preview; no browser errors.
 - [ ] Verify signed-in staff suggestion and owner review flow — blocked: no active preview session and no account matches the requesting user; user must sign in.
+## Dashboard and homepage redesign
+- [x] Tidy dashboard overview and navigation while preserving existing features and sidebar name shine.
+- [x] Refresh homepage with a real dashboard screenshot; remove trusted communities and case-study sections.
+- [x] Verify signed-in dashboard navigation and desktop/mobile homepage layout.

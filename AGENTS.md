@@ -19,3 +19,6 @@
 - Keep the public brand kit's individual downloads and combined archive aligned to the same five source assets so visitors receive the designs shown.
 - Keep the 404 runner in a self-contained canvas component with dynamically loaded Matter.js physics; this preserves SSR safety and isolates animation cleanup.
 - Keep editorial comparison stories in a browser-safe shared content module and render full articles through the comparison route; landing summaries and article metadata then stay aligned.
+
+- Scope the refreshed landing and dashboard theme to their wrapper classes; existing feature views keep semantic tokens without changing unrelated public pages.
+- Use an actual signed-in test-account dashboard capture for the homepage screenshot; never fabricate membership or revenue data for it.

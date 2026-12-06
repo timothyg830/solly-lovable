@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useServerFn } from "@tanstack/react-start";
 import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
 import { AccountCovered } from "@/components/AccountCovered";
 import { useAuth } from "@/lib/use-auth";
 import { useCredits } from "@/lib/use-credits";
@@ -121,6 +122,7 @@ function DashboardShell() {
 
   return (
     <SidebarProvider
+      className="dashboard-workspace"
       style={{ "--sidebar-width": "16.5rem", "--sidebar-width-icon": "3rem" } as React.CSSProperties}
     >
       <div className="flex min-h-screen w-full bg-background">
@@ -128,18 +130,16 @@ function DashboardShell() {
         <PublicReleaseAnnouncement enabled={!!user} />
         <DashSidebar view={view} setView={setView} account={account} />
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-border bg-background/80 px-4 backdrop-blur sm:px-6">
+          <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-border bg-background px-4 sm:px-8">
             <SidebarTrigger />
             <div className="min-w-0 flex-1">
               <div className="truncate text-sm font-semibold">{NAV.find((n) => n.key === view)?.label}</div>
               <div className="truncate text-[11px] text-muted-foreground">{user?.email ?? "Signed in"}</div>
             </div>
             <CreditChip account={account} loading={creditsLoading} onClick={() => setView("billing")} />
-            <Link to="/create" className="btn-primary inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold">
-              <Plus className="h-3.5 w-3.5" /> New
-            </Link>
+            <Button asChild size="sm"><Link to="/create"><Plus /> <span className="hidden sm:inline">Create membership</span><span className="sm:hidden">New</span></Link></Button>
           </header>
-          <main className="flex-1 p-5 sm:p-10">
+          <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-7 sm:px-8 sm:py-9">
             <Dashboard
               view={view}
               setView={setView}
@@ -157,7 +157,7 @@ function DashboardShell() {
 function CreditChip({ account, loading, onClick }: { account: CreditAccount | null; loading: boolean; onClick: () => void }) {
   const empty = !!account && account.credits <= 0;
   return (
-    <button
+    <Button variant="outline" size="sm"
       onClick={onClick}
       title="Credits reset every day. Solly Stripe raises your daily allowance."
       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
@@ -167,7 +167,7 @@ function CreditChip({ account, loading, onClick }: { account: CreditAccount | nu
       <Coins className="h-3.5 w-3.5 text-primary" />
       {loading || !account ? "…" : `${account.credits.toLocaleString()} / ${account.dailyAllowance.toLocaleString()}`}
       <span className="hidden text-muted-foreground sm:inline">credits</span>
-    </button>
+    </Button>
   );
 }
 
@@ -189,12 +189,12 @@ function DashSidebar({ view, setView, account }: { view: ViewKey; setView: (v: V
     { label: "Account", key: "account" },
   ];
   return (
-    <Sidebar collapsible="icon">
-      <SidebarHeader className="border-b border-border/60 px-3 py-3">
+    <Sidebar collapsible="icon" className="border-r border-border">
+      <SidebarHeader className="border-b border-border/60 px-4 py-5">
         <Link to="/"><SollyLogo /></Link>
         <SidebarName />
       </SidebarHeader>
-      <SidebarContent>
+      <SidebarContent className="gap-1 px-2 py-3">
         {groups.map((g) => (
           <SidebarGroup key={g.key}>
             <SidebarGroupLabel>{g.label}</SidebarGroupLabel>
@@ -202,11 +202,11 @@ function DashSidebar({ view, setView, account }: { view: ViewKey; setView: (v: V
               <SidebarMenu>
                 {NAV.filter((n) => n.group === g.key).map((item) => (
                   <SidebarMenuItem key={item.key}>
-                    <SidebarMenuButton className="rounded-lg data-[active=true]:bg-primary/15 data-[active=true]:text-primary" isActive={view === item.key} onClick={() => setView(item.key)} tooltip={item.label}>
+                    <SidebarMenuButton className="h-10 rounded-md text-muted-foreground data-[active=true]:bg-primary/10 data-[active=true]:text-primary data-[active=true]:font-semibold" isActive={view === item.key} onClick={() => setView(item.key)} tooltip={item.label}>
                       <item.icon className="h-4 w-4" />
                       <span>{item.label}</span>
                       {item.badge && (
-                        <span className="ml-auto rounded-full bg-linear-to-r from-primary to-fuchsia-500 px-1.5 py-0.5 text-[10px] font-bold uppercase text-white shadow-sm group-data-[collapsible=icon]:hidden">
+                        <span className="ml-auto rounded-full bg-accent/15 px-1.5 py-0.5 text-[10px] font-bold uppercase text-accent group-data-[collapsible=icon]:hidden">
                           {item.badge}
                         </span>
                       )}
@@ -219,7 +219,7 @@ function DashSidebar({ view, setView, account }: { view: ViewKey; setView: (v: V
         ))}
       </SidebarContent>
       <SidebarFooter className="border-t border-border/60 p-3">
-        <div className="rounded-xl border border-border bg-surface/70 p-3 text-xs group-data-[collapsible=icon]:hidden">
+        <div className="rounded-md border border-border bg-surface p-3 text-xs group-data-[collapsible=icon]:hidden">
           <div className="flex items-center justify-between font-semibold">
             <span>{account?.planLabel ?? "Free"}</span>
             <Coins className="h-3.5 w-3.5 text-primary" />
@@ -228,9 +228,9 @@ function DashSidebar({ view, setView, account }: { view: ViewKey; setView: (v: V
             {account ? `${account.credits.toLocaleString()} of ${account.dailyAllowance.toLocaleString()} credits left today` : "Loading credits…"}
           </div>
           {!account?.isSubscriber && (
-            <button onClick={() => setView("billing")} className="btn-primary mt-3 w-full rounded-lg px-3 py-2 text-xs font-semibold">
+            <Button size="sm" onClick={() => setView("billing")} className="mt-3 w-full">
               <Sparkles className="mr-1 inline h-3.5 w-3.5" /> Get Solly Stripe
-            </button>
+            </Button>
           )}
         </div>
       </SidebarFooter>
@@ -282,131 +282,67 @@ function Dashboard({
   if (view === "overview") {
     return (
       <div className="space-y-8">
-        {!fetching && <AccountCovered name={user?.email?.split("@")[0] ?? "Creator"} memberships={memberships.length} servers={new Set(memberships.map((m) => m.discord_server_name).filter(Boolean)).size} members={totalMembers} />}
-        {/* Personal hero */}
-        <section className="relative overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-primary/12 via-surface to-accent/10 p-6 sm:p-9">
-          <div className="pointer-events-none absolute inset-0 -z-10 bg-[var(--gradient-mesh)] opacity-25 blur-2xl" />
-          <div className="flex flex-wrap items-end justify-between gap-5">
-            <div>
-              <div className="text-xs font-semibold uppercase tracking-widest text-primary">{account?.planLabel ?? "Free"} plan</div>
-              <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">
-                {greeting()}{user?.email ? <>, <span className="covered-shine">{user.email.split("@")[0]}</span></> : ""}.
-              </h1>
-              <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-                {memberships.length === 0
-                  ? "Build your first membership, then paste the Solly link in your server."
-                  : `You're running ${memberships.length} membership${memberships.length === 1 ? "" : "s"} with ${totalMembers} member${totalMembers === 1 ? "" : "s"}.`}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Link to="/create" className="btn-primary inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold">
-                <Plus className="h-4 w-4" /> Create
-              </Link>
-              <button onClick={() => setView("events")} className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-medium hover:bg-muted">
-                <Calendar className="h-4 w-4" /> Host an event
-              </button>
-            </div>
+        <section className="flex flex-wrap items-end justify-between gap-5">
+          <div className="min-w-0">
+            <p className="text-xs font-medium text-muted-foreground">YOUR WORKSPACE</p>
+            <h1 className="mt-2 text-3xl font-semibold sm:text-4xl">Your community, together.</h1>
+            <p className="mt-3 text-sm text-muted-foreground">{memberships.length ? `A home for your ${memberships.length} memberships and ${totalMembers} members.` : "Your next chapter starts with a membership."}</p>
           </div>
+          <Button variant="outline" onClick={() => setView("aibuild")}><Sparkles /> Build with AI <ArrowRight /></Button>
         </section>
 
-        {/* Stats */}
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
           <StatCard icon={Blocks} label="Memberships" value={memberships.length} />
-          <StatCard icon={Users} label="Total members" value={totalMembers} />
-          <StatCard
-            icon={Coins}
-            label="Credits today"
-            value={account ? `${account.credits.toLocaleString()} / ${account.dailyAllowance.toLocaleString()}` : "…"}
-            hint="Resets every day at midnight UTC"
-          />
-          <StatCard icon={Zap} label="Plan" value={account?.planLabel ?? "Free"} hint={isSubscriber ? "All benefits unlocked" : "Upgrade for 1,000+ credits/day"} />
+          <StatCard icon={Users} label="Members" value={totalMembers} />
+          <StatCard icon={Globe} label="Discord servers" value={new Set(memberships.map((m) => m.discord_server_name).filter(Boolean)).size} />
+          <StatCard icon={Coins} label="Available credits" value={account?.credits.toLocaleString() ?? "…"} hint={account ? `${account.dailyAllowance.toLocaleString()} daily allowance` : "Loading your balance"} />
         </div>
 
-        {/* Credits explainer */}
-        <section className="card-surface rounded-3xl p-6">
-          <div className="flex items-start gap-4">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-primary"><Coins className="h-5 w-5" /></div>
-            <div className="flex-1">
-              <h2 className="text-lg font-semibold">How credits work</h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Every new membership, AI build, fundraiser or event costs 1 credit. The free plan gives you 5 credits a day and they
-                refill automatically. Solly Stripe raises that to 1,000 or 5,000 a day and unlocks events, ticketing, DM
-                support, analytics and rewards.
-              </p>
-              <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-muted">
-                <div
-                  className="h-full rounded-full bg-primary transition-all"
-                  style={{ width: `${account ? Math.min(100, (account.credits / Math.max(1, account.dailyAllowance)) * 100) : 0}%` }}
-                />
-              </div>
-              {!isSubscriber && (
-                <button onClick={() => setView("billing")} className="btn-primary mt-4 inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold">
-                  See Solly Stripe plans <ArrowRight className="h-3.5 w-3.5" />
-                </button>
-              )}
+        <div className="grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_280px]">
+          <section className="min-w-0">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-lg font-semibold">Your memberships <span className="ml-2 text-sm font-normal text-muted-foreground">{memberships.length}</span></h2>
+              <Button size="sm" variant="ghost" asChild><Link to="/create"><Plus /> Create new</Link></Button>
             </div>
-          </div>
-        </section>
-
-        {/* Memberships */}
-        <section>
-          <h2 className="text-xl font-bold">Your memberships</h2>
-          <div className="mt-4">
-            {fetching ? (
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {[0, 1, 2].map((i) => <div key={i} className="h-40 animate-pulse rounded-2xl bg-surface/60" />)}
+            {fetching ? <div className="h-64 animate-pulse rounded-lg bg-surface" /> : memberships.length === 0 ? (
+              <div className="flex min-h-72 flex-col items-center justify-center rounded-lg border border-dashed border-border px-5 py-10 text-center">
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary"><Blocks className="h-6 w-6" /></div>
+                <h3 className="text-lg font-semibold">A space for your people.</h3>
+                <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">Bring your Discord community together with tiers, perks, and a link of its own.</p>
+                <Button className="mt-6" asChild><Link to="/create"><Plus /> Create membership</Link></Button>
               </div>
-            ) : memberships.length === 0 ? (
-              <div className="card-surface rounded-3xl p-12 text-center">
-                <div className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/15 text-primary"><Plus className="h-6 w-6" /></div>
-                <h3 className="text-xl font-semibold">Launch your first membership</h3>
-                <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">Design your tiers, add the perks, and Solly gives you a link to share.</p>
-                <Link to="/create" className="btn-primary mt-6 inline-flex rounded-xl px-5 py-2.5 text-sm font-semibold">Create membership</Link>
-              </div>
-            ) : (
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {memberships.map((m) => (
-                  <div key={m.id} className="card-surface rounded-2xl p-6">
-                    <div className="flex items-center justify-between">
-                      <div className="text-xs text-muted-foreground">solly.link/{m.slug}</div>
-                      <span className="inline-flex items-center gap-1 text-xs text-muted-foreground"><Users className="h-3 w-3" />{memberCounts[m.id] ?? 0}</span>
-                    </div>
-                    <h3 className="mt-3 text-lg font-semibold">{m.name}</h3>
-                    {m.tagline && <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{m.tagline}</p>}
-                    {m.discord_server_name && <div className="mt-2 text-xs text-muted-foreground">Discord: {m.discord_server_name}</div>}
-                    <div className="mt-4 flex gap-2">
-                      <Link to="/m/$slug" params={{ slug: m.slug }} className="flex-1 rounded-lg border border-border bg-surface px-3 py-2 text-center text-xs font-medium hover:bg-muted">
-                        <ExternalLink className="mx-auto inline h-3 w-3" /> View
-                      </Link>
-                      <Link to="/m/$slug/edit" params={{ slug: m.slug }} className="flex-1 rounded-lg border border-border bg-surface px-3 py-2 text-center text-xs font-medium hover:bg-muted">
-                        Edit
-                      </Link>
-                      <button onClick={() => copyLink(m.slug)} className="flex-1 rounded-lg border border-border bg-surface px-3 py-2 text-xs font-medium hover:bg-muted">
-                        <Copy className="mx-auto inline h-3 w-3" /> Copy
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-
-        {/* Quick links */}
-        <section>
-          <h2 className="text-xl font-bold">Jump back in</h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {NAV.filter((n) => n.key !== "overview").slice(0, 6).map((n) => (
-              <button key={n.key} onClick={() => setView(n.key)} className="card-surface flex items-center gap-3 rounded-2xl p-4 text-left hover:bg-muted/40">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/15 text-primary"><n.icon className="h-5 w-5" /></div>
-                <div className="min-w-0">
-                  <div className="text-sm font-semibold">{n.label}</div>
-                  <div className="truncate text-xs text-muted-foreground">{NAV_DESC[n.key]}</div>
+            ) : <div className="space-y-3">{memberships.map((m) => (
+              <article key={m.id} className="rounded-lg border border-border bg-card p-5">
+                <div className="flex items-start gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 font-semibold text-primary">{m.name.charAt(0).toUpperCase()}</div>
+                  <div className="min-w-0 flex-1"><h3 className="break-words font-semibold">{m.name}</h3><p className="mt-1 break-words text-xs text-muted-foreground">{m.discord_server_name ?? m.slug}</p></div>
+                  <span className="flex shrink-0 items-center gap-1 text-xs text-muted-foreground"><Users className="h-3.5 w-3.5" />{memberCounts[m.id] ?? 0}</span>
                 </div>
-              </button>
-            ))}
-          </div>
-        </section>
+                {m.tagline && <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">{m.tagline}</p>}
+                <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-3">
+                  <Button size="sm" variant="outline" asChild><Link to="/m/$slug" params={{slug: m.slug}}><ExternalLink /> View</Link></Button>
+                  <Button size="sm" variant="ghost" asChild><Link to="/m/$slug/edit" params={{slug: m.slug}}>Edit membership</Link></Button>
+                  <Button size="icon" variant="ghost" className="ml-auto" title="Copy membership link" aria-label={`Copy link for ${m.name}`} onClick={() => copyLink(m.slug)}><Copy /></Button>
+                </div>
+              </article>
+            ))}</div>}
+            <div className="mt-7 border-t border-border pt-6">
+              <h2 className="mb-3 text-sm font-semibold">Keep things moving</h2>
+              <div className="grid gap-2 sm:grid-cols-2">{NAV.filter((n) => ["collab", "planning", "applications", "payouts"].includes(n.key)).map((n) => <Button key={n.key} variant="ghost" className="h-12 justify-start border border-border px-3" onClick={() => setView(n.key)}><n.icon className="text-muted-foreground" />{n.label}<ArrowRight className="ml-auto text-muted-foreground" /></Button>)}</div>
+            </div>
+          </section>
+          <aside className="min-w-0 space-y-6">
+            {!fetching && <AccountCovered name={user?.email?.split("@")[0] ?? "Creator"} memberships={memberships.length} servers={new Set(memberships.map((m) => m.discord_server_name).filter(Boolean)).size} members={totalMembers} />}
+            <section className="border-t border-border pt-5">
+              <div className="flex items-center justify-between"><h2 className="text-sm font-semibold">Your daily credits</h2><Coins className="h-4 w-4 text-accent" /></div>
+              <p className="mt-3 text-2xl font-semibold tabular-nums">{account?.credits.toLocaleString() ?? "…"}<span className="ml-2 text-sm font-normal text-muted-foreground">/ {account?.dailyAllowance.toLocaleString() ?? "…"}</span></p>
+              <progress className="credit-meter mt-3 h-1.5 w-full" max={account?.dailyAllowance ?? 1} value={account?.credits ?? 0} />
+              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Resets daily at midnight UTC.</p>
+              <Button variant="link" className="mt-2 h-auto p-0 text-xs" onClick={() => setView("billing")}>{isSubscriber ? "Manage your plan" : "Explore Solly Stripe"}<ArrowRight /></Button>
+            </section>
+            <section className="border-t border-border pt-5"><Bot className="h-5 w-5 text-accent" /><h2 className="mt-3 text-sm font-semibold">Meet your server's sidekick.</h2><p className="mt-2 text-xs leading-relaxed text-muted-foreground">Bring Solly Bot into your Discord community.</p><Button variant="outline" size="sm" className="mt-4" onClick={() => setView("bots")}>Solly Bot <ArrowRight /></Button></section>
+          </aside>
+        </div>
       </div>
     );
   }
@@ -481,12 +417,12 @@ function greeting() {
 
 function StatCard({ icon: Icon, label, value, hint }: { icon: React.ComponentType<{ className?: string }>; label: string; value: string | number; hint?: string }) {
   return (
-    <div className="card-surface rounded-2xl p-5">
+    <div className="min-w-0 rounded-lg border border-border bg-card p-4 sm:p-5">
       <div className="flex items-center justify-between">
-        <span className="text-xs uppercase tracking-wide text-muted-foreground">{label}</span>
+        <span className="text-xs text-muted-foreground">{label}</span>
         <Icon className="h-4 w-4 text-muted-foreground" />
       </div>
-      <div className="mt-2 text-2xl font-bold">{value}</div>
+      <div className="mt-3 break-words text-2xl font-semibold tabular-nums">{value}</div>
       {hint && <div className="mt-1 text-xs text-muted-foreground">{hint}</div>}
     </div>
   );
