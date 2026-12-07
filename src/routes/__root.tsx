@@ -11,6 +11,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Toaster } from "sonner";
 import { ThunderAssistant } from "@/components/ThunderAssistant";
 import { MaintenanceScreen, isPreviewHost } from "@/components/MaintenanceScreen";
+import { MaintenanceBanner } from "@/components/MaintenanceBanner";
 
 // Maintenance mode: published site shows the vacation screen; editor previews stay usable.
 const MAINTENANCE_MODE = true;
@@ -118,12 +119,13 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const [preview, setPreview] = useState(false);
   useEffect(() => setPreview(isPreviewHost(window.location.hostname)), []);
-  if (MAINTENANCE_MODE && !preview) return <MaintenanceScreen />;
+  if (MAINTENANCE_MODE && !preview) return (<><MaintenanceScreen /><MaintenanceBanner /></>);
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />
       <ThunderAssistant />
       <Toaster theme="dark" position="top-center" richColors />
+      {MAINTENANCE_MODE && <MaintenanceBanner />}
     </QueryClientProvider>
   );
 }

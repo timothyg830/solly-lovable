@@ -1,4 +1,5 @@
 import thunderVacation from "@/assets/thunder-vacation.webp";
+import { MAINTENANCE_BACK_ON } from "@/components/MaintenanceBanner";
 
 export function MaintenanceScreen() {
   return (
@@ -13,10 +14,13 @@ export function MaintenanceScreen() {
         </div>
         <h1 className="mt-8 text-3xl font-bold sm:text-4xl">Thunder is on a little vacation ⚡🌴</h1>
         <p className="mt-4 text-base text-blue-100/80">
-          Solly is taking a short break while we tune things up behind the scenes. Your memberships,
-          members and payouts are safe — nothing is lost.
+          Solly is in maintenance mode because we made a redesign color mistake. We're fixing the
+          palette and tidying the new look. Your memberships, members and payouts are safe — nothing
+          is lost.
         </p>
-        <p className="mt-4 text-lg font-semibold text-blue-300">We'll be back next weekend. See you soon!</p>
+        <p className="mt-4 text-lg font-semibold text-blue-300">
+          We're back {MAINTENANCE_BACK_ON}. See you soon!
+        </p>
       </div>
     </main>
   );
