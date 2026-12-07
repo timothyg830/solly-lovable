@@ -12,7 +12,7 @@ export function MaintenanceBanner() {
     <div
       role="status"
       aria-live="polite"
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-[120] flex justify-center px-4 pb-4 sm:pb-6"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-[120] flex justify-center px-4 pb-24 sm:pb-6"
     >
       <div className="pointer-events-auto w-full max-w-md animate-fade-up rounded-2xl border border-primary/35 bg-card/95 p-4 shadow-[var(--shadow-elegant)] backdrop-blur-sm sm:p-5">
         <div className="flex items-start gap-3">

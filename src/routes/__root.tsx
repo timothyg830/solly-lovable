@@ -119,7 +119,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const [preview, setPreview] = useState(false);
   useEffect(() => setPreview(isPreviewHost(window.location.hostname)), []);
-  if (MAINTENANCE_MODE && !preview) return (<><MaintenanceScreen /><MaintenanceBanner /></>);
+  if (MAINTENANCE_MODE && !preview) return <MaintenanceScreen />;
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />
