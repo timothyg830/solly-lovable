@@ -22,3 +22,4 @@
 
 - Scope the refreshed landing and dashboard theme to their wrapper classes; existing feature views keep semantic tokens without changing unrelated public pages.
 - Use an actual signed-in test-account dashboard capture for the homepage screenshot; never fabricate membership or revenue data for it.
+- Maintenance mode is a MAINTENANCE_MODE flag in src/routes/__root.tsx; published hosts see MaintenanceScreen, preview hosts bypass it so the owner can keep building.

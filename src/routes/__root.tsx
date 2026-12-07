@@ -7,9 +7,13 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Toaster } from "sonner";
 import { ThunderAssistant } from "@/components/ThunderAssistant";
+import { MaintenanceScreen, isPreviewHost } from "@/components/MaintenanceScreen";
+
+// Maintenance mode: published site shows the vacation screen; editor previews stay usable.
+const MAINTENANCE_MODE = true;
 import { ArrowLeft, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThunderRunner } from "@/components/ThunderRunner";
@@ -112,6 +116,9 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const [preview, setPreview] = useState(false);
+  useEffect(() => setPreview(isPreviewHost(window.location.hostname)), []);
+  if (MAINTENANCE_MODE && !preview) return <MaintenanceScreen />;
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />
