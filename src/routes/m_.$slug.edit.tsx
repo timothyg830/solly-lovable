@@ -50,6 +50,7 @@ function EditMembership() {
   const [description, setDescription] = useState("");
   const [discordName, setDiscordName] = useState("");
   const [discordUrl, setDiscordUrl] = useState("");
+  const [foundedOn, setFoundedOn] = useState("");
   const [launchAt, setLaunchAt] = useState("");
   const [isSpecial, setIsSpecial] = useState(false);
   const [endsAt, setEndsAt] = useState("");
@@ -68,7 +69,7 @@ function EditMembership() {
     (async () => {
       const { data: m, error } = await supabase
         .from("memberships")
-        .select("id,name,tagline,description,discord_server_name,launch_at,ends_at,owner_id,business_name")
+        .select("id,name,tagline,description,discord_server_name,discord_founded_on,launch_at,ends_at,owner_id,business_name")
         .eq("slug", slug).maybeSingle();
       if (error || !m) { toast.error("Membership not found"); navigate({ to: "/dashboard" }); return; }
       const owner = m.owner_id === user.id;
@@ -82,6 +83,7 @@ function EditMembership() {
       setTagline(m.tagline ?? "");
       setDescription(m.description ?? "");
       setDiscordName(m.discord_server_name ?? "");
+      setFoundedOn(m.discord_founded_on ?? "");
       if (owner) { const { data: acct } = await supabase.rpc("get_my_membership_stripe_account", { _mid: m.id }); setStripeAccountId(acct ?? ""); }
       setBusinessName(m.business_name ?? "");
       const { data: inv } = await supabase
@@ -142,6 +144,7 @@ function EditMembership() {
         tagline: tagline || null,
         description: description || null,
         discord_server_name: discordName || null,
+        discord_founded_on: foundedOn || null,
         launch_at: launchIso,
         ends_at: endsIso,
         ...(isOwner ? { stripe_account_id: stripeAccountId.trim() || null, business_name: businessName.trim() || null } : {}),
@@ -241,6 +244,10 @@ function EditMembership() {
                 <div>
                   <label className="text-xs font-medium text-muted-foreground">Server name</label>
                   <input value={discordName} onChange={(e) => setDiscordName(e.target.value)} className={inputClass} />
+                </div>
+                <div>
+                  <label htmlFor="discord-founded" className="text-xs font-medium text-muted-foreground">Discord server founded</label>
+                  <input id="discord-founded" type="date" value={foundedOn} max={new Date().toISOString().slice(0, 10)} onChange={(e) => setFoundedOn(e.target.value)} className={inputClass} />
                 </div>
                 <div>
                   <label className="text-xs font-medium text-muted-foreground">Discord invite URL</label>

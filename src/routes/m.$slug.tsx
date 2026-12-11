@@ -10,12 +10,15 @@ import { Check, Copy, ExternalLink, Users, Star, Rocket, CalendarClock } from "l
 
 type Membership = {
   id: string; slug: string; name: string; tagline: string | null; description: string | null;
-  owner_id: string; discord_server_name: string | null;
+  owner_id: string; discord_server_name: string | null; discord_founded_on: string | null;
   launch_at: string | null; ends_at: string | null;
 };
 
 const fmtDate = (iso: string) =>
   new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+
+const fmtDay = (ymd: string) =>
+  new Date(`${ymd}T00:00:00`).toLocaleDateString(undefined, { dateStyle: "long" });
 
 function countdown(target: number, now: number) {
   const ms = Math.max(0, target - now);
@@ -67,7 +70,7 @@ function MembershipPage() {
     (async () => {
       const { data: m, error } = await supabase
         .from("memberships")
-        .select("id,slug,name,tagline,description,owner_id,discord_server_name,launch_at,ends_at")
+        .select("id,slug,name,tagline,description,owner_id,discord_server_name,discord_founded_on,launch_at,ends_at")
         .eq("slug", slug).maybeSingle();
       if (error || !m) { setLoading(false); throw notFound(); }
       setMem(m as Membership);
@@ -164,6 +167,10 @@ function MembershipPage() {
   if (!mem) return null;
 
   const initial = mem.name.charAt(0).toUpperCase();
+  const prices = tiers.map((t) => t.price_cents);
+  const startingPrice = prices.length ? Math.min(...prices) : null;
+  const paidPrices = prices.filter((c) => c > 0);
+  const paidFrom = paidPrices.length ? Math.min(...paidPrices) : null;
 
 
   return (
@@ -179,20 +186,26 @@ function MembershipPage() {
 
       <main className="mx-auto max-w-5xl px-6 pb-24">
         {/* Hero */}
-        <div className="card-surface relative overflow-hidden rounded-3xl p-8 sm:p-12">
-          <div className="absolute inset-0 -z-10 bg-[var(--gradient-mesh)] opacity-30 blur-2xl" />
-          <div className="flex flex-wrap items-start gap-6">
-            <div className="h-20 w-20 shrink-0 rounded-2xl btn-primary flex items-center justify-center text-3xl font-black">{initial}</div>
-            <div className="flex-1 min-w-[220px]">
-              <div className="text-xs text-muted-foreground">solly.link/{mem.slug}</div>
-              <h1 className="mt-1 text-3xl font-bold sm:text-4xl">{mem.name}</h1>
-              {mem.tagline && <p className="mt-2 text-muted-foreground">{mem.tagline}</p>}
-              <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-                <span className="inline-flex items-center gap-1"><Users className="h-4 w-4" />{memberCount} member{memberCount === 1 ? "" : "s"}</span>
-                {mem.discord_server_name && <span>· Discord: <span className="text-foreground">{mem.discord_server_name}</span></span>}
+        <section className="relative overflow-hidden rounded-3xl border border-primary/30 bg-[linear-gradient(135deg,oklch(0.42_0.2_268/0.55),oklch(0.24_0.06_266/0.9)_55%,oklch(0.3_0.12_240/0.7))] p-6 sm:p-10">
+          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/40 blur-3xl" />
+          <div className="relative grid gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
+            <div className="min-w-0">
+              <div className="flex items-center gap-4">
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-primary text-2xl font-black text-primary-foreground shadow-lg shadow-primary/40">{initial}</div>
+                <div className="min-w-0">
+                  <div className="truncate text-xs text-primary-foreground/70">solly.link/{mem.slug}</div>
+                  <h1 className="mt-1 text-3xl font-bold sm:text-4xl">{mem.name}</h1>
+                </div>
+              </div>
+              {mem.tagline && <p className="mt-4 text-lg text-foreground/85">{mem.tagline}</p>}
+              {mem.description && <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">{mem.description}</p>}
+              <div className="mt-5 flex flex-wrap gap-2 text-xs">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-background/40 px-3 py-1.5"><Users className="h-3.5 w-3.5" />{memberCount} member{memberCount === 1 ? "" : "s"}</span>
+                {mem.discord_server_name && <span className="rounded-full bg-background/40 px-3 py-1.5">Discord: <span className="font-semibold">{mem.discord_server_name}</span></span>}
+                <span className="rounded-full bg-background/40 px-3 py-1.5">{tiers.length} tier{tiers.length === 1 ? "" : "s"}</span>
               </div>
               {notLaunched && launchTs !== null && (
-                <div className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-xl bg-primary/15 px-4 py-2 text-sm font-semibold text-primary">
+                <div className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-xl bg-primary/20 px-4 py-2 text-sm font-semibold">
                   <Rocket className="h-4 w-4" /> Launches in {countdown(launchTs, now)}
                   <span className="font-normal text-muted-foreground">· {fmtDate(mem.launch_at!)}</span>
                 </div>
@@ -203,25 +216,38 @@ function MembershipPage() {
                 </div>
               )}
               {!notLaunched && !ended && endTs !== null && (
-                <div className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-xl bg-accent/15 px-4 py-2 text-sm font-semibold text-accent">
+                <div className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-xl bg-primary/20 px-4 py-2 text-sm font-semibold">
                   <CalendarClock className="h-4 w-4" /> Special membership · closes in {countdown(endTs, now)}
                   <span className="font-normal text-muted-foreground">· {fmtDate(mem.ends_at!)}</span>
                 </div>
               )}
-
+              <div className="mt-6 flex flex-wrap gap-3">
+                {inviteUrl && inviteUrl.startsWith("https://") && (
+                  <a href={inviteUrl} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold">
+                    <ExternalLink className="h-4 w-4" /> Open Discord server
+                  </a>
+                )}
+                <button onClick={copyLink} className="inline-flex items-center gap-2 rounded-xl border border-border bg-background/40 px-4 py-2 text-sm font-medium hover:bg-background/60">
+                  <Copy className="h-4 w-4" /> Share
+                </button>
+              </div>
             </div>
-            <button onClick={copyLink} className="rounded-xl border border-border bg-surface px-4 py-2 text-sm font-medium hover:bg-muted">
-              <Copy className="mr-1 inline h-3 w-3" /> Share
-            </button>
+            <aside className="grid content-start gap-3">
+              <div className="rounded-2xl border border-border bg-background/50 p-5">
+                <div className="text-xs uppercase tracking-wider text-muted-foreground">Starting at</div>
+                <div className="mt-1 text-4xl font-bold">
+                  {startingPrice === null ? "—" : startingPrice === 0 ? "Free" : `$${(startingPrice / 100).toFixed(0)}`}
+                  {startingPrice !== null && startingPrice > 0 && <span className="text-sm font-normal text-muted-foreground">/mo</span>}
+                </div>
+                {startingPrice === 0 && paidFrom !== null && <div className="mt-1 text-xs text-muted-foreground">Paid tiers from ${(paidFrom / 100).toFixed(0)}/mo</div>}
+              </div>
+              <div className="rounded-2xl border border-border bg-background/50 p-5">
+                <div className="flex items-center gap-1.5 text-xs uppercase tracking-wider text-muted-foreground"><CalendarClock className="h-3.5 w-3.5" /> Discord founded</div>
+                <div className="mt-1 text-xl font-semibold">{mem.discord_founded_on ? fmtDay(mem.discord_founded_on) : "Not added yet"}</div>
+              </div>
+            </aside>
           </div>
-          {mem.description && <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">{mem.description}</p>}
-          {inviteUrl && inviteUrl.startsWith("https://") && (
-            <a href={inviteUrl} target="_blank" rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-accent/15 px-4 py-2 text-sm font-semibold text-accent hover:bg-accent/25">
-              <ExternalLink className="h-4 w-4" /> Open Discord server
-            </a>
-          )}
-        </div>
+        </section>
 
         {/* Tiers */}
         <div className="mt-10">
@@ -231,7 +257,7 @@ function MembershipPage() {
               const joined = myTierId === t.id;
               const price = t.price_cents === 0 ? "Free" : `$${(t.price_cents / 100).toFixed(0)}`;
               return (
-                <div key={t.id} className={`relative rounded-2xl border p-6 ${t.is_featured ? "border-primary bg-primary/10 shadow-[var(--shadow-glow)]" : "border-border bg-surface/60"}`}>
+                <div key={t.id} className={`relative rounded-2xl border p-6 transition hover:-translate-y-0.5 ${t.is_featured ? "border-primary bg-primary/15 shadow-[var(--shadow-glow)]" : "border-border bg-surface/60"}`}>
                   {t.is_featured && (
                     <div className="absolute -top-3 left-6 inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-1 text-[10px] font-bold text-primary-foreground">
                       <Star className="h-3 w-3" fill="currentColor" /> POPULAR

@@ -722,6 +722,7 @@ export type Database = {
           category: string | null
           created_at: string
           description: string | null
+          discord_founded_on: string | null
           discord_server_name: string | null
           ends_at: string | null
           id: string
@@ -741,6 +742,7 @@ export type Database = {
           category?: string | null
           created_at?: string
           description?: string | null
+          discord_founded_on?: string | null
           discord_server_name?: string | null
           ends_at?: string | null
           id?: string
@@ -759,6 +761,7 @@ export type Database = {
           category?: string | null
           created_at?: string
           description?: string | null
+          discord_founded_on?: string | null
           discord_server_name?: string | null
           ends_at?: string | null
           id?: string
