@@ -221,21 +221,21 @@
 
 /* The refreshed public page and creator workspace share scoped semantic tokens. */
 .landing-refresh, .dashboard-workspace, [data-sidebar="sidebar"][data-mobile="true"] {
-  --background: oklch(0.155 0.004 160);
-  --foreground: oklch(0.96 0.006 160);
-  --surface: oklch(0.19 0.005 160);
-  --card: oklch(0.205 0.005 160);
+  --background: oklch(0.155 0.012 265);
+  --foreground: oklch(0.96 0.006 250);
+  --surface: oklch(0.19 0.014 265);
+  --card: oklch(0.205 0.016 265);
   --card-foreground: var(--foreground);
   --popover: var(--surface);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.84 0.13 158);
-  --primary-foreground: oklch(0.18 0.025 158);
-  --primary-glow: var(--primary);
-  --secondary: oklch(0.25 0.006 160);
+  --primary: oklch(0.62 0.22 268);
+  --primary-foreground: oklch(1 0 0);
+  --primary-glow: oklch(0.72 0.19 268);
+  --secondary: oklch(0.25 0.018 265);
   --secondary-foreground: var(--foreground);
   --muted: var(--secondary);
-  --muted-foreground: oklch(0.7 0.012 160);
-  --accent: oklch(0.8 0.11 80);
+  --muted-foreground: oklch(0.7 0.02 260);
+  --accent: oklch(0.78 0.18 165);
   --accent-foreground: var(--background);
   --border: oklch(1 0 0 / 11%);
   --input: var(--border);

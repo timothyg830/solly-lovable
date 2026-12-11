@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Nav } from "@/components/Nav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Button } from "@/components/ui/button";
-import dashboardScreenshot from "@/assets/solly-dashboard-workspace.png.asset.json";
+import dashboardScreenshot from "@/assets/solly-dashboard-workspace-blue.png.asset.json";
 import { ArrowRight, ArrowUpRight, Blocks, Check, Link2, Sparkles, Users, Wallet, Bot, Calendar, Plus } from "lucide-react";
 
 const title = "Solly — A home for your Discord memberships";
@@ -61,7 +61,7 @@ function Landing() {
 
       <section aria-labelledby="automatool-review-title" className="border-y border-border bg-surface">
         <div className="mx-auto max-w-4xl px-5 py-14 sm:px-8 sm:py-20">
-          <h2 id="automatool-review-title" className="text-xs font-medium text-accent">REVIEWED ON AUTOMATOOL</h2>
+          <h2 id="automatool-review-title" className="text-xs font-medium text-primary">REVIEWED ON AUTOMATOOL</h2>
           <figure className="mt-6"><blockquote className="text-xl font-medium leading-relaxed sm:text-2xl">“Tried Solly to add paid tiers to my Discord, setup was straightforward and it handles Stripe billing and role gating without fuss”</blockquote><figcaption className="mt-6 text-sm">— IceBreaker <span className="text-muted-foreground">on Automatool</span></figcaption></figure>
         </div>
       </section>
@@ -79,7 +79,7 @@ function Landing() {
       <SiteFooter>
         <section aria-labelledby="bigboldapps-title" className="mb-10 flex flex-wrap items-center justify-between gap-5 border-b border-border pb-8">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-accent">We also made</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary">We also made</p>
             <h2 id="bigboldapps-title" className="mt-2 text-2xl font-bold">BIGBOLDAPPS</h2>
             <p className="mt-2 text-sm text-muted-foreground">Our startup platform.</p>
           </div>
