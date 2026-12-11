@@ -14,7 +14,7 @@ import { MaintenanceScreen, isPreviewHost } from "@/components/MaintenanceScreen
 import { MaintenanceBanner } from "@/components/MaintenanceBanner";
 
 // Maintenance mode: published site shows the vacation screen; editor previews stay usable.
-const MAINTENANCE_MODE = true;
+const MAINTENANCE_MODE = false;
 import { ArrowLeft, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThunderRunner } from "@/components/ThunderRunner";
