@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Nav } from "@/components/Nav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Button } from "@/components/ui/button";
-import dashboardScreenshot from "@/assets/solly-dashboard-workspace-blue.png.asset.json";
+import dashboardScreenshot from "@/assets/solly-dashboard-workspace-lighter-blue.png.asset.json";
 import { ArrowRight, ArrowUpRight, Blocks, Check, Link2, Sparkles, Users, Wallet, Bot, Calendar, Plus } from "lucide-react";
 
 const title = "Solly — A home for your Discord memberships";
