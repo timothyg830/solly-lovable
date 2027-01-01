@@ -12,6 +12,7 @@ import { Toaster } from "sonner";
 import { ThunderAssistant } from "@/components/ThunderAssistant";
 import { MaintenanceScreen, isPreviewHost } from "@/components/MaintenanceScreen";
 import { MaintenanceBanner } from "@/components/MaintenanceBanner";
+import { RebrandAnnouncement } from "@/components/RebrandAnnouncement";
 
 // Maintenance mode: published site shows the vacation screen; editor previews stay usable.
 const MAINTENANCE_MODE = false;
@@ -123,6 +124,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />
+      <RebrandAnnouncement />
       <ThunderAssistant />
       <Toaster theme="dark" position="top-center" richColors />
       {MAINTENANCE_MODE && <MaintenanceBanner />}

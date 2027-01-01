@@ -24,3 +24,7 @@
 - [x] Tidy dashboard overview and navigation while preserving existing features and sidebar name shine.
 - [x] Refresh homepage with a real dashboard screenshot; remove trusted communities and case-study sections.
 - [x] Verify signed-in dashboard navigation and desktop/mobile homepage layout.
+
+## DisMembership rename
+- [ ] Rename page text and titles while preserving existing links and accounts.
+- [ ] Add and verify an animated rename announcement on desktop and mobile.

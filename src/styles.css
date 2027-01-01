@@ -261,6 +261,25 @@
 .credit-meter::-webkit-progress-bar { background: var(--muted); }
 .credit-meter::-webkit-progress-value { background: var(--primary); }
 .credit-meter::-moz-progress-bar { background: var(--primary); }
+.rebrand-old { animation: rebrand-out 2.6s ease-in-out both; }
+.rebrand-new { animation: rebrand-in 2.6s cubic-bezier(.2,.8,.2,1) both; }
+.rebrand-flash { animation: rebrand-flash 2.6s ease-out both; }
+.rebrand-stage[data-paused="true"] > span { animation-play-state: paused; }
+@keyframes rebrand-out {
+  0%, 30% { opacity: 1; transform: scale(1); filter: blur(0); }
+  55%, 100% { opacity: 0; transform: scale(.7) translateY(-20px); filter: blur(8px); }
+}
+@keyframes rebrand-in {
+  0%, 45% { opacity: 0; transform: scale(.8) translateY(20px); filter: blur(8px); }
+  80%, 100% { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+@keyframes rebrand-flash {
+  0%, 30% { opacity: 0; transform: scale(.2); }
+  55% { opacity: 1; transform: scale(2); }
+  100% { opacity: 0; transform: scale(5); }
+}
 @media (prefers-reduced-motion: reduce) {
+  .rebrand-old, .rebrand-flash { animation: none; display: none; }
+  .rebrand-new { animation: none; }
   .covered-shine, .covered-progress, .covered-rise, .covered-pop, .covered-spin, .covered-blob { animation: none; opacity: 1; }
 }
