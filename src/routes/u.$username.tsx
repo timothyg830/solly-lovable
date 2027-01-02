@@ -11,9 +11,9 @@ export const Route = createFileRoute("/u/$username")({
   component: CreatorProfile,
   head: ({ params }) => ({
     meta: [
-      { title: `${params.username} — Creator on Solly` },
-      { name: "description", content: `See the Discord servers and memberships ${params.username} runs on Solly, plus their socials and links.` },
-      { property: "og:title", content: `${params.username} on Solly` },
+      { title: `${params.username} — Creator on DisMembership` },
+      { name: "description", content: `See the Discord servers and memberships ${params.username} runs on DisMembership, plus their socials and links.` },
+      { property: "og:title", content: `${params.username} on DisMembership` },
       { property: "og:description", content: `Discord servers, memberships and links from ${params.username}.` },
       { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary" },

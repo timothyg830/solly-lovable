@@ -12,9 +12,9 @@ export const Route = createFileRoute("/m_/$slug/edit")({
   component: EditMembership,
   head: ({ params }) => ({
     meta: [
-      { title: `Edit ${params.slug} — Solly` },
-      { name: "description", content: `Update tiers, perks, launch dates and Discord details for the ${params.slug} membership on Solly.` },
-      { property: "og:title", content: `Edit ${params.slug} on Solly` },
+      { title: `Edit ${params.slug} — DisMembership` },
+      { name: "description", content: `Update tiers, perks, launch dates and Discord details for the ${params.slug} membership on DisMembership.` },
+      { property: "og:title", content: `Edit ${params.slug} on DisMembership` },
       { property: "og:description", content: "Update your membership tiers, perks and launch schedule." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -220,7 +220,7 @@ function EditMembership() {
                   <input required value={name} onChange={(e) => setName(e.target.value)} className={inputClass} />
                 </div>
                 <div>
-                  <label className="text-xs font-medium text-muted-foreground">Your Solly link</label>
+                  <label className="text-xs font-medium text-muted-foreground">Your DisMembership link</label>
                   <div className="mt-1 rounded-xl border border-border bg-surface/60 px-4 py-2.5 text-sm text-muted-foreground">solly.link/{slug}</div>
                   <p className="mt-1 text-xs text-muted-foreground">Links can't change so shared links keep working.</p>
                 </div>
@@ -272,12 +272,12 @@ function EditMembership() {
             {/* Payouts */}
             {isOwner && <section className="card-surface rounded-2xl p-6">
               <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Payouts</h2>
-              <p className="mt-1 text-xs text-muted-foreground">Money from paid tiers goes straight to your own Stripe account — Solly never holds it. Add your Stripe account ID (starts with acct_) and your business name to enable paid tiers.</p>
+              <p className="mt-1 text-xs text-muted-foreground">Money from paid tiers goes straight to your own Stripe account — DisMembership never holds it. Add your Stripe account ID (starts with acct_) and your business name to enable paid tiers.</p>
               <div className="mt-4 space-y-3">
                 <div>
                   <label className="text-xs font-medium text-muted-foreground">Stripe account ID</label>
                   <input value={stripeAccountId} onChange={(e) => setStripeAccountId(e.target.value.trim())} placeholder="acct_1A2b3C4d5E6f7G8h" className={inputClass} />
-                  <p className="mt-1 text-xs text-muted-foreground">Already have a Stripe account? Paste its ID (Stripe → Settings → Account details). Otherwise connect one below and Solly sets it up for you.</p>
+                  <p className="mt-1 text-xs text-muted-foreground">Already have a Stripe account? Paste its ID (Stripe → Settings → Account details). Otherwise connect one below and DisMembership sets it up for you.</p>
                   <button
                     type="button"
                     disabled={!memId || connecting}

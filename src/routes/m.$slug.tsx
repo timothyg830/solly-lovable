@@ -35,9 +35,9 @@ export const Route = createFileRoute("/m/$slug")({
   component: MembershipPage,
   head: ({ params }) => ({
     meta: [
-      { title: `${params.slug} — on Solly` },
-      { name: "description", content: `Join the ${params.slug} membership on Solly and get access to exclusive perks.` },
-      { property: "og:title", content: `${params.slug} on Solly` },
+      { title: `${params.slug} — on DisMembership` },
+      { name: "description", content: `Join the ${params.slug} membership on DisMembership and get access to exclusive perks.` },
+      { property: "og:title", content: `${params.slug} on DisMembership` },
       { property: "og:description", content: `Support ${params.slug} and unlock member perks.` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -268,7 +268,7 @@ function MembershipPage() {
         </div>
 
         <div className="mt-16 text-center text-xs text-muted-foreground">
-          Powered by <Link to="/" className="font-semibold text-foreground hover:text-primary">Solly</Link> · Memberships for Discord communities
+          Powered by <Link to="/" className="font-semibold text-foreground hover:text-primary">DisMembership</Link> · Memberships for Discord communities
         </div>
       </main>
     </div>

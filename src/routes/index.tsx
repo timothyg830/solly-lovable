@@ -2,11 +2,11 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Nav } from "@/components/Nav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Button } from "@/components/ui/button";
-import dashboardScreenshot from "@/assets/solly-dashboard-workspace-lighter-blue.png.asset.json";
+import dashboardScreenshot from "@/assets/dismembership-dashboard.png.asset.json";
 import { ArrowRight, ArrowUpRight, Blocks, Check, Link2, Sparkles, Users, Wallet, Bot, Calendar, Plus } from "lucide-react";
 
-const title = "Solly — A home for your Discord memberships";
-const description = "Create Discord memberships, bring your staff together, and manage perks, members and Stripe payouts in one Solly workspace.";
+const title = "DisMembership — A home for your Discord memberships";
+const description = "Create Discord memberships, bring your staff together, and manage perks, members and Stripe payouts in one DisMembership workspace.";
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
     { title }, { name: "description", content: description },
@@ -23,7 +23,7 @@ function Landing() {
       <section className="relative overflow-hidden border-b border-border">
         <div className="mx-auto max-w-6xl px-5 pt-14 text-center sm:px-8 sm:pt-20">
           <p className="inline-flex items-center gap-2 text-xs font-medium text-primary"><span className="h-1.5 w-1.5 rounded-full bg-primary" /> Made for Discord communities</p>
-          <h1 className="mx-auto mt-6 max-w-4xl text-4xl font-semibold leading-[1.12] sm:text-6xl lg:text-7xl">Solly memberships.<br /><span className="text-muted-foreground">Your people. Your place.</span></h1>
+          <h1 className="mx-auto mt-6 max-w-4xl text-4xl font-semibold leading-[1.12] sm:text-6xl lg:text-7xl">Memberships for Discord.<br /><span className="text-muted-foreground">Your people. Your place.</span></h1>
           <p className="mx-auto mt-6 max-w-lg text-base leading-relaxed text-muted-foreground">Turn your Discord server into a membership. Create your tiers, bring your team, and share one link with your community.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button size="lg" asChild><Link to="/auth">Start your membership <ArrowRight /></Link></Button>
@@ -31,7 +31,7 @@ function Landing() {
           </div>
           <p className="mt-4 text-xs text-muted-foreground">Free to start. No credit card required.</p>
           <figure id="workspace" className="relative mx-auto mt-12 max-w-6xl scroll-mt-24 sm:mt-16">
-            <img src={dashboardScreenshot.url} width="1440" height="1000" alt="Solly creator dashboard showing membership controls, staff tools, daily credits and Account Covered in a new creator workspace" className="block h-auto w-full" fetchPriority="high" />
+            <img src={dashboardScreenshot.url} width="1440" height="1000" alt="DisMembership creator dashboard showing membership controls, staff tools, daily credits and Account Covered in a new creator workspace" className="block h-auto w-full" fetchPriority="high" />
           </figure>
         </div>
       </section>
@@ -53,7 +53,7 @@ function Landing() {
           {icon: Sparkles,title:"Build with AI",text:"Start with an idea, add your references, and preview your membership before publishing."},
           {icon: Users,title:"Work with your staff",text:"Invite teammates, review staff applications, and plan upcoming memberships together."},
           {icon: Wallet,title:"Stripe payouts",text:"Connect your creator account and manage membership payments from your workspace."},
-          {icon: Bot,title:"Your Discord, connected",text:"Install Solly Bot from your dashboard and bring your membership closer to your server."},
+          {icon: Bot,title:"Your Discord, connected",text:"Install DisMembership Bot from your dashboard and bring your membership closer to your server."},
           {icon: Calendar,title:"Plan the next chapter",text:"Review staff proposals, organize tiers, and decide what's ready for your community."},
           {icon: Check,title:"A link of your own",text:"Give every membership a public page with its tiers and perks, ready to share."},
         ].map((f) => <div key={f.title} className="border-t border-border pt-6"><f.icon className="h-5 w-5 text-primary" /><h3 className="mt-4 font-semibold">{f.title}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.text}</p></div>)}</div>
@@ -69,13 +69,13 @@ function Landing() {
       <section className="mx-auto max-w-4xl px-5 py-16 sm:px-8 sm:py-20">
         <h2 className="text-3xl font-semibold">A few things you might wonder.</h2>
         <div className="mt-8">{[
-          {q:"Do I need Solly Bot to get started?",a:"No. You can create and share a membership without installing a bot. Solly Bot is available separately from the dashboard."},
+          {q:"Do I need DisMembership Bot to get started?",a:"No. You can create and share a membership without installing a bot. DisMembership Bot is available separately from the dashboard."},
           {q:"Can my staff help manage memberships?",a:"Yes. Invite your staff to collaborate and propose plans. The owner stays in charge of reviewing proposals."},
           {q:"Can I edit my membership after publishing?",a:"Yes. Update membership details, tiers and perks from your dashboard."},
         ].map((f) => <details key={f.q} className="group border-b border-border py-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium">{f.q}<Plus className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-45" /></summary><p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">{f.a}</p></details>)}</div>
       </section>
 
-      <section className="border-y border-border bg-surface"><div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-5 py-14 sm:px-8"><div><p className="text-xs text-primary">YOUR NEXT CHAPTER</p><h2 className="mt-3 text-3xl font-semibold">Make room for your community.</h2></div><Button asChild size="lg"><Link to="/auth">Start with Solly <ArrowRight /></Link></Button></div></section>
+      <section className="border-y border-border bg-surface"><div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-5 py-14 sm:px-8"><div><p className="text-xs text-primary">YOUR NEXT CHAPTER</p><h2 className="mt-3 text-3xl font-semibold">Make room for your community.</h2></div><Button asChild size="lg"><Link to="/auth">Start with DisMembership <ArrowRight /></Link></Button></div></section>
       <SiteFooter>
         <section aria-labelledby="bigboldapps-title" className="mb-10 flex flex-wrap items-center justify-between gap-5 border-b border-border pb-8">
           <div>
@@ -119,7 +119,7 @@ function Landing() {
           >
             <img
               src="https://startupfa.me/badges/featured/default.webp"
-              alt="Solly - Featured on Startup Fame"
+              alt="DisMembership - Featured on Startup Fame"
               width="171"
               height="54"
             />
@@ -165,13 +165,13 @@ function Landing() {
           >
             <img
               src="https://ph-files.imgix.net/7558d5c5-a474-471a-af71-5953598652ef.png?auto=compress,format&codec=mozjpeg&cs=strip&fit=crop&h=80&w=80"
-              alt="Solly on Product Hunt"
+              alt="DisMembership on Product Hunt"
               width="48"
               height="48"
               className="rounded-lg object-cover"
             />
             <span className="flex flex-col text-left">
-              <span className="text-[15px] font-semibold leading-tight">Solly</span>
+              <span className="text-[15px] font-semibold leading-tight">DisMembership</span>
               <span className="mt-0.5 text-[13px] text-muted-foreground leading-snug">Memberships for Discord servers</span>
             </span>
             <span

@@ -4,10 +4,10 @@ import { MessageCircle, Users, Mic, Calendar, Sparkles, ArrowRight } from "lucid
 
 export const Route = createFileRoute("/community")({
   head: () => ({ meta: [
-    { title: "Solly community — meet Discord creators" },
-    { name: "description", content: "Meet community owners, share launches and help shape Solly in our Discord community." },
-    { property: "og:title", content: "Solly community — meet Discord creators" },
-    { property: "og:description", content: "Meet community owners, share launches and help shape Solly in our Discord community." },
+    { title: "DisMembership community — meet Discord creators" },
+    { name: "description", content: "Meet community owners, share launches and help shape DisMembership in our Discord community." },
+    { property: "og:title", content: "DisMembership community — meet Discord creators" },
+    { property: "og:description", content: "Meet community owners, share launches and help shape DisMembership in our Discord community." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -27,10 +27,10 @@ function CommunityPage() {
               Join the conversation
             </div>
             <h1 className="mx-auto max-w-3xl text-4xl font-black tracking-tight text-gradient sm:text-6xl">
-              The Solly community
+              The DisMembership community
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
-              A Discord server built for creators, community leaders, and Solly power users. Ask questions, share launches, and help shape the product.
+              A Discord server built for creators, community leaders, and DisMembership power users. Ask questions, share launches, and help shape the product.
             </p>
           </div>
 
@@ -39,7 +39,7 @@ function CommunityPage() {
               { icon: Users, title: "Meet other creators", desc: "Connect with people growing Discord communities just like yours." },
               { icon: Mic, title: "Voice hangouts", desc: "Jump into casual voice channels, AMAs, and feedback sessions." },
               { icon: Calendar, title: "Launch events", desc: "Get early access to new features and celebrate member milestones." },
-              { icon: Sparkles, title: "Shape Solly", desc: "Vote on feature requests and suggest what we build next." },
+              { icon: Sparkles, title: "Shape DisMembership", desc: "Vote on feature requests and suggest what we build next." },
             ].map((item) => (
               <div key={item.title} className="card-surface rounded-2xl p-6 text-left">
                 <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary/15 text-primary">
@@ -54,7 +54,7 @@ function CommunityPage() {
           <div className="mt-16 rounded-3xl border border-border bg-surface/80 p-8 sm:p-12">
             <h2 className="text-2xl font-bold text-gradient sm:text-3xl">Ready to join?</h2>
             <p className="mx-auto mt-4 max-w-lg text-muted-foreground">
-              Click the button below to jump into the Solly Discord server. Everyone is welcome.
+              Click the button below to jump into the DisMembership Discord server. Everyone is welcome.
             </p>
             <a
               href="https://discord.gg/sSDKhrN9x"
@@ -76,7 +76,7 @@ function CommunityPage() {
       </section>
 
       <footer className="border-t border-border/60 py-8 text-center text-sm text-muted-foreground">
-        Solly · Memberships for Discord communities
+        DisMembership · Memberships for Discord communities
       </footer>
     </div>
   );

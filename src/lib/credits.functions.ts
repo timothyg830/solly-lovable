@@ -5,8 +5,8 @@ export type PlanKey = "free" | "stripe_1000" | "stripe_5000";
 
 export const PLANS: Record<PlanKey, { label: string; dailyCredits: number; priceCents: number }> = {
   free: { label: "Free", dailyCredits: 5, priceCents: 0 },
-  stripe_1000: { label: "Solly Stripe 1000", dailyCredits: 1000, priceCents: 1900 },
-  stripe_5000: { label: "Solly Stripe 5000", dailyCredits: 5000, priceCents: 4900 },
+  stripe_1000: { label: "DisMembership Stripe 1000", dailyCredits: 1000, priceCents: 1900 },
+  stripe_5000: { label: "DisMembership Stripe 5000", dailyCredits: 5000, priceCents: 4900 },
 };
 
 export type CreditAccount = {
@@ -116,7 +116,7 @@ export const spendCredits = createServerFn({ method: "POST" })
     return { ok: true as const, credits: next };
   });
 
-/** Starts a Solly Stripe subscription checkout that returns to the dashboard. */
+/** Starts a DisMembership Stripe subscription checkout that returns to the dashboard. */
 export const createSollyStripeCheckout = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data: { plan: "stripe_1000" | "stripe_5000" }) => data)
@@ -142,8 +142,8 @@ export const createSollyStripeCheckout = createServerFn({ method: "POST" })
             unit_amount: config.priceCents,
             recurring: { interval: "month" },
             product_data: {
-              name: `Solly Stripe — ${config.dailyCredits.toLocaleString()} credits/day`,
-              description: "All Solly Stripe benefits: events & ticketing, DM support, analytics, rewards and more.",
+              name: `DisMembership Stripe — ${config.dailyCredits.toLocaleString()} credits/day`,
+              description: "All DisMembership Stripe benefits: events & ticketing, DM support, analytics, rewards and more.",
             },
           },
         },
@@ -157,7 +157,7 @@ export const createSollyStripeCheckout = createServerFn({ method: "POST" })
     return { url: session.url };
   });
 
-/** Confirms a completed Solly Stripe checkout and switches the caller onto that plan. */
+/** Confirms a completed DisMembership Stripe checkout and switches the caller onto that plan. */
 export const verifySollyStripeCheckout = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data: { sessionId: string }) => data)

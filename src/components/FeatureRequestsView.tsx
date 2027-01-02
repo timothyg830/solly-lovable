@@ -136,7 +136,7 @@ export function FeatureRequestsView({ userId }: { userId: string | undefined }) 
         <div>
           <h1 className="text-2xl font-bold">Feature requests</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Submit ideas and vote on what Solly should build next.
+            Submit ideas and vote on what DisMembership should build next.
           </p>
         </div>
       </div>

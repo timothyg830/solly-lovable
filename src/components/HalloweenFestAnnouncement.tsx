@@ -19,14 +19,14 @@ export function HalloweenFestAnnouncement({ enabled = true }: { enabled?: boolea
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(SOLLY_SHARE_URL);
-      toast.success("Solly link copied — share it with your friends!");
+      toast.success("DisMembership link copied — share it with your friends!");
     } catch { toast.error("Couldn’t copy the link. You can select it below."); }
   };
 
   const share = async () => {
     if (!navigator.share) { await copy(); return; }
     try {
-      await navigator.share({ title: "Halloween Fest — Solly", text: "Join me on Solly this Halloween Fest! Build a membership for your Discord community.", url: SOLLY_SHARE_URL });
+      await navigator.share({ title: "Halloween Fest — DisMembership", text: "Join me on DisMembership this Halloween Fest! Build a membership for your Discord community.", url: SOLLY_SHARE_URL });
     } catch (error) {
       if (!(error instanceof Error && error.name === "AbortError")) await copy();
     }
@@ -48,12 +48,12 @@ export function HalloweenFestAnnouncement({ enabled = true }: { enabled?: boolea
         <DialogHeader className="text-left">
           <p className="text-xs font-semibold uppercase tracking-widest text-fest">Until October 30, 2026</p>
           <DialogTitle className="text-3xl tracking-normal">Halloween Fest</DialogTitle>
-          <DialogDescription className="pt-2 text-base">Share Solly with your friends. Bring your Discord crew together and make something spooktacular.</DialogDescription>
+          <DialogDescription className="pt-2 text-base">Share DisMembership with your friends. Bring your Discord crew together and make something spooktacular.</DialogDescription>
         </DialogHeader>
         <p className="text-xs text-muted-foreground">Ends October 30 at 23:59 UTC.</p>
-        <input aria-label="Solly share link" readOnly value={SOLLY_SHARE_URL} onFocus={(event) => event.target.select()} className="w-full min-w-0 rounded-md border border-border bg-surface px-3 py-2 text-xs text-foreground" />
+        <input aria-label="DisMembership share link" readOnly value={SOLLY_SHARE_URL} onFocus={(event) => event.target.select()} className="w-full min-w-0 rounded-md border border-border bg-surface px-3 py-2 text-xs text-foreground" />
         <div className="flex flex-wrap gap-2">
-          <Button onClick={share} className="flex-1 bg-fest text-fest-foreground hover:bg-fest/90"><Share2 /> Share Solly</Button>
+          <Button onClick={share} className="flex-1 bg-fest text-fest-foreground hover:bg-fest/90"><Share2 /> Share DisMembership</Button>
           <Button variant="outline" onClick={copy}><Copy /> Copy link</Button>
         </div>
         <div className="flex flex-wrap justify-between gap-2">

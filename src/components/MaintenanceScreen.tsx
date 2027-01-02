@@ -10,11 +10,11 @@ export function MaintenanceScreen() {
           Maintenance mode
         </span>
         <div className="mt-6 overflow-hidden rounded-3xl bg-white shadow-2xl shadow-blue-900/50">
-          <img src={thunderVacation} alt="Thunder, Solly's mascot, relaxing on a beach chair" width={640} height={640} className="h-44 w-44 sm:h-80 sm:w-80" />
+          <img src={thunderVacation} alt="Thunder, DisMembership's mascot, relaxing on a beach chair" width={640} height={640} className="h-44 w-44 sm:h-80 sm:w-80" />
         </div>
         <h1 className="mt-8 text-3xl font-bold sm:text-4xl">Thunder is on a little vacation ⚡🌴</h1>
         <p className="mt-4 text-base text-blue-100/80">
-          Solly is in maintenance mode because we made a redesign color mistake. We're fixing the
+          DisMembership is in maintenance mode because we made a redesign color mistake. We're fixing the
           palette and tidying the new look. Your memberships, members and payouts are safe — nothing
           is lost.
         </p>

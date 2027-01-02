@@ -34,7 +34,7 @@ export const askThunder = createServerFn({ method: "POST" })
       members: (members ?? []).filter((x) => x.membership_id === m.id).length,
       tiers: (tiers ?? []).filter((t) => t.membership_id === m.id).map((t) => `${t.name} $${(t.price_cents / 100).toFixed(2)}`),
     }));
-    const instructions = `You are Thunder, the official lightning mascot of Solly, a Discord membership platform. You help creators plan, improve and manage their memberships: tiers, pricing, perks, launches, events, staff, payouts and growth. Be upbeat, concise and practical (short paragraphs or bullets). You cannot change anything yourself; tell users where in the Solly dashboard to do it. Their memberships: ${JSON.stringify(summary)}`;
+    const instructions = `You are Thunder, the official lightning mascot of DisMembership, a Discord membership platform. You help creators plan, improve and manage their memberships: tiers, pricing, perks, launches, events, staff, payouts and growth. Be upbeat, concise and practical (short paragraphs or bullets). You cannot change anything yourself; tell users where in the DisMembership dashboard to do it. Their memberships: ${JSON.stringify(summary)}`;
     try {
       const res = await generateResponse({
         model: "openai/gpt-6-astra",

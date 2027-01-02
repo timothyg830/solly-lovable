@@ -10,10 +10,10 @@ import { Plus, Trash2, Star } from "lucide-react";
 
 export const Route = createFileRoute("/new")({
   head: () => ({ meta: [
-    { title: "Create a membership — Solly" },
-    { name: "description", content: "Create your Discord membership with tiers, perks and a shareable Solly link." },
-    { property: "og:title", content: "Create a membership — Solly" },
-    { property: "og:description", content: "Create your Discord membership with tiers, perks and a shareable Solly link." },
+    { title: "Create a membership — DisMembership" },
+    { name: "description", content: "Create your Discord membership with tiers, perks and a shareable DisMembership link." },
+    { property: "og:title", content: "Create a membership — DisMembership" },
+    { property: "og:description", content: "Create your Discord membership with tiers, perks and a shareable DisMembership link." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -76,7 +76,7 @@ function NewMembership() {
     try {
       const spent = await spend({ data: { amount: 1, reason: "membership" } });
       if (!spent.ok) {
-        toast.error(`${spent.reason} Credits reset every day, or upgrade to Solly Stripe.`);
+        toast.error(`${spent.reason} Credits reset every day, or upgrade to DisMembership Stripe.`);
         setBusy(false);
         return;
       }
@@ -135,7 +135,7 @@ function NewMembership() {
                 <input required value={name} onChange={(e) => setName(e.target.value)} placeholder="Pixel Forge" className="mt-1 w-full rounded-xl border border-border bg-surface px-4 py-2.5 text-sm focus:border-primary focus:outline-none" />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Your Solly link</label>
+                <label className="text-xs font-medium text-muted-foreground">Your DisMembership link</label>
                 <div className="mt-1 flex items-center rounded-xl border border-border bg-surface focus-within:border-primary">
                   <span className="pl-4 pr-1 text-sm text-muted-foreground">solly.link/</span>
                   <input required value={slug} onChange={(e) => { setSlugTouched(true); setSlug(slugify(e.target.value)); }} placeholder="pixel-forge" className="flex-1 rounded-r-xl bg-transparent py-2.5 pr-4 text-sm outline-none" />
@@ -197,7 +197,7 @@ function NewMembership() {
           {/* Payouts */}
           <section className="card-surface rounded-2xl p-6">
             <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Payouts</h2>
-            <p className="mt-1 text-xs text-muted-foreground">Money from paid tiers goes straight to your own Stripe account — Solly never holds it. Add your Stripe account ID (starts with acct_) and your business name to enable paid tiers.</p>
+            <p className="mt-1 text-xs text-muted-foreground">Money from paid tiers goes straight to your own Stripe account — DisMembership never holds it. Add your Stripe account ID (starts with acct_) and your business name to enable paid tiers.</p>
             <div className="mt-4 space-y-3">
               <div>
                 <label className="text-xs font-medium text-muted-foreground">Stripe account ID</label>

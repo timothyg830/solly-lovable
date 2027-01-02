@@ -60,7 +60,7 @@ export function SupportInbox({
     await supabase.from("support_messages").insert({ thread_id: thread.id, user_id: userId, body: first.trim() });
     setBusy(false);
     setSubject(""); setFirst("");
-    toast.success("Sent — the Solly team replies here and by DM.");
+    toast.success("Sent — the DisMembership team replies here and by DM.");
     await loadThreads();
     setActive(thread.id);
   };
@@ -78,7 +78,7 @@ export function SupportInbox({
     <div className="space-y-6">
       {!isSubscriber && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-primary/40 bg-primary/10 p-4 text-sm">
-          <span className="inline-flex items-center gap-2"><Lock className="h-4 w-4 text-primary" /> Priority DM support is included with Solly Stripe.</span>
+          <span className="inline-flex items-center gap-2"><Lock className="h-4 w-4 text-primary" /> Priority DM support is included with DisMembership Stripe.</span>
           <button onClick={onUpgrade} className="btn-primary rounded-lg px-3 py-1.5 text-xs font-semibold">Unlock it</button>
         </div>
       )}
@@ -125,7 +125,7 @@ export function SupportInbox({
                 {messages.map((m) => (
                   <div key={m.id} className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm ${m.is_staff ? "bg-surface" : "ml-auto bg-primary/20"}`}>
                     {m.body}
-                    <div className="mt-1 text-[10px] text-muted-foreground">{m.is_staff ? "Solly team" : "You"} · {new Date(m.created_at).toLocaleTimeString()}</div>
+                    <div className="mt-1 text-[10px] text-muted-foreground">{m.is_staff ? "DisMembership team" : "You"} · {new Date(m.created_at).toLocaleTimeString()}</div>
                   </div>
                 ))}
               </div>

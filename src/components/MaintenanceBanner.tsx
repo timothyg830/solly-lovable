@@ -10,7 +10,7 @@ function BannerCard({ onDismiss }: { onDismiss: () => void }) {
       <div className="flex items-start gap-3">
         <img
           src={thunderVacation}
-          alt="Thunder, Solly's mascot, on a break"
+          alt="Thunder, DisMembership's mascot, on a break"
           width={48}
           height={48}
           className="h-12 w-12 shrink-0 rounded-xl bg-background object-cover"
@@ -20,7 +20,7 @@ function BannerCard({ onDismiss }: { onDismiss: () => void }) {
             Maintenance mode
           </span>
           <p className="mt-2 text-sm font-bold leading-snug text-card-foreground">
-            Solly is in maintenance mode — we made a redesign color mistake.
+            DisMembership is in maintenance mode — we made a redesign color mistake.
           </p>
           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
             We're putting the right blues back and tidying the new look. Your memberships,

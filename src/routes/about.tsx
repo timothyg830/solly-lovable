@@ -5,9 +5,9 @@ import foundersAsset from "@/assets/founders.jpg.asset.json";
 import { JOBS_CONTACT_EMAIL } from "@/lib/jobs";
 import { Mail, MessageCircle, Sparkles, Check } from "lucide-react";
 
-const title = "About Solly — founded by Timothy Gboluaje and Sochima Dike";
+const title = "About DisMembership — founded by Timothy Gboluaje and Sochima Dike";
 const description =
-  "Solly was founded by Timothy Gboluaje and Sochima Dike to turn Discord communities into real memberships. Our story, values, timeline and how we build.";
+  "DisMembership was founded by Timothy Gboluaje and Sochima Dike to turn Discord communities into real memberships. Our story, values, timeline and how we build.";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -27,20 +27,20 @@ const founders = [
   {
     name: "Timothy Gboluaje",
     role: "Co-founder · Product & engineering",
-    bio: "Timothy runs the product. He was handing out roles by hand in his own Discord server, one member at a time, and got tired of it — so he built the first version of Solly to do it for him. He writes most of the code, answers most of the emails, and ships releases weekly.",
+    bio: "Timothy runs the product. He was handing out roles by hand in his own Discord server, one member at a time, and got tired of it — so he built the first version of DisMembership to do it for him. He writes most of the code, answers most of the emails, and ships releases weekly.",
     doing: ["Membership pages and tiers", "Stripe payouts and checkout", "Every reply to timgboluaje@gmail.com"],
   },
   {
     name: "Sochima Dike",
     role: "Co-founder · Community & design",
-    bio: "Sochima looks after the people side. He spends his days inside community servers, watching how members actually behave, and turns that into the way Solly looks and feels — the onboarding, the perks, the wording on every button.",
-    doing: ["Community and the Solly Discord", "Design, layout and copy", "Creator interviews and feedback"],
+    bio: "Sochima looks after the people side. He spends his days inside community servers, watching how members actually behave, and turns that into the way DisMembership looks and feels — the onboarding, the perks, the wording on every button.",
+    doing: ["Community and the DisMembership Discord", "Design, layout and copy", "Creator interviews and feedback"],
   },
 ];
 
 const values = [
-  { title: "Communities first, payments second", body: "Solly is not a payment tool with a Discord feature bolted on. Everything starts with what a community actually needs, then we work out how the money should move." },
-  { title: "Free should be genuinely useful", body: "A free membership on Solly is not a demo. Tiers, perks, a public page, a shareable link and the directory all work without a card." },
+  { title: "Communities first, payments second", body: "DisMembership is not a payment tool with a Discord feature bolted on. Everything starts with what a community actually needs, then we work out how the money should move." },
+  { title: "Free should be genuinely useful", body: "A free membership on DisMembership is not a demo. Tiers, perks, a public page, a shareable link and the directory all work without a card." },
   { title: "No dark patterns", body: "No fake urgency, no hidden fees, no locking your members behind a wall you cannot open. If you leave, your members are still yours." },
   { title: "Ship in days, not quarters", body: "We release weekly. A good suggestion in the Discord on Monday is often live by Friday." },
   { title: "Say it in plain words", body: "No jargon in the product, the emails or the docs. If a sentence needs explaining, we rewrite it." },
@@ -52,8 +52,8 @@ const timeline = [
   { when: "First build", what: "A weekend prototype: one page, three tiers, one link to paste in a server. Friends start using it the same week." },
   { when: "Sochima joins", what: "The product gets a real design language, an onboarding flow and a Discord community around it." },
   { when: "Payments", what: "Real Stripe checkout arrives, with money going straight to the creator's own Stripe account instead of ours." },
-  { when: "Beyond memberships", what: "Fundraisers, the public discovery directory, the feature request hub, and Solly for Schools." },
-  { when: "Public release", what: "Where we are now — Solly is fully launched, open to everyone, still small, still reading every message." },
+  { when: "Beyond memberships", what: "Fundraisers, the public discovery directory, the feature request hub, and DisMembership for Schools." },
+  { when: "Public release", what: "Where we are now — DisMembership is fully launched, open to everyone, still small, still reading every message." },
 ];
 
 const numbers = [
@@ -64,11 +64,11 @@ const numbers = [
 ];
 
 const faqs = [
-  { q: "Is Solly a company or a side project?", a: "It is a real product with a real roadmap, built by a small founding team. We are deliberately small so that the people building Solly are the same people you talk to." },
-  { q: "Who owns the members and the money?", a: "You do. Members join your Discord server, and paid tiers pay into your own connected Stripe account — Solly never sits between you and your community." },
+  { q: "Is DisMembership a company or a side project?", a: "It is a real product with a real roadmap, built by a small founding team. We are deliberately small so that the people building DisMembership are the same people you talk to." },
+  { q: "Who owns the members and the money?", a: "You do. Members join your Discord server, and paid tiers pay into your own connected Stripe account — DisMembership never sits between you and your community." },
   { q: "Why Discord?", a: "Because that is where communities already live. We would rather make the place people already love work better than ask them to move." },
-  { q: "Is Solly fully launched?", a: "Yes — Solly is a public release. Everything on the site works and is safe to use with real members and real money, and we keep shipping improvements every week." },
-  { q: "How do I reach the founders?", a: "Email timgboluaje@gmail.com or join the Solly Discord and say hi in the general channel. Both reach us directly." },
+  { q: "Is DisMembership fully launched?", a: "Yes — DisMembership is a public release. Everything on the site works and is safe to use with real members and real money, and we keep shipping improvements every week." },
+  { q: "How do I reach the founders?", a: "Email timgboluaje@gmail.com or join the DisMembership Discord and say hi in the general channel. Both reach us directly." },
 ];
 
 export function AboutPage() {
@@ -79,13 +79,13 @@ export function AboutPage() {
         <header className="relative overflow-hidden rounded-3xl card-surface p-8 sm:p-12">
           <div className="pointer-events-none absolute inset-0 -z-10 bg-[var(--gradient-mesh)] opacity-25 blur-2xl" />
           <div className="inline-flex items-center gap-2 rounded-full glass px-3 py-1.5 text-xs font-medium text-muted-foreground">
-            <Sparkles className="h-3 w-3 text-primary" /> About Solly
+            <Sparkles className="h-3 w-3 text-primary" /> About DisMembership
           </div>
           <h1 className="mt-4 max-w-3xl text-4xl font-black tracking-tight text-gradient sm:text-5xl">
             Two friends, one Discord server, and a very annoying job to automate.
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-            Solly was founded by <strong className="text-foreground">Timothy Gboluaje</strong> and{" "}
+            DisMembership was founded by <strong className="text-foreground">Timothy Gboluaje</strong> and{" "}
             <strong className="text-foreground">Sochima Dike</strong>. It started because handing out roles and keeping
             track of supporters by hand is miserable — and because the communities doing it deserved better tools than a
             pinned message and a spreadsheet.
@@ -97,12 +97,12 @@ export function AboutPage() {
           <figure className="overflow-hidden rounded-3xl border border-border">
             <img
               src={foundersAsset.url}
-              alt="Solly founders Timothy Gboluaje and Sochima Dike together"
+              alt="DisMembership founders Timothy Gboluaje and Sochima Dike together"
               className="h-full w-full object-cover"
               loading="lazy"
             />
             <figcaption className="border-t border-border bg-surface/70 px-5 py-3 text-xs text-muted-foreground">
-              Timothy Gboluaje (left) and Sochima Dike (right) — the founders of Solly.
+              Timothy Gboluaje (left) and Sochima Dike (right) — the founders of DisMembership.
             </figcaption>
           </figure>
           <div className="card-surface rounded-3xl p-7">
@@ -113,7 +113,7 @@ export function AboutPage() {
               your evening checking DMs against a list of names.
             </p>
             <p className="mt-3 text-sm text-muted-foreground">
-              Solly does that part for you. You describe your tiers and perks once, Solly gives you one link, you paste
+              DisMembership does that part for you. You describe your tiers and perks once, DisMembership gives you one link, you paste
               it in your server, and everything after that — joins, payments, roles, records — happens on its own.
             </p>
             <p className="mt-3 text-sm text-muted-foreground">
@@ -170,7 +170,7 @@ export function AboutPage() {
 
         {/* Timeline */}
         <section className="mt-14">
-          <h2 className="text-2xl font-bold">How Solly got here</h2>
+          <h2 className="text-2xl font-bold">How DisMembership got here</h2>
           <ol className="mt-6 space-y-4 border-l border-border pl-6">
             {timeline.map((t) => (
               <li key={t.when} className="relative">
@@ -204,7 +204,7 @@ export function AboutPage() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
-              href={`mailto:${JOBS_CONTACT_EMAIL}?subject=${encodeURIComponent("Hello Solly")}`}
+              href={`mailto:${JOBS_CONTACT_EMAIL}?subject=${encodeURIComponent("Hello DisMembership")}`}
               className="btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold"
             >
               <Mail className="h-4 w-4" /> {JOBS_CONTACT_EMAIL}
@@ -213,7 +213,7 @@ export function AboutPage() {
               to="/community"
               className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-2.5 text-sm font-semibold hover:bg-muted"
             >
-              <MessageCircle className="h-4 w-4" /> Join the Solly Discord
+              <MessageCircle className="h-4 w-4" /> Join the DisMembership Discord
             </Link>
             <Link
               to="/jobs"

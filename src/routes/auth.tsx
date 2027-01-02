@@ -8,10 +8,10 @@ import { HalloweenFestAnnouncement } from "@/components/HalloweenFestAnnouncemen
 
 export const Route = createFileRoute("/auth")({
   head: () => ({ meta: [
-    { title: "Sign in — Solly" },
-    { name: "description", content: "Sign in to Solly to create and manage Discord memberships." },
-    { property: "og:title", content: "Sign in — Solly" },
-    { property: "og:description", content: "Sign in to Solly to create and manage Discord memberships." },
+    { title: "Sign in — DisMembership" },
+    { name: "description", content: "Sign in to DisMembership to create and manage Discord memberships." },
+    { property: "og:title", content: "Sign in — DisMembership" },
+    { property: "og:description", content: "Sign in to DisMembership to create and manage Discord memberships." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -49,7 +49,7 @@ function AuthPage() {
           options: { emailRedirectTo: window.location.origin + "/onboarding" },
         });
         if (error) throw error;
-        toast.success("Welcome to Solly!");
+        toast.success("Welcome to DisMembership!");
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
@@ -69,7 +69,7 @@ function AuthPage() {
       <div className="flex flex-1 items-center justify-center px-6 pb-16">
         <div className="w-full max-w-md animate-fade-up">
           <div className="card-surface rounded-3xl p-8 shadow-[var(--shadow-elegant)]">
-            <h1 className="text-2xl font-bold">{mode === "signin" ? "Welcome back" : "Create your Solly"}</h1>
+            <h1 className="text-2xl font-bold">{mode === "signin" ? "Welcome back" : "Create your DisMembership"}</h1>
             <p className="mt-1 text-sm text-muted-foreground">
               {mode === "signin" ? "Sign in to manage your memberships." : "Launch a membership for your Discord in minutes."}
             </p>
@@ -97,7 +97,7 @@ function AuthPage() {
             </form>
 
             <p className="mt-4 text-center text-sm text-muted-foreground">
-              {mode === "signin" ? "New to Solly?" : "Already have an account?"}{" "}
+              {mode === "signin" ? "New to DisMembership?" : "Already have an account?"}{" "}
               <button className="font-medium text-primary hover:underline" onClick={() => setMode(mode === "signin" ? "signup" : "signin")}>
                 {mode === "signin" ? "Create one" : "Sign in"}
               </button>

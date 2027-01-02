@@ -4,10 +4,10 @@ const jobsUrl = "https://teal-jar-431.notion.site/693e13d47caa432d849031704dd64a
 
 export const Route = createFileRoute("/jobs")({
   head: () => ({ meta: [
-    { title: "Open jobs — Solly" },
-    { name: "description", content: "Browse current Solly opportunities and application details on our Notion jobs board." },
-    { property: "og:title", content: "Open jobs — Solly" },
-    { property: "og:description", content: "Browse current Solly opportunities and application details on our Notion jobs board." },
+    { title: "Open jobs — DisMembership" },
+    { name: "description", content: "Browse current DisMembership opportunities and application details on our Notion jobs board." },
+    { property: "og:title", content: "Open jobs — DisMembership" },
+    { property: "og:description", content: "Browse current DisMembership opportunities and application details on our Notion jobs board." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),

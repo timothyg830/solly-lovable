@@ -8,12 +8,12 @@ import workspaceAsset from "@/assets/solly-startup-workspace.png.asset.json";
 
 const DEFAULT_INCLUDED = [
   { title: "Unlimited tiers and perks", body: "Build as many tiers as your community needs, each with its own price, perks and description." },
-  { title: "Your own membership page", body: "A public page at your own Solly link, with your name, tagline, tiers and Discord server details." },
+  { title: "Your own membership page", body: "A public page at your own DisMembership link, with your name, tagline, tiers and Discord server details." },
   { title: "One link to paste anywhere", body: "Drop it in your server, your bio, a pinned message or a stream overlay — it works the same everywhere." },
   { title: "Real Stripe checkout", body: "Card payments that pay into your own connected Stripe account, not ours. Free tiers stay free forever." },
   { title: "Member records", body: "See who joined, which tier they picked and when — exportable, and only visible to you." },
   { title: "Launch and end dates", body: "Schedule a launch with a live countdown, or set an end date for a limited-run membership." },
-  { title: "Discovery directory", body: "Get listed in the public Solly directory so people who aren't in your server can still find and support you." },
+  { title: "Discovery directory", body: "Get listed in the public DisMembership directory so people who aren't in your server can still find and support you." },
   { title: "Fundraisers", body: "Run a goal-based fundraiser with reward tiers, Kickstarter-style, alongside your memberships." },
   { title: "Bots and app marketplace", body: "One-click Discord bots plus real integrations for payouts, automation, calendars and docs." },
   { title: "Feature request hub", body: "Submit ideas and vote — under review, in progress and shipped are all visible to everyone." },
@@ -27,7 +27,7 @@ export function MarketingPage({ page }: { page: SitePage }) {
       <Nav />
       <main className="mx-auto max-w-5xl px-6 pt-16 pb-24">
         {page.slug === "careers" && (
-          <img src={workspaceAsset.url} alt="Solly startup team collaborating in a workspace" width={1152} height={768} fetchPriority="high" className="mb-8 aspect-[3/2] w-full rounded-lg object-cover" />
+          <img src={workspaceAsset.url} alt="DisMembership startup team collaborating in a workspace" width={1152} height={768} fetchPriority="high" className="mb-8 aspect-[3/2] w-full rounded-lg object-cover" />
         )}
         {/* Header */}
         <header className="relative overflow-hidden rounded-3xl card-surface p-8 sm:p-12">
@@ -90,7 +90,7 @@ export function MarketingPage({ page }: { page: SitePage }) {
         <section className="mt-12">
           <h2 className="text-2xl font-bold">{page.slug === "careers" ? "Where you can contribute" : "What's included"}</h2>
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-            {page.slug === "careers" ? "Explore current openings and role requirements on our jobs board." : "Everything below is part of Solly today — no add-ons, no per-seat pricing, and nothing that switches off when your community grows."}
+            {page.slug === "careers" ? "Explore current openings and role requirements on our jobs board." : "Everything below is part of DisMembership today — no add-ons, no per-seat pricing, and nothing that switches off when your community grows."}
           </p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {(page.included ?? DEFAULT_INCLUDED).map((item) => (
@@ -133,7 +133,7 @@ export function MarketingPage({ page }: { page: SitePage }) {
         <section className="mt-12 card-surface rounded-3xl p-8">
           <h2 className="text-xl font-bold">Talk to a person, not a support queue</h2>
           <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
-            Solly is still a small team, so the same people building it are the ones who answer you. Tell us
+            DisMembership is still a small team, so the same people building it are the ones who answer you. Tell us
             what your community needs and it can be in a release the same week.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">

@@ -8,9 +8,9 @@ export const Route = createFileRoute("/discover")({
   component: Discover,
   head: () => ({
     meta: [
-      { title: "Discover communities & fundraisers — Solly" },
-      { name: "description", content: "Browse Discord memberships and fundraisers on Solly. Support creators you love — no membership required to explore or back a campaign." },
-      { property: "og:title", content: "Discover on Solly" },
+      { title: "Discover communities & fundraisers — DisMembership" },
+      { name: "description", content: "Browse Discord memberships and fundraisers on DisMembership. Support creators you love — no membership required to explore or back a campaign." },
+      { property: "og:title", content: "Discover on DisMembership" },
       { property: "og:description", content: "A public directory of Discord memberships and Kickstarter-style fundraisers you can support." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -79,7 +79,7 @@ function Discover() {
           </div>
           <h1 className="mt-5 text-4xl font-black text-gradient sm:text-5xl">Find something worth supporting</h1>
           <p className="mx-auto mt-3 max-w-xl text-sm text-muted-foreground">
-            You don't have to be a member of anything. Browse every public community and fundraiser on Solly and back the ones you love.
+            You don't have to be a member of anything. Browse every public community and fundraiser on DisMembership and back the ones you love.
           </p>
         </div>
 

@@ -10,9 +10,9 @@ export const Route = createFileRoute("/fundraisers/new")({
   component: NewFundraiser,
   head: () => ({
     meta: [
-      { title: "Start a fundraiser — Solly" },
-      { name: "description", content: "Launch a goal-based fundraiser on Solly with reward tiers, a deadline and Stripe payouts to your connected business account." },
-      { property: "og:title", content: "Start a fundraiser on Solly" },
+      { title: "Start a fundraiser — DisMembership" },
+      { name: "description", content: "Launch a goal-based fundraiser on DisMembership with reward tiers, a deadline and Stripe payouts to your connected business account." },
+      { property: "og:title", content: "Start a fundraiser on DisMembership" },
       { property: "og:description", content: "Set a goal, add rewards, connect Stripe, and let anyone back your project." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -137,7 +137,7 @@ function NewFundraiser() {
                 <input required value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Pixel Forge: Season 2" className={input} />
               </div>
               <div>
-                <label className="text-xs font-medium text-muted-foreground">Your Solly link</label>
+                <label className="text-xs font-medium text-muted-foreground">Your DisMembership link</label>
                 <div className="mt-1 flex items-center rounded-xl border border-border bg-surface focus-within:border-primary">
                   <span className="pl-4 pr-1 text-sm text-muted-foreground">solly.link/f/</span>
                   <input required value={slug} onChange={(e) => { setSlugTouched(true); setSlug(slugify(e.target.value)); }} placeholder="pixel-forge-s2" className="flex-1 rounded-r-xl bg-transparent py-2.5 pr-4 text-sm outline-none" />

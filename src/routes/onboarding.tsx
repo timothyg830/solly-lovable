@@ -10,10 +10,10 @@ export const Route = createFileRoute("/onboarding")({
   component: Onboarding,
   head: () => ({
     meta: [
-      { title: "Set up your Solly profile" },
-      { name: "description", content: "Pick an avatar, choose your creator name and finish setting up your Solly account before launching a membership." },
-      { property: "og:title", content: "Set up your Solly profile" },
-      { property: "og:description", content: "Pick an avatar and creator name to finish setting up Solly." },
+      { title: "Set up your DisMembership profile" },
+      { name: "description", content: "Pick an avatar, choose your creator name and finish setting up your DisMembership account before launching a membership." },
+      { property: "og:title", content: "Set up your DisMembership profile" },
+      { property: "og:description", content: "Pick an avatar and creator name to finish setting up DisMembership." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -82,7 +82,7 @@ function Onboarding() {
       toast.error(error.message.includes("duplicate") ? "That username is taken" : error.message);
       return;
     }
-    toast.success("You're all set — welcome to Solly!");
+    toast.success("You're all set — welcome to DisMembership!");
     navigate({ to: "/dashboard" });
   };
 
@@ -165,7 +165,7 @@ function Onboarding() {
             {step === 2 && (
               <div>
                 <h1 className="text-2xl font-bold">What should fans call you?</h1>
-                <p className="mt-1 text-sm text-muted-foreground">Your username is your public handle on Solly.</p>
+                <p className="mt-1 text-sm text-muted-foreground">Your username is your public handle on DisMembership.</p>
                 <div className="mt-6 space-y-3">
                   <div>
                     <label className="text-xs font-medium text-muted-foreground">Username</label>
@@ -202,7 +202,7 @@ function Onboarding() {
                 <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
                   <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 text-primary" /> Create a membership with tiers and perks</li>
                   <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 text-primary" /> Connect your Stripe account so payments land in your bank</li>
-                  <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 text-primary" /> Paste your Solly link in your Discord server</li>
+                  <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 text-primary" /> Paste your DisMembership link in your Discord server</li>
                 </ul>
                 <div className="mt-6 flex gap-3">
                   <button onClick={() => setStep(2)} className="rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-medium hover:bg-muted">Back</button>

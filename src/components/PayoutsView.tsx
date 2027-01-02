@@ -84,7 +84,7 @@ export function PayoutsView({ memberships }: { memberships: Membership[] }) {
       <div>
         <h1 className="text-2xl font-bold">Payouts</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Connect your own Stripe account so members&apos; card payments land straight in your bank account. Solly
+          Connect your own Stripe account so members&apos; card payments land straight in your bank account. DisMembership
           never holds your money.
         </p>
       </div>

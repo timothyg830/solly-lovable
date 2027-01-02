@@ -39,10 +39,10 @@ import {
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({ meta: [
-    { title: "Creator dashboard — Solly" },
-    { name: "description", content: "Manage your Solly memberships, staff, plans and payouts." },
-    { property: "og:title", content: "Creator dashboard — Solly" },
-    { property: "og:description", content: "Manage your Solly memberships, staff, plans and payouts." },
+    { title: "Creator dashboard — DisMembership" },
+    { name: "description", content: "Manage your DisMembership memberships, staff, plans and payouts." },
+    { property: "og:title", content: "Creator dashboard — DisMembership" },
+    { property: "og:description", content: "Manage your DisMembership memberships, staff, plans and payouts." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -66,7 +66,7 @@ const NAV: { key: ViewKey; label: string; icon: React.ComponentType<{ className?
   { key: "planning", label: "Plan membership", icon: Calendar, group: "manage", badge: "New" },
   { key: "payouts", label: "Payouts", icon: Wallet, group: "manage" },
   { key: "members", label: "Members", icon: Users, group: "manage" },
-  { key: "bots", label: "Solly Bot", icon: Bot, group: "manage" },
+  { key: "bots", label: "DisMembership Bot", icon: Bot, group: "manage" },
   { key: "apps", label: "App marketplace", icon: Blocks, group: "manage" },
   { key: "analytics", label: "Analytics", icon: BarChart3, group: "manage" },
   { key: "events", label: "Events & ticketing", icon: Calendar, group: "grow" },
@@ -76,7 +76,7 @@ const NAV: { key: ViewKey; label: string; icon: React.ComponentType<{ className?
   { key: "rewards", label: "Rewards", icon: Gift, group: "grow" },
   { key: "requests", label: "Feature requests", icon: Lightbulb, group: "grow" },
   { key: "support", label: "DM support", icon: LifeBuoy, group: "account" },
-  { key: "billing", label: "Solly Stripe", icon: Crown, group: "account" },
+  { key: "billing", label: "DisMembership Stripe", icon: Crown, group: "account" },
 ];
 
 function DashboardShell() {
@@ -90,7 +90,7 @@ function DashboardShell() {
     if (!loading && !user) navigate({ to: "/auth" });
   }, [user, loading, navigate]);
 
-  // Coming back from a Solly Stripe subscription checkout.
+  // Coming back from a DisMembership Stripe subscription checkout.
   useEffect(() => {
     if (!user) return;
     const params = new URLSearchParams(window.location.search);
@@ -159,7 +159,7 @@ function CreditChip({ account, loading, onClick }: { account: CreditAccount | nu
   return (
     <Button variant="outline" size="sm"
       onClick={onClick}
-      title="Credits reset every day. Solly Stripe raises your daily allowance."
+      title="Credits reset every day. DisMembership Stripe raises your daily allowance."
       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
         empty ? "border-destructive/50 bg-destructive/10 text-destructive" : "border-border bg-surface hover:bg-muted"
       }`}
@@ -229,7 +229,7 @@ function DashSidebar({ view, setView, account }: { view: ViewKey; setView: (v: V
           </div>
           {!account?.isSubscriber && (
             <Button size="sm" onClick={() => setView("billing")} className="mt-3 w-full">
-              <Sparkles className="mr-1 inline h-3.5 w-3.5" /> Get Solly Stripe
+              <Sparkles className="mr-1 inline h-3.5 w-3.5" /> Get DisMembership Stripe
             </Button>
           )}
         </div>
@@ -338,9 +338,9 @@ function Dashboard({
               <p className="mt-3 text-2xl font-semibold tabular-nums">{account?.credits.toLocaleString() ?? "…"}<span className="ml-2 text-sm font-normal text-muted-foreground">/ {account?.dailyAllowance.toLocaleString() ?? "…"}</span></p>
               <progress className="credit-meter mt-3 h-1.5 w-full" max={account?.dailyAllowance ?? 1} value={account?.credits ?? 0} />
               <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Resets daily at midnight UTC.</p>
-              <Button variant="link" className="mt-2 h-auto p-0 text-xs" onClick={() => setView("billing")}>{isSubscriber ? "Manage your plan" : "Explore Solly Stripe"}<ArrowRight /></Button>
+              <Button variant="link" className="mt-2 h-auto p-0 text-xs" onClick={() => setView("billing")}>{isSubscriber ? "Manage your plan" : "Explore DisMembership Stripe"}<ArrowRight /></Button>
             </section>
-            <section className="border-t border-border pt-5"><Bot className="h-5 w-5 text-accent" /><h2 className="mt-3 text-sm font-semibold">Meet your server's sidekick.</h2><p className="mt-2 text-xs leading-relaxed text-muted-foreground">Bring Solly Bot into your Discord community.</p><Button variant="outline" size="sm" className="mt-4" onClick={() => setView("bots")}>Solly Bot <ArrowRight /></Button></section>
+            <section className="border-t border-border pt-5"><Bot className="h-5 w-5 text-accent" /><h2 className="mt-3 text-sm font-semibold">Meet your server's sidekick.</h2><p className="mt-2 text-xs leading-relaxed text-muted-foreground">Bring DisMembership Bot into your Discord community.</p><Button variant="outline" size="sm" className="mt-4" onClick={() => setView("bots")}>DisMembership Bot <ArrowRight /></Button></section>
           </aside>
         </div>
       </div>
@@ -367,7 +367,7 @@ function Dashboard({
   if (view === "support") {
     return (
       <div>
-        <PageHeader icon={LifeBuoy} title="DM support" desc="Message the Solly team directly — real replies from the people who build it." />
+        <PageHeader icon={LifeBuoy} title="DM support" desc="Message the DisMembership team directly — real replies from the people who build it." />
         <div className="mt-8">
           <SupportInbox userId={user?.id} isSubscriber={isSubscriber} onUpgrade={() => setView("billing")} />
         </div>
@@ -402,7 +402,7 @@ const NAV_DESC: Record<ViewKey, string> = {
   branding: "Colors, banners and logo",
   discovery: "Get listed in the directory",
   events: "Ticketed events for members",
-  support: "Talk to the Solly team",
+  support: "Talk to the DisMembership team",
   rewards: "Drops and loyalty points",
   requests: "Vote on what ships next",
   billing: "Plans, credits and billing",
@@ -443,7 +443,7 @@ function PageHeader({ icon: Icon, title, desc }: { icon: React.ComponentType<{ c
 function MembersView({ memberships, counts }: { memberships: Membership[]; counts: Record<string, number> }) {
   return (
     <div>
-      <PageHeader icon={Users} title="Members" desc="Everyone who joined your Solly memberships." />
+      <PageHeader icon={Users} title="Members" desc="Everyone who joined your DisMembership memberships." />
       <div className="mt-8 card-surface rounded-2xl">
         {memberships.length === 0 ? (
           <div className="p-8 text-center text-sm text-muted-foreground">No memberships yet. Create one to start collecting members.</div>
@@ -468,11 +468,11 @@ function MembersView({ memberships, counts }: { memberships: Membership[]; count
   );
 }
 
-// Real, publicly-installable Discord bots + Solly's own bot invite.
+// Real, publicly-installable Discord bots + DisMembership's own bot invite.
 const BOT_CATALOG = [
   {
     key: "solly",
-    name: "Solly Bot",
+    name: "DisMembership Bot",
     desc: "Sync paid tiers to Discord roles, welcome DMs and gated channels.",
     invite: (_state: string) =>
       "https://discord.com/oauth2/authorize?client_id=1529863335825113158",
@@ -522,7 +522,7 @@ function BotsView({ memberships }: { memberships: Membership[] }) {
 
   return (
     <div>
-      <PageHeader icon={Bot} title="Solly Bots" desc="One-click Discord bots wired to your Solly memberships." />
+      <PageHeader icon={Bot} title="DisMembership Bots" desc="One-click Discord bots wired to your DisMembership memberships." />
 
       {memberships.length === 0 ? (
         <div className="card-surface mt-8 rounded-2xl p-8 text-center text-sm text-muted-foreground">
@@ -582,7 +582,7 @@ function AppsView({ memberships }: { memberships: Membership[] }) {
   };
   return (
     <div>
-      <PageHeader icon={Blocks} title="App marketplace" desc="Real integrations wired into your Solly memberships." />
+      <PageHeader icon={Blocks} title="App marketplace" desc="Real integrations wired into your DisMembership memberships." />
       {memberships.length > 0 && (
         <div className="mt-6 rounded-xl border border-border bg-surface/50 px-4 py-2 text-xs text-muted-foreground">
           Installing into <span className="font-semibold text-foreground">{memberships.length}</span> membership{memberships.length === 1 ? "" : "s"}.
@@ -622,7 +622,7 @@ function AnalyticsView({ totalMembers, memberships, isSubscriber, onUpgrade }: {
       {!isSubscriber && (
         <div className="card-surface mt-6 rounded-2xl p-8 text-center text-sm text-muted-foreground">
           Revenue and churn reports unlock with{" "}
-          <button className="font-semibold text-primary hover:underline" onClick={onUpgrade}>Solly Stripe</button>.
+          <button className="font-semibold text-primary hover:underline" onClick={onUpgrade}>DisMembership Stripe</button>.
         </div>
       )}
     </div>
@@ -652,7 +652,7 @@ function BrandingView() {
   const [color, setColor] = useState("#5865F2");
   return (
     <div>
-      <PageHeader icon={Palette} title="Branding" desc="Match Solly to your brand — colors, banners and logo." />
+      <PageHeader icon={Palette} title="Branding" desc="Match DisMembership to your brand — colors, banners and logo." />
       <div className="card-surface mt-8 grid gap-6 rounded-2xl p-6 sm:grid-cols-2">
         <div>
           <label className="text-xs font-semibold uppercase text-muted-foreground">Accent color</label>
@@ -676,12 +676,12 @@ function BrandingView() {
 function DiscoveryView() {
   return (
     <div>
-      <PageHeader icon={Megaphone} title="Discovery boost" desc="Get featured in the Solly directory." />
+      <PageHeader icon={Megaphone} title="Discovery boost" desc="Get featured in the DisMembership directory." />
       <div className="card-surface mt-8 rounded-2xl p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="text-sm font-semibold">Directory listing</div>
-            <div className="text-xs text-muted-foreground">Show your memberships in Solly's public directory.</div>
+            <div className="text-xs text-muted-foreground">Show your memberships in DisMembership's public directory.</div>
           </div>
           <div className="flex gap-2">
             <Link to="/discover" className="rounded-lg border border-border px-3 py-1.5 text-xs font-medium hover:bg-muted">Open directory</Link>
@@ -716,7 +716,7 @@ function RewardsView() {
 
 const SOLLY_STRIPE_BENEFITS = [
   { icon: Users, text: "Unlimited members & tiers" },
-  { icon: Bot, text: "Solly Bot for Discord automation" },
+  { icon: Bot, text: "DisMembership Bot for Discord automation" },
   { icon: Blocks, text: "Full app marketplace access" },
   { icon: BarChart3, text: "Advanced analytics dashboard" },
   { icon: Palette, text: "Custom branding & domain" },
@@ -789,7 +789,7 @@ function BillingView({
                 </div>
                 <div className="mt-1 text-sm text-muted-foreground">{p.dailyCredits.toLocaleString()} credits every day</div>
                 <ul className="mt-4 space-y-1.5 text-xs text-muted-foreground">
-                  <li className="flex gap-2"><Check className="h-3.5 w-3.5 shrink-0 text-accent" /> All 13 Solly Stripe benefits</li>
+                  <li className="flex gap-2"><Check className="h-3.5 w-3.5 shrink-0 text-accent" /> All 13 DisMembership Stripe benefits</li>
                   <li className="flex gap-2"><Check className="h-3.5 w-3.5 shrink-0 text-accent" /> Events, ticketing and rewards</li>
                   <li className="flex gap-2"><Check className="h-3.5 w-3.5 shrink-0 text-accent" /> Priority DM support inbox</li>
                 </ul>

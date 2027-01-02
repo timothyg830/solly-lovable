@@ -29,8 +29,8 @@ export function AccountCovered(props: Props) {
       <button onClick={() => setOpen(true)} className="covered-teaser group relative w-full overflow-hidden rounded-3xl border border-primary/40 p-6 text-left">
         <div className="relative flex items-center justify-between gap-4">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary"><Sparkles className="h-4 w-4" /> Solly Account Covered</div>
-            <h3 className="mt-2 truncate text-2xl font-black"><span className="covered-shine">{props.name}</span>'s year on Solly</h3>
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary"><Sparkles className="h-4 w-4" /> DisMembership Account Covered</div>
+            <h3 className="mt-2 truncate text-2xl font-black"><span className="covered-shine">{props.name}</span>'s year on DisMembership</h3>
             <p className="mt-1 text-sm text-muted-foreground">{props.memberships} memberships · {rank.name} rank — tap to play your recap</p>
           </div>
           <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition group-hover:scale-110"><Play className="h-6 w-6" /></span>
@@ -58,7 +58,7 @@ function CoveredStory({ name, memberships, servers, members, onClose }: Props & 
   const sCount = useCount(members ?? servers, i === 2);
 
   return (
-    <div role="dialog" aria-label="Solly Account Covered" className="fixed inset-0 z-[100] flex items-center justify-center bg-background/90 backdrop-blur-md">
+    <div role="dialog" aria-label="DisMembership Account Covered" className="fixed inset-0 z-[100] flex items-center justify-center bg-background/90 backdrop-blur-md">
       <div className="covered-stage relative h-[min(92vh,760px)] w-[min(94vw,430px)] overflow-hidden rounded-[2rem] border border-primary/30 shadow-2xl">
         <div className="covered-blob covered-blob-a" /><div className="covered-blob covered-blob-b" /><div className="covered-blob covered-blob-c" />
         <div className="absolute inset-x-4 top-4 z-20 flex gap-1.5">
@@ -75,9 +75,9 @@ function CoveredStory({ name, memberships, servers, members, onClose }: Props & 
         <div key={i} className="relative z-0 flex h-full flex-col items-center justify-center px-8 text-center">
           {i === 0 && <>
             <Sparkles className="covered-pop h-14 w-14 text-primary" />
-            <p className="covered-rise mt-6 text-xs font-bold uppercase tracking-[0.3em] text-primary" style={{ animationDelay: ".2s" }}>Solly Account Covered</p>
+            <p className="covered-rise mt-6 text-xs font-bold uppercase tracking-[0.3em] text-primary" style={{ animationDelay: ".2s" }}>DisMembership Account Covered</p>
             <h2 className="covered-rise mt-3 text-4xl font-black leading-tight" style={{ animationDelay: ".45s" }}>Hey <span className="covered-shine">{name}</span>,</h2>
-            <p className="covered-rise mt-3 text-lg text-muted-foreground" style={{ animationDelay: ".7s" }}>let's look back at your year on Solly.</p>
+            <p className="covered-rise mt-3 text-lg text-muted-foreground" style={{ animationDelay: ".7s" }}>let's look back at your year on DisMembership.</p>
           </>}
           {i === 1 && <>
             <Layers className="covered-pop h-12 w-12 text-primary" />
@@ -92,7 +92,7 @@ function CoveredStory({ name, memberships, servers, members, onClose }: Props & 
             <p className="covered-rise mt-2 text-xl font-bold" style={{ animationDelay: ".5s" }}>{members === undefined ? `Discord server${servers === 1 ? "" : "s"}` : `member${members === 1 ? "" : "s"}`}</p>
           </>}
           {i === 3 && <>
-            <p className="covered-rise text-lg text-muted-foreground">Your Solly rank is</p>
+            <p className="covered-rise text-lg text-muted-foreground">Your DisMembership rank is</p>
             <div className="covered-spin mt-6 flex h-36 w-36 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_0_80px_var(--primary)]"><Trophy className="h-16 w-16" /></div>
             <h2 className="covered-pop mt-6 text-5xl font-black" style={{ animationDelay: ".6s" }}><span className="covered-shine">{rank.name}</span></h2>
             {rank.next !== null && <p className="covered-rise mt-3 text-sm text-muted-foreground" style={{ animationDelay: ".9s" }}>{rank.next - memberships} more membership{rank.next - memberships === 1 ? "" : "s"} to level up.</p>}

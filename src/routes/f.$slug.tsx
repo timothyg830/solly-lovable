@@ -11,10 +11,10 @@ export const Route = createFileRoute("/f/$slug")({
   component: FundraiserPage,
   head: ({ params }) => ({
     meta: [
-      { title: `${params.slug} — fundraiser on Solly` },
-      { name: "description", content: `Back the ${params.slug} fundraiser on Solly — pick a reward and help hit the goal.` },
-      { property: "og:title", content: `${params.slug} on Solly` },
-      { property: "og:description", content: "A goal-based fundraiser with rewards, powered by Solly." },
+      { title: `${params.slug} — fundraiser on DisMembership` },
+      { name: "description", content: `Back the ${params.slug} fundraiser on DisMembership — pick a reward and help hit the goal.` },
+      { property: "og:title", content: `${params.slug} on DisMembership` },
+      { property: "og:description", content: "A goal-based fundraiser with rewards, powered by DisMembership." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

@@ -10,7 +10,7 @@ export type SitePage = {
   bullets: string[];
   /** Extra plain-language detail shown below the highlights. */
   details?: string[];
-  /** "What's included" cards. Falls back to the shared Solly list. */
+  /** "What's included" cards. Falls back to the shared DisMembership list. */
   included?: { title: string; body: string }[];
   /** Optional "Good to know" question and answer pairs. */
   faqs?: { q: string; a: string }[];
@@ -21,18 +21,18 @@ export type SitePage = {
 export const sitePages: SitePage[] = [
   {
     slug: "schools",
-    nav: "Solly for Schools",
-    title: "Solly for Schools — memberships for school Discord servers",
+    nav: "DisMembership for Schools",
+    title: "DisMembership for Schools — memberships for school Discord servers",
     description:
       "Run your school's Discord server with verified student roles, club memberships, safe moderation defaults, and free plans for educators.",
-    eyebrow: "Solly for Schools",
+    eyebrow: "DisMembership for Schools",
     heading: "Memberships built for school servers.",
     intro:
-      "Clubs, class groups, robotics teams, and student councils run on Discord. Solly for Schools gives them verified roles, organised club tiers, and moderation defaults that are safe for students — free for verified educators.",
+      "Clubs, class groups, robotics teams, and student councils run on Discord. DisMembership for Schools gives them verified roles, organised club tiers, and moderation defaults that are safe for students — free for verified educators.",
     sections: [
       {
         title: "Verified student access",
-        body: "Gate your server behind a Solly link so only students who join through your school page get a role. Every member is tracked with the club they joined, so mods always know who belongs where.",
+        body: "Gate your server behind a DisMembership link so only students who join through your school page get a role. Every member is tracked with the club they joined, so mods always know who belongs where.",
       },
       {
         title: "Clubs as tiers",
@@ -59,15 +59,15 @@ export const sitePages: SitePage[] = [
   {
     slug: "creators",
     nav: "For creators",
-    title: "Solly for Creators — paid memberships for your community",
+    title: "DisMembership for Creators — paid memberships for your community",
     description: "Turn followers into members with tiers, perks, and one link you can paste anywhere.",
     eyebrow: "For creators",
     heading: "Your audience already shows up. Give them a home.",
     intro:
-      "Streamers, artists, and educators use Solly to package what they already do into tiers people are happy to pay for.",
+      "Streamers, artists, and educators use DisMembership to package what they already do into tiers people are happy to pay for.",
     sections: [
       { title: "Package your perks", body: "Bundle private channels, early access, and monthly calls into tiers that make sense at a glance." },
-      { title: "One link everywhere", body: "Paste your Solly link in your bio, stream overlay, and pinned server message." },
+      { title: "One link everywhere", body: "Paste your DisMembership link in your bio, stream overlay, and pinned server message." },
       { title: "Keep your people", body: "See who joined, which tier they picked, and how long they have been around." },
     ],
     bullets: ["Free to launch", "Real Stripe checkout", "Member CRM", "Custom slug"],
@@ -76,11 +76,11 @@ export const sitePages: SitePage[] = [
   {
     slug: "gaming",
     nav: "For gaming",
-    title: "Solly for gaming communities and guilds",
+    title: "DisMembership for gaming communities and guilds",
     description: "Memberships for guilds, clans, and gaming servers — roles, scrims, and supporter tiers.",
     eyebrow: "For gaming",
     heading: "Fund your guild without the spreadsheet.",
-    intro: "Clans, esports rosters, and modding communities use Solly to collect supporter dues and hand out roles automatically.",
+    intro: "Clans, esports rosters, and modding communities use DisMembership to collect supporter dues and hand out roles automatically.",
     sections: [
       { title: "Supporter roles", body: "Give backers a colour, a channel, and priority in scrims and events." },
       { title: "Season passes", body: "Run limited memberships with launch and end dates for each season or tournament." },
@@ -92,14 +92,14 @@ export const sitePages: SitePage[] = [
   {
     slug: "pricing",
     nav: "Pricing",
-    title: "Solly pricing — free to launch, upgrade when you earn",
-    description: "Start free with unlimited free tiers. Upgrade to Solly Stripe for paid memberships and payouts.",
+    title: "DisMembership pricing — free to launch, upgrade when you earn",
+    description: "Start free with unlimited free tiers. Upgrade to DisMembership Stripe for paid memberships and payouts.",
     eyebrow: "Pricing",
     heading: "Free to launch. Paid when it pays.",
     intro: "Every account can build a membership, share a link, and grow a roster for free. Payments unlock when you are ready.",
     sections: [
       { title: "Free", body: "Unlimited free tiers, one public page, member CRM, discovery listing, and feature requests." },
-      { title: "Solly Stripe", body: "Paid tiers with real Stripe checkout, payouts to your own account, fundraisers, and priority support." },
+      { title: "DisMembership Stripe", body: "Paid tiers with real Stripe checkout, payouts to your own account, fundraisers, and priority support." },
       { title: "No lock-in", body: "Your members and payouts belong to you. Cancel any time and your free tiers keep working." },
     ],
     bullets: ["No card to start", "Real Stripe checkout on paid plans", "Payouts to your own Stripe account", "Cancel any time"],
@@ -108,11 +108,11 @@ export const sitePages: SitePage[] = [
   {
     slug: "features",
     nav: "Features",
-    title: "Solly features — tiers, perks, links, and member tools",
-    description: "Everything Solly gives your Discord community: tiers, perks, private invites, analytics, and more.",
+    title: "DisMembership features — tiers, perks, links, and member tools",
+    description: "Everything DisMembership gives your Discord community: tiers, perks, private invites, analytics, and more.",
     eyebrow: "Features",
     heading: "Everything your membership needs.",
-    intro: "Solly is a full membership stack for community servers, not just a payment button.",
+    intro: "DisMembership is a full membership stack for community servers, not just a payment button.",
     sections: [
       { title: "Tiers and perks", body: "Unlimited tiers, stacked perks, popular-tier highlighting, and instant edits." },
       { title: "Private invites", body: "Your Discord invite is only revealed to members who actually joined." },
@@ -125,13 +125,13 @@ export const sitePages: SitePage[] = [
   {
     slug: "bots",
     nav: "Discord bots",
-    title: "Discord bots that work with Solly memberships",
-    description: "Install Solly Bot and popular Discord bots to automate roles, events, and invites for your members.",
+    title: "Discord bots that work with DisMembership memberships",
+    description: "Install DisMembership Bot and popular Discord bots to automate roles, events, and invites for your members.",
     eyebrow: "Bots",
     heading: "Automate roles and events.",
     intro: "Connect bots to your membership so tiers turn into roles and events run themselves.",
     sections: [
-      { title: "Solly Bot", body: "Syncs tiers to roles and welcomes new members in the channel of your choice." },
+      { title: "DisMembership Bot", body: "Syncs tiers to roles and welcomes new members in the channel of your choice." },
       { title: "Community favourites", body: "MEE6, Sesh, and InviteTracker install straight from your dashboard." },
       { title: "One install per membership", body: "Pick the membership a bot belongs to before you install it, so roles map correctly." },
     ],
@@ -141,14 +141,14 @@ export const sitePages: SitePage[] = [
   {
     slug: "apps",
     nav: "App marketplace",
-    title: "Solly app marketplace — integrations for your community",
-    description: "Connect Stripe payouts, Zapier, Notion, and more to your Solly membership.",
+    title: "DisMembership app marketplace — integrations for your community",
+    description: "Connect Stripe payouts, Zapier, Notion, and more to your DisMembership membership.",
     eyebrow: "Marketplace",
-    heading: "Plug Solly into your stack.",
+    heading: "Plug DisMembership into your stack.",
     intro: "The marketplace links your membership to the tools you already run your community on.",
     sections: [
       { title: "Payments", body: "Stripe payouts, invoices, and subscription management." },
-      { title: "Automation", body: "Zapier and webhooks for anything Solly does not do natively." },
+      { title: "Automation", body: "Zapier and webhooks for anything DisMembership does not do natively." },
       { title: "Docs and planning", body: "Notion and Google Calendar for member-facing schedules and resources." },
     ],
     bullets: ["Stripe payouts", "Zapier", "Notion", "Google Calendar"],
@@ -157,11 +157,11 @@ export const sitePages: SitePage[] = [
   {
     slug: "integrations",
     nav: "Integrations",
-    title: "Solly integrations — Discord, Stripe, and more",
-    description: "How Solly connects to Discord, Stripe, and the rest of your community tooling.",
+    title: "DisMembership integrations — Discord, Stripe, and more",
+    description: "How DisMembership connects to Discord, Stripe, and the rest of your community tooling.",
     eyebrow: "Integrations",
     heading: "Connected where it counts.",
-    intro: "Solly sits between your Discord server and your payment stack, keeping both in sync.",
+    intro: "DisMembership sits between your Discord server and your payment stack, keeping both in sync.",
     sections: [
       { title: "Discord", body: "Your invite stays private and is handed only to members who joined a tier." },
       { title: "Stripe", body: "Real checkout sessions, verified webhooks, and access revoked automatically on cancellation." },
@@ -173,7 +173,7 @@ export const sitePages: SitePage[] = [
   {
     slug: "fundraising",
     nav: "Fundraisers",
-    title: "Solly fundraisers — Kickstarter-style campaigns for communities",
+    title: "DisMembership fundraisers — Kickstarter-style campaigns for communities",
     description: "Raise money for a project with goals, reward tiers, and payouts to your own Stripe account.",
     eyebrow: "Fundraisers",
     heading: "Fund the thing your community wants.",
@@ -189,7 +189,7 @@ export const sitePages: SitePage[] = [
   {
     slug: "guides",
     nav: "Guides",
-    title: "Solly guides — launch and grow a Discord membership",
+    title: "DisMembership guides — launch and grow a Discord membership",
     description: "Step-by-step guides for pricing tiers, writing perks, and launching to your server.",
     eyebrow: "Guides",
     heading: "Launch playbooks.",
@@ -205,8 +205,8 @@ export const sitePages: SitePage[] = [
   {
     slug: "blog",
     nav: "Blog",
-    title: "Solly blog — community monetisation notes",
-    description: "Notes on memberships, community economics, and what we are building at Solly.",
+    title: "DisMembership blog — community monetisation notes",
+    description: "Notes on memberships, community economics, and what we are building at DisMembership.",
     eyebrow: "Blog",
     heading: "Notes from the build.",
     intro: "We write about what we see across community servers and what we ship because of it.",
@@ -221,8 +221,8 @@ export const sitePages: SitePage[] = [
   {
     slug: "changelog",
     nav: "Changelog",
-    title: "Solly changelog — what's new",
-    description: "Every Solly release: fundraisers, discovery, launch scheduling, feature requests, and more.",
+    title: "DisMembership changelog — what's new",
+    description: "Every DisMembership release: fundraisers, discovery, launch scheduling, feature requests, and more.",
     eyebrow: "Changelog",
     heading: "Shipped recently.",
     intro: "New releases land continuously. Here are the highlights.",
@@ -238,7 +238,7 @@ export const sitePages: SitePage[] = [
   {
     slug: "roadmap",
     nav: "Roadmap",
-    title: "Solly roadmap — what we're building next",
+    title: "DisMembership roadmap — what we're building next",
     description: "See what's under review, in progress, and shipped — and vote on the next release.",
     eyebrow: "Roadmap",
     heading: "You decide the order.",
@@ -254,7 +254,7 @@ export const sitePages: SitePage[] = [
   {
     slug: "help",
     nav: "Help centre",
-    title: "Solly help centre — answers and troubleshooting",
+    title: "DisMembership help centre — answers and troubleshooting",
     description: "Common questions about memberships, links, payments, and Discord invites.",
     eyebrow: "Help",
     heading: "Stuck? Start here.",
@@ -270,13 +270,13 @@ export const sitePages: SitePage[] = [
   {
     slug: "contact",
     nav: "Contact",
-    title: "Contact Solly — support and partnerships",
-    description: "Reach the Solly team for support, partnerships, schools, or press.",
+    title: "Contact DisMembership — support and partnerships",
+    description: "Reach the DisMembership team for support, partnerships, schools, or press.",
     eyebrow: "Contact",
     heading: "Talk to us.",
     intro: "The Discord server is the fastest route to a human. Partnerships and school programmes are welcome too.",
     sections: [
-      { title: "Support", body: "Post in the support channel of the Solly Discord and we will pick it up." },
+      { title: "Support", body: "Post in the support channel of the DisMembership Discord and we will pick it up." },
       { title: "Schools", body: "Verified educators get free plans — mention your school when you reach out." },
       { title: "Partnerships", body: "Bots, tools, and creator programmes: we are open to integrations." },
     ],
@@ -286,11 +286,11 @@ export const sitePages: SitePage[] = [
   {
     slug: "about",
     nav: "About",
-    title: "About Solly — memberships for Discord communities",
-    description: "Why we built Solly and who it's for.",
+    title: "About DisMembership — memberships for Discord communities",
+    description: "Why we built DisMembership and who it's for.",
     eyebrow: "About",
     heading: "Communities deserve better tools.",
-    intro: "Solly exists because running a paid community on Discord used to mean bots, spreadsheets, and manual role handouts.",
+    intro: "DisMembership exists because running a paid community on Discord used to mean bots, spreadsheets, and manual role handouts.",
     sections: [
       { title: "The idea", body: "One link, clear tiers, and roles that hand themselves out." },
       { title: "Who it's for", body: "Creators, gaming guilds, study groups, schools, and any server with people who want to support it." },
@@ -302,16 +302,16 @@ export const sitePages: SitePage[] = [
   {
     slug: "careers",
     nav: "Careers",
-    title: "Careers at Solly — remote work for community-minded builders",
-    description: "Explore remote careers at Solly, how our team works, the hiring process, and current opportunities on our Notion jobs board.",
-    eyebrow: "Careers · Solly Remotely",
+    title: "Careers at DisMembership — remote work for community-minded builders",
+    description: "Explore remote careers at DisMembership, how our team works, the hiring process, and current opportunities on our Notion jobs board.",
+    eyebrow: "Careers · DisMembership Remotely",
     heading: "Small team, fast releases, no offices.",
     intro:
-      "Solly is remote-first — we build tools for the people running Discord communities. We look for people who care about those communities, communicate clearly and enjoy taking a useful idea from first sketch to release.",
+      "DisMembership is remote-first — we build tools for the people running Discord communities. We look for people who care about those communities, communicate clearly and enjoy taking a useful idea from first sketch to release.",
     sections: [
-      { title: "How we work", body: "Short cycles, a public roadmap, and direct contact with the community owners who use Solly. If you build it, you talk to the people living in it." },
+      { title: "How we work", body: "Short cycles, a public roadmap, and direct contact with the community owners who use DisMembership. If you build it, you talk to the people living in it." },
       { title: "Find your role", body: "Our Notion jobs board is the place to check current openings, role responsibilities and application instructions. Use the details on each listing rather than an old role count." },
-      { title: "Where you work", body: "Anywhere. Async by default, with optional community hours in the Solly server so nobody has to sit through a 3am call." },
+      { title: "Where you work", body: "Anywhere. Async by default, with optional community hours in the DisMembership server so nobody has to sit through a 3am call." },
       { title: "How to apply", body: "Open the jobs board and follow the instructions for the role you are interested in. Share a short introduction, your time zone and a few links to work or communities you are proud of." },
       { title: "What you could work on", body: "Membership pages, tiers and perks, staff collaboration, planning boards, checkout and community tools. The work connects directly to how a creator launches and runs a membership." },
       { title: "What we value", body: "Clear writing, thoughtful decisions and care for the people using the product. A community you moderate, a tool you made or an event you organised can tell us as much as a conventional portfolio." },
@@ -327,7 +327,7 @@ export const sitePages: SitePage[] = [
       "Bring examples with context: what you were trying to do, what you contributed and what you learned. Small, finished projects are welcome.",
       "We work in short cycles and keep decisions understandable to teammates in other time zones. Updates should make it clear what changed and where you need input.",
       "A conversation and a small paid trial task help both sides understand the work before an offer. Check your chosen listing for any role-specific steps.",
-      "Questions before applying? Contact Timothy or join the Solly community. You do not need to submit an application just to ask about a role.",
+      "Questions before applying? Contact Timothy or join the DisMembership community. You do not need to submit an application just to ask about a role.",
     ],
     included: [
       { title: "Product & engineering", body: "Build dependable membership, checkout and collaboration experiences for creators and their teams." },
@@ -335,23 +335,23 @@ export const sitePages: SitePage[] = [
       { title: "Community & support", body: "Listen to community owners and bring their questions and feedback into the product." },
     ],
     faqs: [
-      { q: "Where are the current openings?", a: "The View open jobs button takes you to our Notion jobs board. That board replaces the old Solly jobs listing." },
+      { q: "Where are the current openings?", a: "The View open jobs button takes you to our Notion jobs board. That board replaces the old DisMembership jobs listing." },
       { q: "Do I need a traditional CV?", a: "Follow your role's application instructions. Relevant work, community experience and a clear introduction are useful alongside any CV you choose to share." },
-      { q: "Can I ask a question before applying?", a: "Yes. Email Timothy at timgboluaje@gmail.com or say hello in the Solly Discord community." },
+      { q: "Can I ask a question before applying?", a: "Yes. Email Timothy at timgboluaje@gmail.com or say hello in the DisMembership Discord community." },
     ],
     cta: { label: "View open jobs", to: "/jobs" },
   },
   {
     slug: "press",
     nav: "Press kit",
-    title: "Solly press kit — brand, logos, and facts",
-    description: "Brand basics, product facts, and how to write about Solly.",
+    title: "DisMembership press kit — brand, logos, and facts",
+    description: "Brand basics, product facts, and how to write about DisMembership.",
     eyebrow: "Press",
-    heading: "Writing about Solly?",
+    heading: "Writing about DisMembership?",
     intro: "Here is what you need to describe the product accurately.",
     sections: [
-      { title: "One-liner", body: "Solly turns Discord communities into memberships with tiers, perks, and one shareable link." },
-      { title: "Brand", body: "Always 'Solly', capital S. Dark UI, blurple accent, no full stop in the wordmark." },
+      { title: "One-liner", body: "DisMembership turns Discord communities into memberships with tiers, perks, and one shareable link." },
+      { title: "Brand", body: "Always 'DisMembership', capital S. Dark UI, blurple accent, no full stop in the wordmark." },
       { title: "Facts", body: "Free to launch, real Stripe payments, fundraisers, and a public discovery directory." },
     ],
     bullets: ["One-liner", "Naming rules", "Product facts", "Contact"],
@@ -360,7 +360,7 @@ export const sitePages: SitePage[] = [
   {
     slug: "security",
     nav: "Security",
-    title: "Solly security — how we protect communities",
+    title: "DisMembership security — how we protect communities",
     description: "Row-level security, private Discord invites, verified webhooks, and payment safety.",
     eyebrow: "Security",
     heading: "Security is the product.",
@@ -376,14 +376,14 @@ export const sitePages: SitePage[] = [
   {
     slug: "privacy",
     nav: "Privacy",
-    title: "Solly privacy policy",
-    description: "What data Solly collects, why, and how you can control it.",
+    title: "DisMembership privacy policy",
+    description: "What data DisMembership collects, why, and how you can control it.",
     eyebrow: "Legal",
     heading: "Privacy policy",
     intro: "We collect the minimum needed to run memberships: your account, your memberships, and who joined them.",
     sections: [
       { title: "What we collect", body: "Account email, membership and tier details you create, and membership join records." },
-      { title: "Payments", body: "Card details never touch Solly — payments are processed by Stripe." },
+      { title: "Payments", body: "Card details never touch DisMembership — payments are processed by Stripe." },
       { title: "Your control", body: "Delete a membership to remove its tiers and join records. Ask us to delete your account any time." },
     ],
     bullets: ["Minimal data", "No card data stored", "Deletion on request"],
@@ -392,11 +392,11 @@ export const sitePages: SitePage[] = [
   {
     slug: "terms",
     nav: "Terms",
-    title: "Solly terms of service",
-    description: "The rules for using Solly to run memberships and fundraisers.",
+    title: "DisMembership terms of service",
+    description: "The rules for using DisMembership to run memberships and fundraisers.",
     eyebrow: "Legal",
     heading: "Terms of service",
-    intro: "Use Solly to run genuine communities. Deliver the perks you promise.",
+    intro: "Use DisMembership to run genuine communities. Deliver the perks you promise.",
     sections: [
       { title: "Your responsibilities", body: "You own the relationship with your members and must deliver the perks and rewards you advertise." },
       { title: "Prohibited use", body: "No fraud, no selling access you cannot provide, and nothing illegal in your jurisdiction." },
@@ -408,15 +408,15 @@ export const sitePages: SitePage[] = [
   {
     slug: "cookies",
     nav: "Cookies",
-    title: "Solly cookie notice",
-    description: "How Solly uses cookies and local storage.",
+    title: "DisMembership cookie notice",
+    description: "How DisMembership uses cookies and local storage.",
     eyebrow: "Legal",
     heading: "Cookie notice",
-    intro: "Solly uses the smallest set of cookies and browser storage needed to keep you signed in.",
+    intro: "DisMembership uses the smallest set of cookies and browser storage needed to keep you signed in.",
     sections: [
       { title: "Essential", body: "Your login session is stored in your browser so you stay signed in." },
       { title: "No ad tracking", body: "We do not run advertising cookies or sell data to ad networks." },
-      { title: "Clearing them", body: "Signing out or clearing site data removes everything Solly stored." },
+      { title: "Clearing them", body: "Signing out or clearing site data removes everything DisMembership stored." },
     ],
     bullets: ["Session only", "No ad networks", "Clear any time"],
     cta: { label: "Privacy policy", to: "/privacy" },
@@ -424,8 +424,8 @@ export const sitePages: SitePage[] = [
   {
     slug: "status",
     nav: "Status",
-    title: "Solly status — uptime and incidents",
-    description: "Current status of Solly memberships, checkout, and public pages.",
+    title: "DisMembership status — uptime and incidents",
+    description: "Current status of DisMembership memberships, checkout, and public pages.",
     eyebrow: "Status",
     heading: "All systems normal.",
     intro: "If something breaks, we post it in the Discord support channel first and here after.",
@@ -440,8 +440,8 @@ export const sitePages: SitePage[] = [
   {
     slug: "affiliates",
     nav: "Affiliates",
-    title: "Solly affiliates — earn by referring communities",
-    description: "Refer community owners to Solly and earn on the memberships they launch.",
+    title: "DisMembership affiliates — earn by referring communities",
+    description: "Refer community owners to DisMembership and earn on the memberships they launch.",
     eyebrow: "Affiliates",
     heading: "Bring your server friends.",
     intro: "If you run a community about communities, the affiliate programme pays you for the owners you send our way.",
@@ -460,7 +460,7 @@ export const footerLinks: { label: string; to: string }[] = [
   { label: "Community", to: "/community" },
   { label: "Create", to: "/create" },
   { label: "Dashboard", to: "/dashboard" },
-  { label: "Jobs — Solly Remotely", to: "/jobs" },
+  { label: "Jobs — DisMembership Remotely", to: "/jobs" },
   ...sitePages.map((p) => ({ label: p.nav, to: `/${p.slug}` })),
 ];
 

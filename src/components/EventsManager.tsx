@@ -95,7 +95,7 @@ export function EventsManager({
     <div className="space-y-6">
       {!isSubscriber && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-primary/40 bg-primary/10 p-4 text-sm">
-          <span className="inline-flex items-center gap-2"><Lock className="h-4 w-4 text-primary" /> Events & ticketing is a Solly Stripe feature.</span>
+          <span className="inline-flex items-center gap-2"><Lock className="h-4 w-4 text-primary" /> Events & ticketing is a DisMembership Stripe feature.</span>
           <button onClick={onUpgrade} className="btn-primary rounded-lg px-3 py-1.5 text-xs font-semibold">Unlock it</button>
         </div>
       )}

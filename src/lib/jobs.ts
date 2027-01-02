@@ -25,21 +25,21 @@ const roles: JobRole[] = [
   { title: "Backend Engineer", team: "Platform", blurb: "Build the membership, tier, and payout logic that has to be right every single time.", tags: ["Node", "Postgres"], base: 125 },
   { title: "Payments Engineer", team: "Payments", blurb: "Keep creator payouts flowing: Stripe accounts, subscriptions, webhooks, and refunds.", tags: ["Stripe", "Webhooks"], base: 135 },
   { title: "Discord Bot Engineer", team: "Integrations", blurb: "Make tier-to-role handouts instant and reliable across thousands of servers.", tags: ["Discord API", "Node"], base: 120 },
-  { title: "Integrations Engineer", team: "Integrations", blurb: "Connect Solly to the apps communities already run — calendars, notes, automations.", tags: ["APIs", "OAuth"], base: 118 },
+  { title: "Integrations Engineer", team: "Integrations", blurb: "Connect DisMembership to the apps communities already run — calendars, notes, automations.", tags: ["APIs", "OAuth"], base: 118 },
   { title: "Security Engineer", team: "Platform", blurb: "Guard invite links, member lists, and payment data with row-level rigour.", tags: ["AppSec", "RLS"], base: 140 },
   { title: "Data Engineer", team: "Data", blurb: "Turn joins, churn, and pledges into numbers creators can act on.", tags: ["SQL", "Pipelines"], base: 125 },
   { title: "Data Analyst", team: "Data", blurb: "Answer the questions behind growth: which tiers convert, which perks keep people.", tags: ["SQL", "Dashboards"], base: 100 },
   { title: "Product Designer", team: "Design", blurb: "Design flows a first-time creator finishes in under five minutes.", tags: ["Figma", "Prototyping"], base: 115 },
-  { title: "Brand Designer", team: "Design", blurb: "Give Solly a look that fits beside the servers it lives in.", tags: ["Identity", "Motion"], base: 105 },
+  { title: "Brand Designer", team: "Design", blurb: "Give DisMembership a look that fits beside the servers it lives in.", tags: ["Identity", "Motion"], base: 105 },
   { title: "Design Engineer", team: "Design", blurb: "Live in the space between Figma and production and make both better.", tags: ["React", "Design systems"], base: 120 },
-  { title: "Community Manager", team: "Community", blurb: "Run the Solly server: office hours, launches, and creator spotlights.", tags: ["Discord", "Events"], base: 85 },
+  { title: "Community Manager", team: "Community", blurb: "Run the DisMembership server: office hours, launches, and creator spotlights.", tags: ["Discord", "Events"], base: 85 },
   { title: "Creator Partnerships Manager", team: "Growth", blurb: "Bring in community owners and help them launch a membership worth paying for.", tags: ["Partnerships", "Outreach"], base: 95 },
   { title: "Support Specialist", team: "Support", blurb: "Answer creators fast, in plain language, and fix the cause not the ticket.", tags: ["Support", "Docs"], base: 75 },
   { title: "Trust & Safety Specialist", team: "Trust & Safety", blurb: "Keep school and youth servers safe with moderation defaults that hold.", tags: ["Moderation", "Policy"], base: 90 },
   { title: "Technical Writer", team: "Docs", blurb: "Write guides creators finish, not documentation they abandon.", tags: ["Docs", "Guides"], base: 90 },
-  { title: "Content Marketer", team: "Growth", blurb: "Tell real community stories that make owners want their own Solly link.", tags: ["Writing", "SEO"], base: 90 },
+  { title: "Content Marketer", team: "Growth", blurb: "Tell real community stories that make owners want their own DisMembership link.", tags: ["Writing", "SEO"], base: 90 },
   { title: "Growth Marketer", team: "Growth", blurb: "Find the channels where community owners already hang out, and show up well.", tags: ["Paid", "Lifecycle"], base: 100 },
-  { title: "Solutions Engineer", team: "Growth", blurb: "Help big servers and schools move onto Solly without losing a member.", tags: ["Onboarding", "Migration"], base: 110 },
+  { title: "Solutions Engineer", team: "Growth", blurb: "Help big servers and schools move onto DisMembership without losing a member.", tags: ["Onboarding", "Migration"], base: 110 },
   { title: "QA Engineer", team: "Platform", blurb: "Break checkout, joins, and payouts before a creator ever can.", tags: ["Testing", "Automation"], base: 100 },
   { title: "Operations Associate", team: "Operations", blurb: "Keep payouts, billing questions, and internal tooling tidy as we grow.", tags: ["Ops", "Finance"], base: 85 },
 ];
@@ -74,7 +74,7 @@ export const jobTeams = Array.from(new Set(jobs.map((j) => j.team))).sort();
 export const jobLevels = levels.map((l) => l.name);
 
 export function applyMailto(job: Job) {
-  const subject = `Application — ${job.title} (Remote) at Solly`;
+  const subject = `Application — ${job.title} (Remote) at DisMembership`;
   const body = [
     `Hi Timothy,`,
     ``,

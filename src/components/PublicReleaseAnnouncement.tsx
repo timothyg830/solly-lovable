@@ -139,9 +139,9 @@ export function PublicReleaseAnnouncement({ enabled = true }: { enabled?: boolea
           </div>
           <DialogHeader className="mt-4 text-left">
             <p className="text-xs font-semibold uppercase tracking-widest text-accent">Big news</p>
-            <DialogTitle className="text-3xl tracking-normal">Solly is fully launched! 🎊</DialogTitle>
+            <DialogTitle className="text-3xl tracking-normal">DisMembership is fully launched! 🎊</DialogTitle>
             <DialogDescription className="pt-2 text-base">
-              We’re out of beta — Solly is now a public release. Everything you’ve been using is here to stay, and we’re
+              We’re out of beta — DisMembership is now a public release. Everything you’ve been using is here to stay, and we’re
               shipping improvements every week. Thanks for building with us this early.
             </DialogDescription>
           </DialogHeader>

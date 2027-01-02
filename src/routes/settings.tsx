@@ -12,9 +12,9 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { Upload, Shuffle, Trash2, AlertTriangle, Check, Plus, ExternalLink } from "lucide-react";
 import { SOCIALS, ACCENTS, BANNERS, bannerBg, type CustomLink } from "@/lib/creator-profile";
 
-const title = "Account settings — Solly";
+const title = "Account settings — DisMembership";
 const description =
-  "Manage your Solly account: upload a profile picture, update your creator name and bio, and control your data.";
+  "Manage your DisMembership account: upload a profile picture, update your creator name and bio, and control your data.";
 
 export const Route = createFileRoute("/settings")({
   head: () => ({
@@ -195,7 +195,7 @@ function Settings() {
           <div className="mt-5 flex flex-wrap items-center gap-5">
             <img
               src={avatar}
-              alt="Your Solly profile picture"
+              alt="Your DisMembership profile picture"
               className="h-24 w-24 rounded-2xl border border-border object-cover"
             />
             <div className="flex flex-wrap gap-2">
@@ -274,12 +274,12 @@ function Settings() {
         {/* Creator profile */}
         <section className="card-surface mt-6 rounded-2xl p-7">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="flex items-center gap-2 text-lg font-semibold">Creator profile <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">New</span><span className="rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">Solly Stripe 1000</span></h2>
+            <h2 className="flex items-center gap-2 text-lg font-semibold">Creator profile <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">New</span><span className="rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">DisMembership Stripe 1000</span></h2>
             {username && <Link to="/u/$username" params={{ username }} className="inline-flex items-center gap-1 text-sm font-medium text-primary">View public profile <ExternalLink className="h-3.5 w-3.5" /></Link>}
           </div>
           {!canBanner && (
             <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-primary/40 bg-primary/10 p-4">
-              <p className="flex-1 text-sm">The creator profile is part of <span className="font-semibold">Solly Stripe 1000</span>. Upgrade to customize your banner, accent, socials and links.</p>
+              <p className="flex-1 text-sm">The creator profile is part of <span className="font-semibold">DisMembership Stripe 1000</span>. Upgrade to customize your banner, accent, socials and links.</p>
               <button onClick={upgrade} disabled={upgrading} className="btn-primary rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-60">{upgrading ? "Opening…" : "Upgrade to unlock"}</button>
             </div>
           )}
@@ -288,7 +288,7 @@ function Settings() {
           <div className="mt-5 h-24 rounded-xl bg-cover bg-center" style={{ background: bannerUrl ? `center / cover no-repeat url("${bannerUrl}")` : bannerBg(banner, accent) }} />
           <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-surface/50 p-3">
             <span className="text-sm font-medium">Custom banner</span>
-            <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">Solly Stripe 1000</span>
+            <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">DisMembership Stripe 1000</span>
             <div className="ml-auto flex gap-2">
               {canBanner ? (
                 <>

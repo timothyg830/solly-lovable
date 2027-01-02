@@ -54,7 +54,7 @@ export const listAiBuilds = createServerFn({ method: "POST" })
     return (data ?? []).map((r) => toBuild(r as Record<string, unknown>));
   });
 
-/** Starts a membership build for one Solly credit; insertion charges atomically. */
+/** Starts a membership build for one DisMembership credit; insertion charges atomically. */
 export const startAiBuild = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data) => buildInputSchema.parse(data))
@@ -89,7 +89,7 @@ export const startAiBuild = createServerFn({ method: "POST" })
     if (insertErr || !inserted) return {
       ok: false as const,
       reason: insertErr?.message.includes("out of credits")
-        ? "You're out of credits for today. AI builds cost 1 Solly credit."
+        ? "You're out of credits for today. AI builds cost 1 DisMembership credit."
         : "Could not start the build. No credits were spent.",
     };
 

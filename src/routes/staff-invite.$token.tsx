@@ -9,9 +9,9 @@ export const Route = createFileRoute("/staff-invite/$token")({
   component: StaffInvite,
   head: () => ({
     meta: [
-      { title: "Join as staff — Solly" },
-      { name: "description", content: "You've been invited to help edit a Solly membership as staff." },
-      { property: "og:title", content: "You're invited to collaborate on Solly" },
+      { title: "Join as staff — DisMembership" },
+      { name: "description", content: "You've been invited to help edit a DisMembership membership as staff." },
+      { property: "og:title", content: "You're invited to collaborate on DisMembership" },
       { property: "og:description", content: "Accept the invite to edit this membership together." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

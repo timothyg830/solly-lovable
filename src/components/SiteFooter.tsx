@@ -20,7 +20,7 @@ export function SiteFooter({ children }: { children?: React.ReactNode }) {
           ))}
         </nav>
         <div className="mt-10 border-t border-border/60 pt-6 text-center text-sm text-muted-foreground">
-          Solly · Memberships for Discord communities
+          DisMembership · Memberships for Discord communities
         </div>
       </div>
     </footer>

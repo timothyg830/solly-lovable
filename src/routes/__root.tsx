@@ -38,7 +38,7 @@ function NotFoundComponent() {
         <ThunderRunner />
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
-            <Link to="/"><Home />Back to Solly</Link>
+            <Link to="/"><Home />Back to DisMembership</Link>
           </Button>
           <Button variant="outline" size="lg" onClick={() => {
             if (window.history.length > 1) window.history.back();
@@ -80,15 +80,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Solly — Memberships for Discord servers" },
-      { name: "description", content: "Launch a paid membership for your Discord community. Create tiers, add perks, and share one link. Solly turns your server into a recurring business." },
-      { name: "author", content: "Solly" },
-      { property: "og:title", content: "Solly — Memberships for Discord servers" },
-      { property: "og:description", content: "Launch a paid membership for your Discord community. Create tiers, add perks, and share one link. Solly turns your server into a recurring business." },
+      { title: "DisMembership — Memberships for Discord servers" },
+      { name: "description", content: "Launch a paid membership for your Discord community. Create tiers, add perks, and share one link. DisMembership turns your server into a recurring business." },
+      { name: "author", content: "DisMembership" },
+      { property: "og:title", content: "DisMembership — Memberships for Discord servers" },
+      { property: "og:description", content: "Launch a paid membership for your Discord community. Create tiers, add perks, and share one link. DisMembership turns your server into a recurring business." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Solly — Memberships for Discord servers" },
-      { name: "twitter:description", content: "Launch a paid membership for your Discord community. Create tiers, add perks, and share one link. Solly turns your server into a recurring business." },
+      { name: "twitter:title", content: "DisMembership — Memberships for Discord servers" },
+      { name: "twitter:description", content: "Launch a paid membership for your Discord community. Create tiers, add perks, and share one link. DisMembership turns your server into a recurring business." },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

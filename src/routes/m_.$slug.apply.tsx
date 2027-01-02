@@ -8,9 +8,9 @@ import { Nav } from "@/components/Nav";
 export const Route = createFileRoute("/m_/$slug/apply")({
   component: ApplyPage,
   head: () => ({ meta: [
-    { title: "Apply to join the staff — Solly" },
+    { title: "Apply to join the staff — DisMembership" },
     { name: "description", content: "Apply to help run this Discord membership as staff." },
-    { property: "og:title", content: "Apply to join the staff on Solly" },
+    { property: "og:title", content: "Apply to join the staff on DisMembership" },
     { property: "og:description", content: "Apply to help run this Discord membership as staff." },
   ] }),
 });

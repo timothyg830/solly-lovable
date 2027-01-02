@@ -232,7 +232,7 @@ const emptySummary: StripeAccountSummary = {
   type: null,
 };
 
-/** Loads the live Stripe account behind a membership so the owner can see it in Solly. */
+/** Loads the live Stripe account behind a membership so the owner can see it in DisMembership. */
 export const getStripeAccountSummary = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((data: { membershipId: string }) => data)

@@ -17,7 +17,7 @@ const QUESTIONS: Q[] = [
   },
   { id: "location", label: "4. Where in the world are you, and what hours suit you?", hint: "Every role is remote — we just need your time zone.", type: "text" },
   { id: "links", label: "5. Share links we should look at.", hint: "Portfolio, GitHub, Dribbble, a server you run, a video — anything real.", type: "long" },
-  { id: "why", label: "6. Why Solly, and why this role?", hint: "Write it like a message to a friend. Two or three sentences is plenty.", type: "long" },
+  { id: "why", label: "6. Why DisMembership, and why this role?", hint: "Write it like a message to a friend. Two or three sentences is plenty.", type: "long" },
   { id: "communities", label: "7. Tell us about a community you're part of or helped run.", hint: "What made it work, and what drove you mad about running it.", type: "long" },
   { id: "proud", label: "8. What's something you built or organised that you're proud of?", hint: "It doesn't have to be work — a server, a club, a small tool all count.", type: "long" },
   { id: "start", label: "9. When could you start, and how many hours a week?", hint: "Full-time, part-time and paid internships all welcome.", type: "text" },
@@ -30,7 +30,7 @@ export function JobApplicationForm() {
   const set = (id: string, v: string) => setAnswers((a) => ({ ...a, [id]: v }));
 
   const missing = QUESTIONS.filter((q) => !(answers[q.id] ?? "").trim());
-  const subject = `Solly Remotely application — ${answers.role || "open role"} — ${answers.name || "applicant"}`;
+  const subject = `DisMembership Remotely application — ${answers.role || "open role"} — ${answers.name || "applicant"}`;
   const body = QUESTIONS.map((q) => `${q.label.replace(/^\d+\.\s*/, "")}\n${(answers[q.id] ?? "").trim() || "—"}`).join("\n\n");
 
   const guard = () => {
@@ -75,7 +75,7 @@ export function JobApplicationForm() {
       <h2 className="mt-2 text-2xl font-bold sm:text-3xl">Nine questions. That's the whole application.</h2>
       <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
         No CV upload, no account, no tracking system. Answer the nine questions below, then send it straight to Timothy
-        from your own Gmail — your answers are filled in for you and nothing is stored on Solly until you press send.
+        from your own Gmail — your answers are filled in for you and nothing is stored on DisMembership until you press send.
       </p>
 
       <div className="mt-8 space-y-6">

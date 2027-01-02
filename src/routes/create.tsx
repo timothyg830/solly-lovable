@@ -6,9 +6,9 @@ export const Route = createFileRoute("/create")({
   component: CreateChooser,
   head: () => ({
     meta: [
-      { title: "Create on Solly — membership or fundraiser" },
-      { name: "description", content: "Start a recurring Discord membership with tiers and perks, or launch a goal-based fundraiser with rewards on Solly." },
-      { property: "og:title", content: "Create on Solly" },
+      { title: "Create on DisMembership — membership or fundraiser" },
+      { name: "description", content: "Start a recurring Discord membership with tiers and perks, or launch a goal-based fundraiser with rewards on DisMembership." },
+      { property: "og:title", content: "Create on DisMembership" },
       { property: "og:description", content: "Pick what you're launching: a membership with tiers, or a fundraiser with a goal and rewards." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -33,7 +33,7 @@ function CreateChooser() {
             </div>
             <h2 className="mt-5 text-xl font-bold">Membership</h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              Recurring tiers for your Discord server, packed with perks and one shareable Solly link.
+              Recurring tiers for your Discord server, packed with perks and one shareable DisMembership link.
             </p>
             <ul className="mt-4 space-y-1.5 text-xs text-muted-foreground">
               {["Monthly paid or free tiers", "Perks per tier", "Auto Discord invite for members", "Launch date + limited-time options"].map((t) => (

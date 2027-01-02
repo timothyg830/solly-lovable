@@ -10,9 +10,9 @@ export function SollyLogo({
     <div className={`flex items-center gap-2 ${className}`}>
       <div className="relative h-8 w-8 shrink-0">
         <div className={`absolute inset-0 rounded-[10px] ${halloween ? "bg-fest" : "btn-primary"}`} />
-        {/* Solly mark — an orbiting spark ring around a bolt */}
+        {/* DisMembership mark — an orbiting spark ring around a bolt */}
         {halloween ? (
-          <svg viewBox="0 0 32 32" fill="none" role="img" aria-label="Solly Halloween pumpkin logo" className="absolute inset-0 h-8 w-8 text-fest-foreground">
+          <svg viewBox="0 0 32 32" fill="none" role="img" aria-label="DisMembership Halloween pumpkin logo" className="absolute inset-0 h-8 w-8 text-fest-foreground">
             <path d="M16 9c-2-3-7-2-9 2-3 6 0 14 5 14 2 0 3-1 4-1s2 1 4 1c5 0 8-8 5-14-2-4-7-5-9-2Z" stroke="currentColor" strokeWidth="1.5" />
             <path d="M16 9V5l3-1M10 14l4 3h-5l1-3Zm12 0-4 3h5l-1-3ZM10 20l3 2 3-2 3 2 3-2" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
           </svg>
@@ -25,7 +25,7 @@ export function SollyLogo({
           <circle cx="24.2" cy="9.4" r="2.1" fill="currentColor" />
         </svg>}
       </div>
-      <span className="text-xl font-bold tracking-tight text-foreground">Solly</span>
+      <span className="text-lg font-bold tracking-tight text-foreground sm:text-xl">DisMembership</span>
     </div>
   );
 }
